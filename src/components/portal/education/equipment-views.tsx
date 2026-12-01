@@ -35,6 +35,8 @@ type ListResponse = {
     icon: string;
     category: string | null;
     image: string | null;
+    imageAlt: string | null;
+    imageAttribution: string | null;
   }[];
   total: number;
   searchTotal: number;
@@ -172,7 +174,7 @@ export function EquipmentHomeView() {
                   {e.image ? (
                     <Image
                       src={e.image}
-                      alt=""
+                      alt={e.imageAlt ?? e.name}
                       fill
                       sizes="(min-width: 1024px) 15rem, (min-width: 640px) 28vw, 45vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -190,6 +192,11 @@ export function EquipmentHomeView() {
                   <span className="line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
                     {e.summary}
                   </span>
+                  {e.imageAttribution && (
+                    <span className="mt-1 text-[10px] text-muted-foreground">
+                      Image: {e.imageAttribution}
+                    </span>
+                  )}
                 </span>
               </PortalLink>
             ))}
@@ -254,7 +261,7 @@ export function EquipmentDetailView({ slug }: { slug: string }) {
             <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-primary-soft shadow-soft">
               <Image
                 src={guide.image}
-                alt=""
+                alt={guide.imageAlt ?? guide.name}
                 fill
                 sizes="(min-width: 768px) 48rem, 100vw"
                 className="object-cover"
@@ -263,9 +270,16 @@ export function EquipmentDetailView({ slug }: { slug: string }) {
               <span
                 className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur"
               >
-                AI-generated illustration — not a product photograph
+Educational visual — not a product endorsement
               </span>
             </div>
+          )}
+          {guide.image && (guide.imageAttribution || guide.imageLicense) && (
+            <p className="-mt-3 mb-5 text-[11px] text-muted-foreground">
+              {guide.imageAttribution && <>Image: {guide.imageAttribution}</>}
+              {guide.imageAttribution && guide.imageLicense && " · "}
+              {guide.imageLicense && <>License: {guide.imageLicense}</>}
+            </p>
           )}
           <div className="flex items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
