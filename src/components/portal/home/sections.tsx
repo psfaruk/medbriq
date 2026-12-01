@@ -467,7 +467,7 @@ export function categoryLabel(slug: string): string {
 export function HealthArticles() {
   const { t } = useT();
   const { data, loading, error } = usePortalData<{ items: ArticleSummary[] }>(
-    "/api/v1/content/articles"
+    "/api/v1/content/articles?page=1&limit=6"
   );
   const events = upcomingEvents(new Date().getMonth() + 1, 3);
 
