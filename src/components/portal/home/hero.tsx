@@ -355,7 +355,7 @@ export function PortalHero() {
           <div className="hero-float absolute -right-2 top-6 rounded-2xl border border-white/80 bg-white/95 px-3.5 py-2.5 shadow-soft-lg backdrop-blur sm:-right-5" style={{ animationDelay: "1.2s" }}>
             <p className="flex items-center gap-2 text-xs font-semibold text-foreground">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               Live slot booking
