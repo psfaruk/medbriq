@@ -24,7 +24,7 @@ function inspectImage(image: string | null | undefined): ImageState {
   }
 
   const publicRoot = resolve(process.cwd(), "public");
-  const assetPath = resolve(publicRoot, image.replace(/^\\/+/, ""));
+  const assetPath = resolve(publicRoot, image.slice(1));
   const fromPublic = relative(publicRoot, assetPath);
   if (!fromPublic || fromPublic === ".." || fromPublic.startsWith(`..${sep}`) || fromPublic.startsWith(sep)) {
     return "invalid_path";
@@ -66,13 +66,14 @@ console.log(`Invalid image paths: ${totals.invalid_path}`);
 console.log(`Referenced files not found: ${totals.missing_file}`);
 
 if (missing.length > 0) {
-  console.log("\\nImage work queue (no placeholder assets are generated):");
+  console.log("");
+  console.log("Image work queue (no placeholder assets are generated):");
   for (const item of missing) {
     console.log(`[${item.state}] ${item.collection}/${item.slug} — ${item.label} — expected: ${item.expectedPath}`);
   }
 }
 
 if (totals.invalid_path > 0 || totals.missing_file > 0) {
-  console.error("\\nImage audit failed: fix invalid or broken local asset references.");
+  console.error("Image audit failed: fix invalid or broken local asset references.");
   process.exitCode = 1;
 }
