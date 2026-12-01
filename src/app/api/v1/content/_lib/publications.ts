@@ -1,5 +1,5 @@
 import { getStore } from "@/lib/data";
-import { isPubliclyServed as applyPublicationPolicy } from "./publication-policy";
+import { canServeImageAsset, isPubliclyServed as applyPublicationPolicy, type PublicImageReviewInput } from "./publication-policy";
 import { cached, invalidateMemoryCache } from "@/lib/cache";
 import {
   ARTICLES,
@@ -93,6 +93,19 @@ function isPubliclyServed(
   return applyPublicationPolicy(status, overrides.get(contentKey(collection, slug)));
 }
 
+function publicImageFields(entry: PublicImageReviewInput) {
+  if (!canServeImageAsset(entry)) {
+    return { image: null, imageAlt: null, imageSourceUrl: null, imageLicense: null, imageAttribution: null };
+  }
+  return {
+    image: entry.image ?? null,
+    imageAlt: entry.imageAlt ?? null,
+    imageSourceUrl: entry.imageSourceUrl ?? null,
+    imageLicense: entry.imageLicense ?? null,
+    imageAttribution: entry.imageAttribution ?? null,
+  };
+}
+
 /** Public, non-diagnostic summary shapes (no workflow internals). */
 export type ArticleSummaryDto = {
   slug: string;
@@ -100,6 +113,11 @@ export type ArticleSummaryDto = {
   titleBn: string | null;
   summary: string;
   category: string;
+  image: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageAttribution: string | null;
   aliases: string[];
   aliasesBn: string[];
   bodySystems: string[];
@@ -121,6 +139,10 @@ export type SymptomSummaryDto = {
   bodySystems: string[];
   specialties: string[];
   image: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageAttribution: string | null;
 };
 
 export type EquipmentSummaryDto = {
@@ -135,6 +157,10 @@ export type EquipmentSummaryDto = {
   bodySystems: string[];
   specialties: string[];
   image: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageAttribution: string | null;
 };
 
 function readMinutes(text: string): number {
@@ -151,6 +177,7 @@ export async function publicArticles(): Promise<ArticleSummaryDto[]> {
     titleBn: a.titleBn,
     summary: a.summary,
     category: a.category,
+    ...publicImageFields(a),
     aliases: a.aliases ?? [],
     aliasesBn: a.aliasesBn ?? [],
     bodySystems: a.bodySystems ?? [],
@@ -171,7 +198,7 @@ export async function publicArticle(slug: string): Promise<Article | null> {
   if (!isPubliclyServed(article.status, article.slug, "article", overrides)) {
     return null;
   }
-  return article;
+  return { ...article, ...publicImageFields(article) };
 }
 
 export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
@@ -188,7 +215,7 @@ export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
     aliasesBn: s.aliasesBn ?? [],
     bodySystems: s.bodySystems ?? [],
     specialties: s.relevantSpecialties ?? [],
-    image: s.image ?? null,
+    ...publicImageFields(s),
   }));
 }
 
@@ -199,7 +226,7 @@ export async function publicSymptom(slug: string): Promise<SymptomGuide | null> 
   if (!isPubliclyServed(guide.status, guide.slug, "symptom", overrides)) {
     return null;
   }
-  return guide;
+  return { ...guide, ...publicImageFields(guide) };
 }
 
 export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]> {
@@ -217,7 +244,7 @@ export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]>
     aliasesBn: e.aliasesBn ?? [],
     bodySystems: e.bodySystems ?? [],
     specialties: e.relatedSpecialties ?? [],
-    image: e.image ?? null,
+    ...publicImageFields(e),
   }));
 }
 
@@ -228,7 +255,7 @@ export async function publicEquipment(slug: string): Promise<EquipmentGuide | nu
   if (!isPubliclyServed(guide.status, guide.slug, "equipment", overrides)) {
     return null;
   }
-  return guide;
+  return { ...guide, ...publicImageFields(guide) };
 }
 
 /** Related published articles for an article (admin-invisible filtering). */

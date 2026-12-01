@@ -64,6 +64,7 @@ import {
   ContentIcon,
 } from "../shared";
 import { DoctorCard as DoctorCardComponent } from "../doctors/doctor-card";
+import { HealthLibraryImage } from "../education/health-library-image";
 import { CinematicVideo, Reveal } from "./cinematic";
 
 // ── 4. Service categories ─────────────────────────────────────────────
@@ -440,6 +441,9 @@ type ArticleSummary = {
   titleBn: string | null;
   summary: string;
   category: string;
+  image?: string | null;
+  imageAlt?: string | null;
+  imageAttribution?: string | null;
   readMinutes: number;
 };
 
@@ -555,7 +559,8 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
   const { t, lang } = useT();
   const title = lang === "bn" && article.titleBn ? article.titleBn : article.title;
   const visual =
-    article.category === "childrens-health"
+    article.image ??
+    (article.category === "childrens-health"
       ? "/images/library/children/pediatric-doctor-exam.png"
       : article.category === "elderly-care"
         ? "/images/library/family/grandparents-care.png"
@@ -563,7 +568,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
           ? "/images/library/family/affordable-diagnostics.png"
           : article.category === "first-aid"
             ? "/images/library/family/community-clinic-exam.png"
-            : "/images/cinematic/cta-education.jpg";
+            : "/images/cinematic/cta-education.jpg");
 
   return (
     <PortalLink
@@ -572,12 +577,12 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <span className="relative block aspect-[16/9] w-full overflow-hidden bg-accent">
-        <Image
+        <HealthLibraryImage
           src={visual}
-          alt=""
-          fill
+          alt={article.image ? article.imageAlt ?? title : `Illustration for ${categoryLabel(article.category)}`}
           sizes="(min-width: 640px) 22rem, 92vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="transition-transform duration-700 ease-out group-hover:scale-105"
+          fallback={<BookOpen className="h-10 w-10 text-muted-foreground" aria-hidden="true" />}
         />
         <span className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
       </span>
@@ -591,6 +596,11 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
         {article.summary}
       </p>
+      {article.imageAttribution && (
+        <p className="mt-1 text-[10px] text-muted-foreground">
+          Image: {article.imageAttribution}
+        </p>
+      )}
       <p className="mt-auto pt-3 text-xs font-medium text-muted-foreground">
         {t("portal.library.readTime", { minutes: article.readMinutes })}
       </p>
@@ -601,7 +611,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
 
 // ── 9. Symptoms slider ────────────────────────────────────────────────
 
-type SymptomSummary = { slug: string; title: string; titleBn: string | null; summary: string; image: string | null };
+type SymptomSummary = { slug: string; title: string; titleBn: string | null; summary: string; image: string | null; imageAlt: string | null; imageAttribution: string | null };
 
 export function SymptomsSlider() {
   const { t, lang } = useT();
@@ -653,11 +663,11 @@ export function SymptomsSlider() {
         <>
           <ul
             ref={scroller}
-            className="flex list-none gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]"
+            className="flex list-none snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]"
             aria-label={t("portal.section.symptoms")}
           >
             {data.items.map((s) => (
-              <li key={s.slug} className="w-64 shrink-0 sm:w-72">
+              <li key={s.slug} className="w-64 shrink-0 snap-start sm:w-72">
                 <PortalLink
                   view={{ name: "symptom", slug: s.slug }}
                   ctaLabel="symptom-card"
@@ -665,12 +675,11 @@ export function SymptomsSlider() {
                 >
                   {s.image ? (
                     <span className="relative block aspect-[4/3] w-full overflow-hidden bg-accent">
-                      <Image
+                      <HealthLibraryImage
                         src={s.image}
-                        alt=""
-                        fill
+                        alt={s.imageAlt ?? s.title}
                         sizes="18rem"
-                        className="object-cover"
+                        fallback={<Activity className="h-8 w-8" aria-hidden="true" />}
                       />
                     </span>
                   ) : (
@@ -685,6 +694,11 @@ export function SymptomsSlider() {
                     <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                       {s.summary}
                     </p>
+                    {s.imageAttribution && (
+                      <span className="mt-1 text-[10px] text-muted-foreground">
+                        Image: {s.imageAttribution}
+                      </span>
+                    )}
                     <span className="mt-auto pt-3 text-xs font-semibold text-primary">
                       {t("portal.cta.readMore")} →
                     </span>
@@ -705,7 +719,7 @@ export function SymptomsSlider() {
 
 // ── 10. Equipment gallery ─────────────────────────────────────────────
 
-type EquipmentSummary = { slug: string; name: string; nameBn: string | null; summary: string; icon: string; image: string | null };
+type EquipmentSummary = { slug: string; name: string; nameBn: string | null; summary: string; icon: string; image: string | null; imageAlt: string | null; imageAttribution: string | null };
 
 export function EquipmentGallery() {
   const { t, lang } = useT();
@@ -740,12 +754,12 @@ export function EquipmentGallery() {
             >
               {e.image ? (
                 <span className="relative block aspect-[4/3] w-full overflow-hidden bg-primary-soft">
-                  <Image
+                  <HealthLibraryImage
                     src={e.image}
-                    alt=""
-                    fill
+                    alt={e.imageAlt ?? e.name}
                     sizes="(min-width: 1024px) 12rem, 45vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="transition-transform duration-300 group-hover:scale-105"
+                    fallback={<ContentIcon name={e.icon} className="h-10 w-10" />}
                   />
                 </span>
               ) : (
@@ -753,8 +767,13 @@ export function EquipmentGallery() {
                   <ContentIcon name={e.icon} className="h-6 w-6" />
                 </span>
               )}
-              <span className="px-3 pb-4 text-xs font-bold leading-snug text-foreground group-hover:text-primary sm:text-sm">
+              <span className="flex flex-col px-3 pb-4 text-xs font-bold leading-snug text-foreground group-hover:text-primary sm:text-sm">
                 {lang === "bn" && e.nameBn ? e.nameBn : e.name}
+                {e.imageAttribution && (
+                  <span className="mt-1 text-[10px] font-normal text-muted-foreground">
+                    Image: {e.imageAttribution}
+                  </span>
+                )}
               </span>
             </PortalLink>
           ))}

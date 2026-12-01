@@ -8,6 +8,15 @@ type Auditable = {
   reviewedAt: string | null;
   medicalReviewer: { name: string; credentials: string } | null;
   image?: string | null;
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
+  imageReviewedAt?: string | null;
   relatedSlugs?: string[];
 };
 
@@ -101,6 +110,28 @@ for (const [collection, entries] of collections) {
     if (!entry.image?.trim()) {
       console.warn(`WARNING [${collection}/${entry.slug}]: missing licensed image or clearly labelled illustration`);
       warnings++;
+    } else {
+      const sourceIsHttps = (() => {
+        try {
+          const source = new URL(entry.imageSourceUrl ?? "");
+          return source.protocol === "https:" && Boolean(source.hostname);
+        } catch {
+          return false;
+        }
+      })();
+      const imageReviewComplete = entry.imageReviewStatus === "APPROVED"
+        && Boolean(entry.imageReviewedBy?.trim())
+        && Boolean(entry.imageReviewerCredentials?.trim())
+        && Boolean(entry.imageReviewerRegistrationNumber?.trim())
+        && Boolean(entry.imageReviewedAt && Number.isFinite(Date.parse(entry.imageReviewedAt)));
+      const provenanceComplete = Boolean(entry.imageAlt?.trim())
+        && sourceIsHttps
+        && Boolean(entry.imageLicense?.trim())
+        && Boolean(entry.imageAttribution?.trim());
+      if (!imageReviewComplete || !provenanceComplete) {
+        console.warn(`WARNING [${collection}/${entry.slug}]: image is withheld from public APIs until provenance, alt text, and independent image review are complete`);
+        warnings++;
+      }
     }
   }
 

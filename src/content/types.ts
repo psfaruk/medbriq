@@ -17,6 +17,8 @@
  *     treatment claims, no fear-based wording.
  */
 
+export type ImageReviewStatus = "PENDING" | "APPROVED" | "REJECTED";
+
 export type ContentStatus =
   | "DRAFT"
   | "EDITOR_REVIEW"
@@ -101,6 +103,22 @@ export type Article = {
   title: string;
   titleBn: string | null;
   summary: string;
+  /** Optional record-specific local illustration; falls back to category artwork when absent. */
+  image?: string | null;
+  /** Descriptive alternative text for a record-specific illustration. */
+  imageAlt?: string | null;
+  /** Original asset page or source URL; do not use an unverified URL. */
+  imageSourceUrl?: string | null;
+  /** SPDX identifier or clearly documented license name. */
+  imageLicense?: string | null;
+  /** Creator/organization credit required by the asset license. */
+  imageAttribution?: string | null;
+  /** Independent image suitability review; never infer approval from content approval. */
+  imageReviewStatus?: ImageReviewStatus;
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
+  imageReviewedAt?: string | null;
   category: ArticleCategorySlug;
   /** Search synonyms in English/Bangla; never used as diagnostic advice. */
   aliases?: string[];
@@ -139,6 +157,17 @@ export type SymptomGuide = {
   bodySystems?: string[];
   /** Library illustration path under /images/library/symptoms/ (optional). */
   image?: string | null;
+  /** Descriptive alternative text; avoid diagnostic or misleading claims. */
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
+  /** Independent image suitability review; never infer approval from content approval. */
+  imageReviewStatus?: ImageReviewStatus;
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
+  imageReviewedAt?: string | null;
   /** General, non-diagnostic meaning of the symptom. */
   whatItMeans: string;
   /** Commonly associated causes — framed as possibilities, never a diagnosis. */
@@ -171,6 +200,17 @@ export type EquipmentGuide = {
   bodySystems?: string[];
   /** Library illustration path under /images/library/equipment/ (optional). */
   image?: string | null;
+  /** Descriptive alt text and provenance for editorially approved assets. */
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
+  /** Independent image suitability review; never infer approval from content approval. */
+  imageReviewStatus?: ImageReviewStatus;
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
+  imageReviewedAt?: string | null;
   whatItIs: string;
   whatItMeasures: string;
   /** Plain-language description of the working principle (optional). */

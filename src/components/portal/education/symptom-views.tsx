@@ -8,7 +8,7 @@
  */
 
 import { useState } from "react";
-import Image from "next/image";
+import { HealthLibraryImage } from "./health-library-image";
 import { AlertTriangle, Activity, ArrowRight, CalendarDays, ShieldCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,7 +28,7 @@ import {
   useTrackPageView,
 } from "../shared";
 
-type ListResponse = { items: { slug: string; title: string; titleBn: string | null; summary: string; category: string | null; image: string | null }[]; total: number; searchTotal: number; categoryCounts: Record<string, number>; pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }; disclaimer: string };
+type ListResponse = { items: { slug: string; title: string; titleBn: string | null; summary: string; category: string | null; image: string | null; imageAlt: string | null; imageAttribution: string | null }[]; total: number; searchTotal: number; categoryCounts: Record<string, number>; pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }; disclaimer: string };
 type DetailResponse = { guide: SymptomGuide; disclaimer: string };
 
 const SYMPTOM_CATEGORIES = [
@@ -159,12 +159,12 @@ export function SymptomsHomeView() {
               >
                 {s.image ? (
                   <span className="relative block aspect-[4/3] w-full overflow-hidden bg-accent">
-                    <Image
+                    <HealthLibraryImage
                       src={s.image}
-                      alt=""
-                      fill
+                      alt={s.imageAlt ?? s.title}
                       sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 92vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105"
+                      fallback={<Activity className="h-8 w-8" aria-hidden="true" />}
                     />
                   </span>
                 ) : (
@@ -179,6 +179,11 @@ export function SymptomsHomeView() {
                   <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                     {s.summary}
                   </p>
+                  {s.imageAttribution && (
+                    <span className="mt-1 text-[10px] text-muted-foreground">
+                      Image: {s.imageAttribution}
+                    </span>
+                  )}
                   <span className="mt-auto pt-3 text-sm font-semibold text-primary">
                     {t("portal.cta.readMore")} →
                   </span>
@@ -244,17 +249,27 @@ export function SymptomDetailView({ slug }: { slug: string }) {
         <article>
           {guide.image && (
             <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-accent shadow-soft">
-              <Image
+              <HealthLibraryImage
                 src={guide.image}
-                alt=""
-                fill
+                alt={guide.imageAlt ?? guide.title}
                 sizes="(min-width: 768px) 48rem, 100vw"
-                className="object-cover"
+                priority
+                fallback={<Activity className="h-12 w-12" aria-hidden="true" />}
               />
               <span className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
-                AI-generated educational illustration
+Educational visual — not a diagnosis
               </span>
             </div>
+          )}
+          {guide.image && (guide.imageAttribution || guide.imageLicense || guide.imageSourceUrl?.startsWith("https://")) && (
+            <p className="-mt-3 mb-5 flex flex-wrap gap-x-2 text-[11px] text-muted-foreground">
+              {guide.imageAttribution && <>Image: {guide.imageAttribution}</>}
+              {guide.imageAttribution && guide.imageLicense && " · "}
+              {guide.imageLicense && <>License: {guide.imageLicense}</>}
+              {guide.imageSourceUrl?.startsWith("https://") && (
+                <a href={guide.imageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source</a>
+              )}
+            </p>
           )}
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl">
             {lang === "bn" && guide.titleBn ? guide.titleBn : guide.title}

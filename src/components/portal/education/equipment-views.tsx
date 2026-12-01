@@ -7,7 +7,7 @@
  */
 
 import { useState } from "react";
-import Image from "next/image";
+import { HealthLibraryImage } from "./health-library-image";
 import { Thermometer, FileQuestion, ArrowRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,8 @@ type ListResponse = {
     icon: string;
     category: string | null;
     image: string | null;
+    imageAlt: string | null;
+    imageAttribution: string | null;
   }[];
   total: number;
   searchTotal: number;
@@ -170,12 +172,12 @@ export function EquipmentHomeView() {
               >
                 <span className="relative block aspect-[4/3] w-full overflow-hidden bg-primary-soft">
                   {e.image ? (
-                    <Image
+                    <HealthLibraryImage
                       src={e.image}
-                      alt=""
-                      fill
+                      alt={e.imageAlt ?? e.name}
                       sizes="(min-width: 1024px) 15rem, (min-width: 640px) 28vw, 45vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105"
+                      fallback={<ContentIcon name={e.icon} className="h-10 w-10" />}
                     />
                   ) : (
                     <span className="flex h-full w-full items-center justify-center text-primary">
@@ -190,6 +192,11 @@ export function EquipmentHomeView() {
                   <span className="line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
                     {e.summary}
                   </span>
+                  {e.imageAttribution && (
+                    <span className="mt-1 text-[10px] text-muted-foreground">
+                      Image: {e.imageAttribution}
+                    </span>
+                  )}
                 </span>
               </PortalLink>
             ))}
@@ -252,20 +259,28 @@ export function EquipmentDetailView({ slug }: { slug: string }) {
           {/* Hero illustration + title */}
           {guide.image && (
             <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-primary-soft shadow-soft">
-              <Image
+              <HealthLibraryImage
                 src={guide.image}
-                alt=""
-                fill
+                alt={guide.imageAlt ?? guide.name}
                 sizes="(min-width: 768px) 48rem, 100vw"
-                className="object-cover"
-                priority={false}
+                fallback={<ContentIcon name={guide.icon} className="h-12 w-12" />}
               />
               <span
                 className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur"
               >
-                AI-generated illustration — not a product photograph
+Educational visual — not a product endorsement
               </span>
             </div>
+          )}
+          {guide.image && (guide.imageAttribution || guide.imageLicense || guide.imageSourceUrl?.startsWith("https://")) && (
+            <p className="-mt-3 mb-5 flex flex-wrap gap-x-2 text-[11px] text-muted-foreground">
+              {guide.imageAttribution && <>Image: {guide.imageAttribution}</>}
+              {guide.imageAttribution && guide.imageLicense && " · "}
+              {guide.imageLicense && <>License: {guide.imageLicense}</>}
+              {guide.imageSourceUrl?.startsWith("https://") && (
+                <a href={guide.imageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source</a>
+              )}
+            </p>
           )}
           <div className="flex items-center gap-4">
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
