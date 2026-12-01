@@ -1,5 +1,4 @@
 import { existsSync } from "node:fs";
-import { relative, resolve, sep } from "node:path";
 import { inspectImageAsset, type ImageState } from "./health-library-image-audit";
 
 export type ImageMetadataInput = {
@@ -138,7 +137,7 @@ export function imageBacklogToCsv(entries: ImageBacklogEntry[]): string {
   ];
   const escape = (value: unknown) => {
     const text = value == null ? "" : String(value);
-    return /[",\\r\\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
   return [
     columns.join(","),
