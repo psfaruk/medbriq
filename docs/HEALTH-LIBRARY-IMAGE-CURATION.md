@@ -11,7 +11,7 @@ bun run audit:health-library:images
 bun run report:health-library:images
 ```
 
-The report is written to `docs/health-library-image-backlog.json`. CI also uploads it as the `health-library-image-curation-backlog` artifact for 30 days on each pull request run.
+The report is written to `docs/health-library-image-backlog.json`. It includes overall totals and per-collection totals for Articles, Symptoms, and Equipment. CI also uploads it as the `health-library-image-curation-backlog` artifact for 30 days on each pull request run.
 
 ## What each status means
 
