@@ -8,6 +8,7 @@ type Auditable = {
   reviewedAt: string | null;
   medicalReviewer: { name: string; credentials: string } | null;
   image?: string | null;
+  relatedSlugs?: string[];
 };
 
 const collections: [string, Auditable[]][] = [
@@ -19,6 +20,7 @@ const collections: [string, Auditable[]][] = [
 let errors = 0;
 let warnings = 0;
 const total = collections.reduce((sum, [, entries]) => sum + entries.length, 0);
+const articleSlugs = new Set(ARTICLES.map((article) => article.slug));
 
 for (const [collection, entries] of collections) {
   const seen = new Set<string>();
@@ -34,6 +36,19 @@ for (const [collection, entries] of collections) {
       errors++;
     }
     seen.add(entry.slug);
+
+    if (collection === "articles") {
+      for (const relatedSlug of entry.relatedSlugs ?? []) {
+        if (!articleSlugs.has(relatedSlug)) {
+          console.error(`ERROR [articles/${entry.slug}]: unresolved related article "${relatedSlug}"`);
+          errors++;
+        }
+        if (relatedSlug === entry.slug) {
+          console.error(`ERROR [articles/${entry.slug}]: article cannot link to itself`);
+          errors++;
+        }
+      }
+    }
 
     if (!entry.summary.trim()) {
       console.error(`ERROR [${collection}/${entry.slug}]: missing summary`);
