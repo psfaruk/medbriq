@@ -1,10 +1,33 @@
 import { ARTICLES as ARTICLES_CORE } from "./library/articles";
 import { ARTICLES_BATCH1 } from "./library/articles-batch1";
 import { ARTICLES_BATCH2 } from "./library/articles-batch2";
+import { ARTICLES_BATCH3 } from "./library/articles-batch3";
+import { ARTICLES_BATCH4 } from "./library/articles-batch4";
+import { ARTICLES_BATCH5 } from "./library/articles-batch5";
+import { ARTICLES_BATCH6 } from "./library/articles-batch6";
+import { ARTICLES_BATCH7 } from "./library/articles-batch7";
+import { ARTICLES_BATCH8 } from "./library/articles-batch8";
+import { ARTICLES_BATCH9 } from "./library/articles-batch9";
+import { ARTICLES_BATCH10 } from "./library/articles-batch10";
+import { ARTICLES_BATCH11 } from "./library/articles-batch11";
+import { ARTICLES_BATCH12 } from "./library/articles-batch12";
 import { SYMPTOM_GUIDES as SYMPTOM_GUIDES_CORE } from "./library/symptoms";
 import { SYMPTOM_GUIDES_BATCH2 } from "./library/symptoms-batch2";
+import { SYMPTOM_GUIDES_BATCH3 } from "./library/symptoms-batch3";
+import { SYMPTOM_GUIDES_BATCH4 } from "./library/symptoms-batch4";
+import { SYMPTOM_GUIDES_BATCH5 } from "./library/symptoms-batch5";
+import { SYMPTOM_GUIDES_BATCH6 } from "./library/symptoms-batch6";
+import { SYMPTOM_GUIDES_BATCH7 } from "./library/symptoms-batch7";
+import { SYMPTOM_GUIDES_BATCH8 } from "./library/symptoms-batch8";
+import { SYMPTOM_GUIDES_BATCH9 } from "./library/symptoms-batch9";
 import { EQUIPMENT_GUIDES as EQUIPMENT_GUIDES_CORE } from "./library/equipment";
 import { EQUIPMENT_GUIDES_BATCH2 } from "./library/equipment-batch2";
+import { EQUIPMENT_GUIDES_BATCH3 } from "./library/equipment-batch3";
+import { EQUIPMENT_GUIDES_BATCH4 } from "./library/equipment-batch4";
+import { EQUIPMENT_GUIDES_BATCH5 } from "./library/equipment-batch5";
+import { EQUIPMENT_GUIDES_BATCH6 } from "./library/equipment-batch6";
+import { EQUIPMENT_GUIDES_BATCH7 } from "./library/equipment-batch7";
+import { EQUIPMENT_GUIDES_BATCH8 } from "./library/equipment-batch8";
 import { CHILDREN_GALLERY, FAMILY_GALLERY } from "./library/galleries";
 import { FAQ_ITEMS } from "./faq";
 import { AWARENESS_EVENTS } from "./awareness-calendar";
@@ -30,13 +53,27 @@ import {
  */
 
 /** All library articles (core + editorial batches), single flat list. */
-const ARTICLES = [...ARTICLES_CORE, ...ARTICLES_BATCH1, ...ARTICLES_BATCH2];
+const ARTICLES = [
+  ...ARTICLES_CORE,
+  ...ARTICLES_BATCH1,
+  ...ARTICLES_BATCH2,
+  ...ARTICLES_BATCH3,
+  ...ARTICLES_BATCH4,
+  ...ARTICLES_BATCH5,
+  ...ARTICLES_BATCH6,
+  ...ARTICLES_BATCH7,
+  ...ARTICLES_BATCH8,
+  ...ARTICLES_BATCH9,
+  ...ARTICLES_BATCH10,
+  ...ARTICLES_BATCH11,
+  ...ARTICLES_BATCH12,
+];
 
 /** All published-eligible symptom guides (batches merged, samples kept out of listing). */
-const SYMPTOM_GUIDES = [...SYMPTOM_GUIDES_CORE, ...SYMPTOM_GUIDES_BATCH2];
+const SYMPTOM_GUIDES = [...SYMPTOM_GUIDES_CORE, ...SYMPTOM_GUIDES_BATCH2, ...SYMPTOM_GUIDES_BATCH3, ...SYMPTOM_GUIDES_BATCH4, ...SYMPTOM_GUIDES_BATCH5, ...SYMPTOM_GUIDES_BATCH6, ...SYMPTOM_GUIDES_BATCH7, ...SYMPTOM_GUIDES_BATCH8, ...SYMPTOM_GUIDES_BATCH9];
 
 /** All equipment guides (batches merged). */
-const EQUIPMENT_GUIDES = [...EQUIPMENT_GUIDES_CORE, ...EQUIPMENT_GUIDES_BATCH2];
+const EQUIPMENT_GUIDES = [...EQUIPMENT_GUIDES_CORE, ...EQUIPMENT_GUIDES_BATCH2, ...EQUIPMENT_GUIDES_BATCH3, ...EQUIPMENT_GUIDES_BATCH4, ...EQUIPMENT_GUIDES_BATCH5, ...EQUIPMENT_GUIDES_BATCH6, ...EQUIPMENT_GUIDES_BATCH7, ...EQUIPMENT_GUIDES_BATCH8];
 
 export * from "./types";
 export {

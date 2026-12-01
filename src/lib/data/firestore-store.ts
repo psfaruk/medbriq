@@ -2002,6 +2002,32 @@ export class FirestoreStore implements DataStore {
     };
   }
 
+  async getPlatformSetting(key: string): Promise<string | null> {
+    const snap = await this.fs.collection("platform_settings").doc(key).get();
+    if (!snap.exists) return null;
+    const data = snap.data() as { value?: string };
+    return typeof data.value === "string" ? data.value : null;
+  }
+
+  async listPlatformSettings(prefix: string): Promise<{ key: string; value: string }[]> {
+    const snap = await this.fs.collection("platform_settings").get();
+    return snap.docs
+      .filter((doc) => doc.id.startsWith(prefix))
+      .map((doc) => {
+        const data = doc.data() as { value?: string };
+        return { key: doc.id, value: typeof data.value === "string" ? data.value : "" };
+      })
+      .filter((item) => item.value.length > 0);
+  }
+
+  async setPlatformSetting(key: string, value: string, updatedBy: string | null): Promise<void> {
+    await this.fs.collection("platform_settings").doc(key).set({
+      value,
+      updatedBy,
+      updatedAt: new Date().toISOString(),
+    }, { merge: true });
+  }
+
   async listAuditLogs(limit: number): Promise<AuditLogRecord[]> {
     // orderBy on a single field (+ limit) uses the automatic single-field index.
     const snap = await this.fs

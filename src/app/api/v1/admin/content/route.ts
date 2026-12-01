@@ -30,7 +30,7 @@ export async function GET() {
       workflow: CONTENT_STATUSES,
       author: CONTENT_AUTHOR,
       policy:
-        "Medical content may only be force-published after qualified medical review. Demo items ship with medicalReviewer null — the honest 'medical review pending' label stays visible until a real review is recorded.",
+        "Editorial and medical review stages are persisted with reviewer identity and audit history. Only verified doctors with a registered profile can record medical review. Public serving additionally requires the source module to be marked PUBLISHED; overrides cannot bypass review.",
     });
   } catch (err) {
     return handleRouteError(err);

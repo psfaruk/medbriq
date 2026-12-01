@@ -13,6 +13,9 @@ import { CONTENT_AUTHOR } from "../types";
 export const SYMPTOM_GUIDES: SymptomGuide[] = [
   {
     slug: "fever",
+    aliases: ["pyrexia","high temperature"],
+    aliasesBn: ["জ্বর","গা গরম","তাপমাত্রা বেড়ে যাওয়া"],
+    bodySystems: ["general","infectious"],
     title: "Understanding Fever",
     titleBn: "জ্বর কী এবং কখন চিন্তা করা দরকার",
     category: "General Symptoms",
@@ -67,6 +70,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "headache",
+    aliases: ["cephalalgia","head pain"],
+    aliasesBn: ["মাথাব্যথা","মাথা ধরা"],
+    bodySystems: ["nervous"],
     title: "Understanding Headache",
     titleBn: "মাথাব্যথা কী এবং কখন চিন্তা করা দরকার",
     category: "General Symptoms",
@@ -120,6 +126,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "cough",
+    aliases: ["tussis","persistent cough"],
+    aliasesBn: ["কাশি","খুকখুক কাশি"],
+    bodySystems: ["respiratory"],
     title: "Understanding Cough",
     titleBn: "কাশি কী এবং কখন চিন্তা করা দরকার",
     category: "Respiratory and Heart Symptoms",
@@ -173,6 +182,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "chest-discomfort",
+    aliases: ["chest pain","chest tightness"],
+    aliasesBn: ["বুকে ব্যথা","বুকে চাপ","বুক ধড়ফড়"],
+    bodySystems: ["cardiovascular","respiratory"],
     title: "Understanding Chest Discomfort",
     titleBn: "বুকে অস্বস্তি কী এবং কখন জরুরি সাহায্য নেওয়া দরকার",
     category: "Respiratory and Heart Symptoms",

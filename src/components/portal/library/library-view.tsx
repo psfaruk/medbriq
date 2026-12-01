@@ -5,7 +5,7 @@
  * symptom + equipment hubs. Public — no account required.
  */
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Search, BookOpen, Activity, Thermometer, X, Baby, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,10 +21,18 @@ import {
 } from "../shared";
 import { ArticleCard, categoryLabel, type ArticleSummary } from "../home/sections";
 
+type LibraryProgress = {
+  targetTotal: number;
+  publishedTotal: number;
+  progressPercent: number;
+  collections: Array<{ key: string; label: string; target: number; published: number; remaining: number; progressPercent: number }>;
+};
+
 type LibraryResponse = {
   items: ArticleSummary[];
   categories: ArticleCategory[];
   disclaimer: string;
+  pagination?: { page: number; limit: number; total: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean };
 };
 
 export default function LibraryView({
@@ -36,25 +44,19 @@ export default function LibraryView({
   useTrackPageView("library");
   const [q, setQ] = useState("");
   const [category, setCategory] = useState<string>(initial?.category ?? "all");
+  const [page, setPage] = useState(1);
+  const query = new URLSearchParams({ page: String(page), limit: "18" });
+  if (category !== "all") query.set("category", category);
+  if (q.trim()) query.set("q", q.trim());
 
   const { data, loading, error, reload } = usePortalData<LibraryResponse>(
-    "/api/v1/content/articles"
+    `/api/v1/content/articles?${query.toString()}`,
+    [page, category, q]
   );
+  const progress = usePortalData<LibraryProgress>("/api/v1/content/stats");
 
-  const filtered = useMemo(() => {
-    const items = data?.items ?? [];
-    const needle = q.trim().toLowerCase();
-    return items.filter((a) => {
-      if (category !== "all" && a.category !== category) return false;
-      if (!needle) return true;
-      return (
-        a.title.toLowerCase().includes(needle) ||
-        (a.titleBn ?? "").includes(needle) ||
-        a.summary.toLowerCase().includes(needle)
-      );
-    });
-  }, [data, q, category, lang]);
-
+  const items = data?.items ?? [];
+  const pagination = data?.pagination;
   const categories = data?.categories ?? [];
 
   return (
@@ -76,6 +78,30 @@ export default function LibraryView({
           shows its honest review status.
         </DemoNotice>
       </div>
+
+      {progress.data && (
+        <section aria-labelledby="library-progress-title" className="mb-7 rounded-2xl border border-border bg-card p-4 sm:p-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 id="library-progress-title" className="text-base font-bold text-foreground">Health Library coverage</h2>
+              <p className="mt-1 text-xs text-muted-foreground">Published and publicly available records only — drafts and pending reviews are excluded.</p>
+            </div>
+            <p className="text-sm font-bold text-primary">{progress.data.publishedTotal} / {progress.data.targetTotal} published</p>
+          </div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Health Library published coverage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.data.progressPercent}>
+            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress.data.progressPercent}%` }} />
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {progress.data.collections.map((collection) => (
+              <div key={collection.key} className="rounded-xl bg-muted/50 p-3">
+                <p className="text-[11px] font-medium leading-snug text-muted-foreground">{collection.label}</p>
+                <p className="mt-1 text-sm font-bold tabular-nums text-foreground">{collection.published} <span className="font-normal text-muted-foreground">/ {collection.target}</span></p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">{collection.remaining} remaining</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Hubs */}
       <div className="mb-8 grid gap-4 sm:grid-cols-2">
@@ -154,14 +180,14 @@ export default function LibraryView({
         <CategoryChip
           label={t("portal.library.allCategories")}
           active={category === "all"}
-          onClick={() => setCategory("all")}
+          onClick={() => { setCategory("all"); setPage(1); }}
         />
         {categories.map((c) => (
           <CategoryChip
             key={c.slug}
             label={lang === "bn" ? c.nameBn : c.name}
             active={category === c.slug}
-            onClick={() => setCategory(c.slug)}
+            onClick={() => { setCategory(c.slug); setPage(1); }}
           />
         ))}
       </nav>
@@ -180,7 +206,7 @@ export default function LibraryView({
           />
           <Input
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => { setQ(e.target.value); setPage(1); }}
             placeholder={t("portal.library.searchPlaceholder")}
             aria-label={t("portal.library.searchPlaceholder")}
             className="h-11 pl-9"
@@ -192,7 +218,7 @@ export default function LibraryView({
             variant="ghost"
             size="icon"
             aria-label={t("portal.doctor.clear")}
-            onClick={() => setQ("")}
+            onClick={() => { setQ(""); setPage(1); }}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -207,7 +233,7 @@ export default function LibraryView({
         </div>
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
-      {data && filtered.length === 0 && (
+      {data && items.length === 0 && (
         <EmptyState
           icon={<BookOpen className="h-6 w-6" />}
           title={t("portal.library.noResults")}
@@ -219,6 +245,7 @@ export default function LibraryView({
               onClick={() => {
                 setQ("");
                 setCategory("all");
+                setPage(1);
               }}
             >
               {t("portal.doctor.clear")}
@@ -226,18 +253,43 @@ export default function LibraryView({
           }
         />
       )}
-      {data && filtered.length > 0 && (
+      {data && items.length > 0 && (
         <>
           <p className="mb-4 text-sm font-semibold text-muted-foreground" aria-live="polite">
             {category === "all"
-              ? `${filtered.length} ${t("portal.library.latest").toLowerCase()}`
-              : `${filtered.length} in ${categoryLabel(category)}`}
+              ? `${pagination?.total ?? items.length} ${t("portal.library.latest").toLowerCase()}`
+              : `${pagination?.total ?? items.length} in ${categoryLabel(category)}`}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((a) => (
+            {items.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
+          {pagination && pagination.totalPages > 1 && (
+            <nav className="mt-7 flex items-center justify-center gap-3" aria-label="Library pagination">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!pagination.hasPreviousPage || loading}
+                onClick={() => setPage((current) => Math.max(1, current - 1))}
+              >
+                Previous
+              </Button>
+              <span className="text-sm text-muted-foreground" aria-live="polite">
+                Page {pagination.page} of {pagination.totalPages}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!pagination.hasNextPage || loading}
+                onClick={() => setPage((current) => current + 1)}
+              >
+                Next
+              </Button>
+            </nav>
+          )}
         </>
       )}
     </main>

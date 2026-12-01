@@ -62,7 +62,8 @@ export type ArticleCategorySlug =
   | "preventive-health"
   | "medical-conditions"
   | "first-aid"
-  | "medical-tests";
+  | "medical-tests"
+  | "care-processes";
 
 export type ArticleCategory = {
   slug: ArticleCategorySlug;
@@ -85,6 +86,7 @@ export const ARTICLE_CATEGORIES: ArticleCategory[] = [
   { slug: "medical-conditions", name: "Medical Conditions", nameBn: "চিকিৎসা সম্পর্কে ধারণা", description: "Plain-language overviews of common chronic conditions." },
   { slug: "first-aid", name: "First Aid", nameBn: "প্রাথমিক চিকিৎসা", description: "Immediate steps for common injuries — and when to call for help." },
   { slug: "medical-tests", name: "Medical Tests & Reports", nameBn: "মেডিকেল পরীক্ষা", description: "What common lab tests measure and what they do not." },
+  { slug: "care-processes", name: "Care Processes", nameBn: "চিকিৎসা সেবার ধাপ", description: "Patient-friendly explainers about appointments, referrals and care journeys." },
 ];
 
 export type ArticleSection = {
@@ -100,6 +102,12 @@ export type Article = {
   titleBn: string | null;
   summary: string;
   category: ArticleCategorySlug;
+  /** Search synonyms in English/Bangla; never used as diagnostic advice. */
+  aliases?: string[];
+  aliasesBn?: string[];
+  /** Optional structured navigation facets for library discovery. */
+  bodySystems?: string[];
+  specialties?: string[];
   /** 3-6 takeaway bullets shown in a highlighted box. */
   keyPoints: string[];
   sections: ArticleSection[];
@@ -125,6 +133,10 @@ export type SymptomGuide = {
   summary: string;
   /** Broad educational grouping shown as filter chips (optional). */
   category?: SymptomCategory;
+  /** Search synonyms and navigation facets; descriptive, not diagnostic. */
+  aliases?: string[];
+  aliasesBn?: string[];
+  bodySystems?: string[];
   /** Library illustration path under /images/library/symptoms/ (optional). */
   image?: string | null;
   /** General, non-diagnostic meaning of the symptom. */
@@ -153,6 +165,10 @@ export type EquipmentGuide = {
   summary: string;
   /** Broad educational grouping shown as filter chips (optional). */
   category?: EquipmentCategory;
+  /** Search synonyms and navigation facets; descriptive, not diagnostic. */
+  aliases?: string[];
+  aliasesBn?: string[];
+  bodySystems?: string[];
   /** Library illustration path under /images/library/equipment/ (optional). */
   image?: string | null;
   whatItIs: string;

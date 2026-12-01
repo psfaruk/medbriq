@@ -23,6 +23,7 @@ import {
   UserRound,
   Settings,
   ShieldCheck,
+  ClipboardCheck,
 } from "lucide-react";
 import DashboardShell, { type NavItem } from "@/components/app/dashboard-shell";
 import { useAppStore } from "@/lib/app-state";
@@ -43,6 +44,7 @@ import EarningsSection from "./sections/earnings";
 import ReviewsSection from "./sections/reviews";
 import ProfileSection from "./sections/profile";
 import SettingsSection from "./sections/settings";
+import HealthContentReviewSection from "./sections/health-content-review";
 
 const SECTION_KEYS = [
   "overview",
@@ -55,6 +57,7 @@ const SECTION_KEYS = [
   "chambers",
   "earnings",
   "reviews",
+  "health-review",
   "profile",
   "settings",
 ] as const;
@@ -100,6 +103,7 @@ function DoctorDashboardInner({
     { key: "chambers", group: "Practice", label: t("doctorNav.chambers"), icon: Building2 },
     { key: "earnings", group: "Growth", label: t("doctorNav.earnings"), icon: Wallet },
     { key: "reviews", group: "Growth", label: t("doctorNav.reviews"), icon: MessageSquareQuote },
+    { key: "health-review", group: "Account & trust", label: "Health content review", icon: ClipboardCheck },
     { key: "vvs", group: "Account & trust", label: t("doctorNav.vvs"), icon: ShieldCheck },
     { key: "profile", group: "Account & trust", label: t("doctorNav.profile"), icon: UserRound },
     { key: "settings", group: "Account & trust", label: t("doctorNav.settings"), icon: Settings },
@@ -123,6 +127,7 @@ function DoctorDashboardInner({
         {activeSection === "chambers" ? <ChambersSection /> : null}
         {activeSection === "earnings" ? <EarningsSection /> : null}
         {activeSection === "reviews" ? <ReviewsSection /> : null}
+        {activeSection === "health-review" ? <HealthContentReviewSection /> : null}
         {activeSection === "profile" ? <ProfileSection /> : null}
         {activeSection === "settings" ? <SettingsSection /> : null}
       </div>

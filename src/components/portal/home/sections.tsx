@@ -113,6 +113,27 @@ const EXPLORE_CARDS: {
     image: "/images/library/children/pediatric-doctor-exam.png",
     alt: "",
   },
+  {
+    key: "Diseases & Conditions",
+    sub: "রোগ ও স্বাস্থ্যসমস্যা সম্পর্কে বিস্তারিত",
+    view: { name: "library", category: "medical-conditions" },
+    image: "/images/cinematic/cta-education.jpg",
+    alt: "Health education materials",
+  },
+  {
+    key: "Tests & Scans",
+    sub: "পরীক্ষা, স্ক্যান ও রিপোর্ট বোঝার গাইড",
+    view: { name: "library", category: "medical-tests" },
+    image: "/images/cinematic/scene-hospital.jpg",
+    alt: "Modern hospital diagnostic services",
+  },
+  {
+    key: "Care & Treatment Processes",
+    sub: "চিকিৎসার ধাপ ও রোগী-সহায়তা প্রক্রিয়া",
+    view: { name: "library", category: "care-processes" },
+    image: "/images/cinematic/scene-surgery.jpg",
+    alt: "Clinical care environment",
+  },
 ];
 
 export function ServiceCategories() {
@@ -436,6 +457,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "medical-conditions": "Medical Conditions",
   "first-aid": "First Aid",
   "medical-tests": "Medical Tests",
+  "care-processes": "Care Processes",
 };
 
 export function categoryLabel(slug: string): string {
@@ -445,7 +467,7 @@ export function categoryLabel(slug: string): string {
 export function HealthArticles() {
   const { t } = useT();
   const { data, loading, error } = usePortalData<{ items: ArticleSummary[] }>(
-    "/api/v1/content/articles"
+    "/api/v1/content/articles?page=1&limit=6"
   );
   const events = upcomingEvents(new Date().getMonth() + 1, 3);
 

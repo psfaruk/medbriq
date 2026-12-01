@@ -13,6 +13,9 @@ import { CONTENT_AUTHOR } from "../types";
 export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
   {
     slug: "blood-pressure-monitor",
+    aliases: ["sphygmomanometer","BP monitor"],
+    aliasesBn: ["রক্তচাপ মাপার যন্ত্র","বিপি মেশিন","প্রেশার মেশিন"],
+    bodySystems: ["cardiovascular"],
     name: "Blood Pressure Monitor",
     nameBn: "রক্তচাপ মাপার যন্ত্র",
     category: "Monitoring and Basic Equipment",
@@ -71,6 +74,9 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
   },
   {
     slug: "glucometer",
+    aliases: ["blood glucose meter","glucose meter"],
+    aliasesBn: ["গ্লুকোমিটার","সুগার মাপার যন্ত্র","রক্তে শর্করা মাপার যন্ত্র"],
+    bodySystems: ["endocrine","metabolic"],
     name: "Glucometer",
     nameBn: "রক্তে শর্করা মাপার যন্ত্র",
     category: "Monitoring and Basic Equipment",
@@ -130,6 +136,9 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
   },
   {
     slug: "thermometer",
+    aliases: ["digital thermometer","temperature meter"],
+    aliasesBn: ["থার্মোমিটার","জ্বর মাপার যন্ত্র","তাপমাত্রা মাপার যন্ত্র"],
+    bodySystems: ["general"],
     name: "Thermometer",
     nameBn: "থার্মোমিটার",
     category: "Monitoring and Basic Equipment",

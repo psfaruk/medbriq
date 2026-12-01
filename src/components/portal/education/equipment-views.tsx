@@ -6,11 +6,12 @@
  * Illustration-led 3D renders + icons — never an unverified marketplace.
  */
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Thermometer, FileQuestion, ArrowRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import type { EquipmentGuide } from "@/content";
 import { useT, EmptyState, ErrorState, DemoNotice } from "@/components/app/shared/ui-kit";
 import { cn } from "@/lib/utils";
@@ -35,6 +36,10 @@ type ListResponse = {
     category: string | null;
     image: string | null;
   }[];
+  total: number;
+  searchTotal: number;
+  categoryCounts: Record<string, number>;
+  pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean };
   disclaimer: string;
 };
 type DetailResponse = { guide: EquipmentGuide; disclaimer: string };
@@ -56,14 +61,16 @@ export function EquipmentHomeView() {
   const { t, lang } = useT();
   useTrackPageView("equipment");
   const [category, setCategory] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+  const [page, setPage] = useState(1);
+  const params = new URLSearchParams({ page: String(page), limit: "18" });
+  if (category) params.set("category", category);
+  if (q.trim()) params.set("q", q.trim());
   const { data, loading, error, reload } = usePortalData<ListResponse>(
-    "/api/v1/content/equipment"
+    `/api/v1/content/equipment?${params.toString()}`,
+    [page, category, q]
   );
-
-  const items = useMemo(
-    () => (data ? data.items.filter((e) => !category || e.category === category) : []),
-    [data, category]
-  );
+  const items = data?.items ?? [];
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -102,16 +109,26 @@ export function EquipmentHomeView() {
         </div>
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
-      {data && data.items.length === 0 && (
-        <EmptyState icon={<Thermometer className="h-6 w-6" />} title="No equipment guides published yet." />
+      {data && (
+        <div className="mb-4 max-w-xl">
+          <Input
+            value={q}
+            onChange={(event) => { setQ(event.target.value); setPage(1); }}
+            placeholder="Search equipment in English or বাংলা"
+            aria-label="Search medical equipment guides"
+          />
+        </div>
       )}
-      {data && data.items.length > 0 && (
+      {data && data.total === 0 && (
+        <EmptyState icon={<Thermometer className="h-6 w-6" />} title={q ? "No matching equipment guides." : "No equipment guides published yet."} />
+      )}
+      {data && data.total > 0 && (
         <>
           {/* Category filter chips */}
           <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
             <button
               type="button"
-              onClick={() => setCategory(null)}
+              onClick={() => { setCategory(null); setPage(1); }}
               aria-pressed={category === null}
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
@@ -120,16 +137,16 @@ export function EquipmentHomeView() {
                   : "border-border bg-card text-muted-foreground hover:bg-muted"
               )}
             >
-              All ({data.items.length})
+              All ({data.searchTotal})
             </button>
             {EQUIPMENT_CATEGORIES.map((c) => {
-              const count = data.items.filter((e) => e.category === c).length;
+              const count = data.categoryCounts[c] ?? 0;
               if (count === 0) return null;
               return (
                 <button
                   key={c}
                   type="button"
-                  onClick={() => setCategory(category === c ? null : c)}
+                  onClick={() => { setCategory(category === c ? null : c); setPage(1); }}
                   aria-pressed={category === c}
                   className={cn(
                     "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
@@ -177,6 +194,13 @@ export function EquipmentHomeView() {
               </PortalLink>
             ))}
           </div>
+          {data.pagination && data.pagination.totalPages > 1 && (
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <Button size="sm" variant="outline" disabled={!data.pagination.hasPreviousPage} onClick={() => setPage((value) => Math.max(1, value - 1))}>Previous</Button>
+              <span className="text-xs text-muted-foreground">Page {data.pagination.page} of {data.pagination.totalPages}</span>
+              <Button size="sm" variant="outline" disabled={!data.pagination.hasNextPage} onClick={() => setPage((value) => value + 1)}>Next</Button>
+            </div>
+          )}
         </>
       )}
     </main>
