@@ -19,8 +19,9 @@ The report is written to `docs/health-library-image-backlog.json`. It includes o
 - `assetState=missing_metadata`: the content record has no image path. The report suggests a destination path only; it does not create a file.
 - `assetState=missing_file`: the record points to a local path whose file is absent.
 - `assetState=invalid_path`: the path is outside the approved image directory or uses an unsupported path form.
+- `sourceStatus=invalid`: the recorded source URL is malformed or is not HTTPS.
 
-For an existing image, the report separately tracks `altTextStatus`, `sourceStatus`, `licenseStatus`, and `attributionStatus`. Values marked `missing` are editorial work, not assumed facts. Values marked `recorded` mean a value was entered; they are not automatically verified.
+For an existing image, the report separately tracks `altTextStatus`, `sourceStatus`, `licenseStatus`, and `attributionStatus`. Values marked `missing` are editorial work, not assumed facts. Source URLs must be syntactically valid HTTPS URLs. Values marked `recorded` mean a value was entered; they are not automatically verified.
 
 ## Adding an image safely
 
