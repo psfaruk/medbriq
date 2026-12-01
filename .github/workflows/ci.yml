@@ -53,6 +53,9 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      - name: Health Library pagination tests
+        run: bun run test:health-library
+
   build:
     name: Production build
     runs-on: ubuntu-latest
