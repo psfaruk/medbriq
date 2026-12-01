@@ -532,12 +532,34 @@ export function HealthArticles() {
 export function ArticleCard({ article }: { article: ArticleSummary }) {
   const { t, lang } = useT();
   const title = lang === "bn" && article.titleBn ? article.titleBn : article.title;
+  const visual =
+    article.category === "childrens-health"
+      ? "/images/library/children/pediatric-doctor-exam.png"
+      : article.category === "elderly-care"
+        ? "/images/library/family/grandparents-care.png"
+        : article.category === "medical-tests"
+          ? "/images/library/family/affordable-diagnostics.png"
+          : article.category === "first-aid"
+            ? "/images/library/family/community-clinic-exam.png"
+            : "/images/cinematic/cta-education.jpg";
+
   return (
     <PortalLink
       view={{ name: "article", slug: article.slug }}
       ctaLabel="article-card"
-      className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
+      <span className="relative block aspect-[16/9] w-full overflow-hidden bg-accent">
+        <Image
+          src={visual}
+          alt=""
+          fill
+          sizes="(min-width: 640px) 22rem, 92vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+        <span className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
+      </span>
+      <span className="flex flex-1 flex-col p-5">
       <p className="text-[11px] font-bold uppercase tracking-wider text-[#0f8f87]">
         {categoryLabel(article.category)}
       </p>
@@ -550,6 +572,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <p className="mt-auto pt-3 text-xs font-medium text-muted-foreground">
         {t("portal.library.readTime", { minutes: article.readMinutes })}
       </p>
+      </span>
     </PortalLink>
   );
 }
