@@ -38,3 +38,36 @@ describe("Health Library image gallery UI contracts", () => {
     expect(home).toContain("Illustration for");
   });
 });
+
+  test("symptom and equipment detail galleries expose alt text and provenance", () => {
+    const symptoms = read("src/components/portal/education/symptom-views.tsx");
+    const equipment = read("src/components/portal/education/equipment-views.tsx");
+    for (const source of [symptoms, equipment]) {
+      expect(source).toContain("alt={guide.imageAlt ??");
+      expect(source).toContain("guide.imageAttribution");
+      expect(source).toContain("guide.imageLicense");
+      expect(source).toContain('rel="noopener noreferrer"');
+      expect(source).toContain('Educational visual');
+    }
+  });
+
+  test("article detail gallery displays alt text, source, license and attribution", () => {
+    const article = read("src/components/portal/library/article-view.tsx");
+    expect(article).toContain("alt={article.imageAlt ??");
+    expect(article).toContain("article.imageAttribution");
+    expect(article).toContain("article.imageLicense");
+    expect(article).toContain("article.imageSourceUrl");
+    expect(article).toContain('rel="noopener noreferrer"');
+  });
+
+  test("mobile image frames reserve space and use responsive image size hints", () => {
+    const article = read("src/components/portal/library/article-view.tsx");
+    const symptoms = read("src/components/portal/education/symptom-views.tsx");
+    const equipment = read("src/components/portal/education/equipment-views.tsx");
+    expect(article).toContain("aspect-[16/9]");
+    expect(symptoms).toContain("aspect-[4/3]");
+    expect(equipment).toContain("aspect-[4/3]");
+    for (const source of [article, symptoms, equipment]) {
+      expect(source).toContain("sizes=");
+    }
+  });
