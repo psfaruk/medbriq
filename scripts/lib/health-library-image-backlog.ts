@@ -1,0 +1,75 @@
+import { existsSync } from "node:fs";
+import { relative, resolve, sep } from "node:path";
+import { inspectImageAsset, type ImageState } from "./health-library-image-audit";
+
+export type ImageMetadataInput = {
+  slug: string;
+  title?: string;
+  name?: string;
+  titleBn?: string | null;
+  nameBn?: string | null;
+  image?: string | null;
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
+};
+
+export type ImageBacklogEntry = {
+  collection: string;
+  slug: string;
+  label: string;
+  labelBn: string | null;
+  assetState: ImageState;
+  imagePath: string | null;
+  expectedPath: string;
+  altTextStatus: "provided" | "missing" | "not_applicable";
+  sourceStatus: "recorded" | "missing" | "not_applicable";
+  licenseStatus: "recorded" | "missing" | "not_applicable";
+  attributionStatus: "recorded" | "missing" | "not_applicable";
+  sourceUrl: string | null;
+  license: string | null;
+  attribution: string | null;
+};
+
+export function buildImageBacklogEntry(
+  collection: string,
+  entry: ImageMetadataInput,
+  publicRoot: string,
+  fileExists: (path: string) => boolean = existsSync,
+): ImageBacklogEntry {
+  const hasImage = Boolean(entry.image?.trim());
+  const recorded = (value: string | null | undefined) => Boolean(value?.trim());
+  return {
+    collection,
+    slug: entry.slug,
+    label: entry.title ?? entry.name ?? entry.slug,
+    labelBn: entry.titleBn ?? entry.nameBn ?? null,
+    assetState: inspectImageAsset(entry.image, publicRoot, fileExists),
+    imagePath: hasImage ? entry.image!.trim() : null,
+    expectedPath: hasImage
+      ? entry.image!.trim()
+      : `/images/library/${collection}/${entry.slug}.png`,
+    altTextStatus: !hasImage ? "not_applicable" : recorded(entry.imageAlt) ? "provided" : "missing",
+    sourceStatus: !hasImage ? "not_applicable" : recorded(entry.imageSourceUrl) ? "recorded" : "missing",
+    licenseStatus: !hasImage ? "not_applicable" : recorded(entry.imageLicense) ? "recorded" : "missing",
+    attributionStatus: !hasImage ? "not_applicable" : recorded(entry.imageAttribution) ? "recorded" : "missing",
+    sourceUrl: entry.imageSourceUrl ?? null,
+    license: entry.imageLicense ?? null,
+    attribution: entry.imageAttribution ?? null,
+  };
+}
+
+export function summarizeImageBacklog(entries: ImageBacklogEntry[]) {
+  return {
+    totalRecords: entries.length,
+    presentAssets: entries.filter((entry) => entry.assetState === "present").length,
+    missingImageMetadata: entries.filter((entry) => entry.assetState === "missing_metadata").length,
+    invalidPaths: entries.filter((entry) => entry.assetState === "invalid_path").length,
+    missingFiles: entries.filter((entry) => entry.assetState === "missing_file").length,
+    missingAltText: entries.filter((entry) => entry.altTextStatus === "missing").length,
+    missingSource: entries.filter((entry) => entry.sourceStatus === "missing").length,
+    missingLicense: entries.filter((entry) => entry.licenseStatus === "missing").length,
+    missingAttribution: entries.filter((entry) => entry.attributionStatus === "missing").length,
+  };
+}
