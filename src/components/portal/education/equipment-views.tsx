@@ -7,7 +7,7 @@
  */
 
 import { useState } from "react";
-import Image from "next/image";
+import { HealthLibraryImage } from "./health-library-image";
 import { Thermometer, FileQuestion, ArrowRight } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -172,12 +172,12 @@ export function EquipmentHomeView() {
               >
                 <span className="relative block aspect-[4/3] w-full overflow-hidden bg-primary-soft">
                   {e.image ? (
-                    <Image
+                    <HealthLibraryImage
                       src={e.image}
                       alt={e.imageAlt ?? e.name}
-                      fill
                       sizes="(min-width: 1024px) 15rem, (min-width: 640px) 28vw, 45vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105"
+                      fallback={<ContentIcon name={e.icon} className="h-10 w-10" />}
                     />
                   ) : (
                     <span className="flex h-full w-full items-center justify-center text-primary">
@@ -259,13 +259,11 @@ export function EquipmentDetailView({ slug }: { slug: string }) {
           {/* Hero illustration + title */}
           {guide.image && (
             <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-primary-soft shadow-soft">
-              <Image
+              <HealthLibraryImage
                 src={guide.image}
                 alt={guide.imageAlt ?? guide.name}
-                fill
                 sizes="(min-width: 768px) 48rem, 100vw"
-                className="object-cover"
-                priority={false}
+                fallback={<ContentIcon name={guide.icon} className="h-12 w-12" />}
               />
               <span
                 className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur"
