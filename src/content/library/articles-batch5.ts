@@ -255,7 +255,7 @@ const entries: TestEntry[] = [
     preparation: "Instructions differ. Some examinations require a full bladder or a period without food, while others need no preparation. Follow the exact instructions from the imaging centre.",
     limitations: "Ultrasound images can be affected by the body area, movement and other technical factors. It does not show every structure equally well, and additional imaging or clinical assessment may be needed.",
     sources: [
-      { title: "Ultrasound", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/ultrasound.html" },
+      { title: "Ultrasound", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/sonogram/" },
       { title: "Diagnostic Tests and Screenings", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/diagnostictestsandscreenings.html" }
     ],
     relatedSlugs: ["understanding-chronic-kidney-disease"]
@@ -283,7 +283,7 @@ const entries: TestEntry[] = [
     sources: [
       { title: "Asthma", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/asthma" },
       { title: "Chronic obstructive pulmonary disease (COPD)", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-%28copd%29" },
-      { title: "Medical Tests", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/" }
+      { title: "Lung Function Tests", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/lung-function-tests/" }
     ],
     relatedSlugs: ["understanding-asthma", "understanding-copd"]
   }
