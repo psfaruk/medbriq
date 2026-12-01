@@ -56,6 +56,9 @@ jobs:
       - name: Health Library policy and API tests
         run: bun run test:health-library
 
+      - name: Health Library catalogue integrity audit
+        run: bun run audit:health-library
+
   build:
     name: Production build
     runs-on: ubuntu-latest
