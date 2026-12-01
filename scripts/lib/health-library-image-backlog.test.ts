@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
-import { buildImageBacklogEntry, summarizeImageBacklog, summarizeImageBacklogByCollection } from "./health-library-image-backlog";
+import { buildImageBacklogEntry, imageBacklogToCsv, summarizeImageBacklog, summarizeImageBacklogByCollection } from "./health-library-image-backlog";
 
 const publicRoot = join("/repo", "public");
 
@@ -12,6 +12,7 @@ describe("buildImageBacklogEntry", () => {
     }, publicRoot);
     expect(item.assetState).toBe("missing_metadata");
     expect(item.expectedPath).toBe("/images/library/articles/hand-hygiene.png");
+    expect(item.curationStatus).toBe("asset_needed");
     expect(item.altTextStatus).toBe("not_applicable");
     expect(item.sourceStatus).toBe("not_applicable");
     expect(item.licenseStatus).toBe("not_applicable");
@@ -29,6 +30,7 @@ describe("buildImageBacklogEntry", () => {
     expect(item.sourceStatus).toBe("missing");
     expect(item.licenseStatus).toBe("missing");
     expect(item.attributionStatus).toBe("missing");
+    expect(item.curationStatus).toBe("metadata_needed");
   });
 
   test("records explicitly supplied provenance without treating it as verified", () => {
@@ -46,6 +48,7 @@ describe("buildImageBacklogEntry", () => {
     expect(item.sourceUrl).toBe("https://example.org/source");
     expect(item.licenseStatus).toBe("recorded");
     expect(item.attributionStatus).toBe("recorded");
+    expect(item.curationStatus).toBe("complete");
   });
 });
 
@@ -57,6 +60,9 @@ describe("summarizeImageBacklog", () => {
     ];
     expect(summarizeImageBacklog(entries)).toEqual({
       totalRecords: 2,
+      recordsNeedingCuration: 2,
+      assetsNeeded: 1,
+      metadataIncomplete: 1,
       presentAssets: 1,
       missingImageMetadata: 1,
       invalidPaths: 0,
@@ -98,4 +104,16 @@ test("flags non-HTTPS or malformed image source URLs", () => {
   expect(insecure.sourceStatus).toBe("invalid");
   expect(malformed.sourceStatus).toBe("invalid");
   expect(summarizeImageBacklog([insecure, malformed]).invalidSourceUrls).toBe(2);
+});
+
+test("exports a standards-friendly CSV with escaped labels and curation fields", () => {
+  const item = buildImageBacklogEntry("articles", {
+    slug: "comma",
+    title: 'A title, with "quoted" text',
+  }, publicRoot);
+  const csv = imageBacklogToCsv([item]);
+  expect(csv.startsWith("collection,slug,label,labelBn,curationStatus")).toBe(true);
+  expect(csv).toContain('"A title, with ""quoted"" text"');
+  expect(csv.endsWith("\\n")).toBe(true);
+  expect(csv).not.toContain("\\\\n");
 });
