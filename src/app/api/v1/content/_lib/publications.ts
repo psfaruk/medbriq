@@ -102,6 +102,9 @@ export type ArticleSummaryDto = {
   category: string;
   image: string | null;
   imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageAttribution: string | null;
   aliases: string[];
   aliasesBn: string[];
   bodySystems: string[];
@@ -123,6 +126,10 @@ export type SymptomSummaryDto = {
   bodySystems: string[];
   specialties: string[];
   image: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageAttribution: string | null;
 };
 
 export type EquipmentSummaryDto = {
@@ -137,6 +144,10 @@ export type EquipmentSummaryDto = {
   bodySystems: string[];
   specialties: string[];
   image: string | null;
+  imageAlt: string | null;
+  imageSourceUrl: string | null;
+  imageLicense: string | null;
+  imageAttribution: string | null;
 };
 
 function readMinutes(text: string): number {
@@ -155,6 +166,9 @@ export async function publicArticles(): Promise<ArticleSummaryDto[]> {
     category: a.category,
     image: a.image ?? null,
     imageAlt: a.imageAlt ?? null,
+    imageSourceUrl: a.imageSourceUrl ?? null,
+    imageLicense: a.imageLicense ?? null,
+    imageAttribution: a.imageAttribution ?? null,
     aliases: a.aliases ?? [],
     aliasesBn: a.aliasesBn ?? [],
     bodySystems: a.bodySystems ?? [],
@@ -193,6 +207,10 @@ export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
     bodySystems: s.bodySystems ?? [],
     specialties: s.relevantSpecialties ?? [],
     image: s.image ?? null,
+    imageAlt: s.imageAlt ?? null,
+    imageSourceUrl: s.imageSourceUrl ?? null,
+    imageLicense: s.imageLicense ?? null,
+    imageAttribution: s.imageAttribution ?? null,
   }));
 }
 
@@ -222,6 +240,10 @@ export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]>
     bodySystems: e.bodySystems ?? [],
     specialties: e.relatedSpecialties ?? [],
     image: e.image ?? null,
+    imageAlt: e.imageAlt ?? null,
+    imageSourceUrl: e.imageSourceUrl ?? null,
+    imageLicense: e.imageLicense ?? null,
+    imageAttribution: e.imageAttribution ?? null,
   }));
 }
 
