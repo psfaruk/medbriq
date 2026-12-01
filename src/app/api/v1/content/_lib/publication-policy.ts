@@ -15,3 +15,33 @@ export function isPubliclyServed(
   if (!canPublishContent(status)) return false;
   return override !== false;
 }
+
+export type PublicImageReviewInput = {
+  image?: string | null;
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewedAt?: string | null;
+};
+
+/**
+ * Medical-library visuals are independently reviewed from their accompanying
+ * text. A source URL or a PUBLISHED article alone never authorizes an image.
+ */
+export function canServeImageAsset(input: PublicImageReviewInput): boolean {
+  if (!input.image?.trim()) return false;
+  if (!input.imageAlt?.trim() || !input.imageLicense?.trim() || !input.imageAttribution?.trim()) return false;
+  if (input.imageReviewStatus !== "APPROVED") return false;
+  if (!input.imageReviewedBy?.trim() || !input.imageReviewerCredentials?.trim()) return false;
+  if (!input.imageReviewedAt || !Number.isFinite(Date.parse(input.imageReviewedAt))) return false;
+  try {
+    const source = new URL(input.imageSourceUrl ?? "");
+    return source.protocol === "https:" && Boolean(source.hostname);
+  } catch {
+    return false;
+  }
+}
