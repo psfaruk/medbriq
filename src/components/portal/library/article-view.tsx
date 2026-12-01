@@ -6,7 +6,7 @@
  * guides and the standing medical disclaimer.
  */
 
-import Image from "next/image";
+import { HealthLibraryImage } from "../education/health-library-image";
 import { CalendarDays, UserRound, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -104,13 +104,12 @@ export default function ArticleView({ slug }: { slug: string }) {
           {article.image && (
             <figure className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
               <div className="relative aspect-[16/9] w-full bg-accent">
-                <Image
+                <HealthLibraryImage
                   src={article.image}
                   alt={article.imageAlt ?? title ?? article.title}
-                  fill
-                  priority
                   sizes="(min-width: 768px) 48rem, 100vw"
-                  className="object-cover"
+                  priority
+                  fallback={<FileText className="h-12 w-12 text-muted-foreground" aria-hidden="true" />}
                 />
               </div>
               {(article.imageAttribution || article.imageLicense || article.imageSourceUrl?.startsWith("https://")) && (
