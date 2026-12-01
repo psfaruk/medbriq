@@ -21,7 +21,7 @@ const report = {
 };
 
 mkdirSync(resolve(process.cwd(), "docs"), { recursive: true });
-writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\\n`, "utf8");
+writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 console.log(`Wrote ${records.length} Health Library image records to docs/health-library-image-backlog.json`);
 console.log(JSON.stringify(report.summary, null, 2));
 if (report.summary.invalidPaths > 0 || report.summary.missingFiles > 0) {
