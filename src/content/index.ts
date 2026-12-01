@@ -26,6 +26,7 @@ import { EQUIPMENT_GUIDES_BATCH3 } from "./library/equipment-batch3";
 import { EQUIPMENT_GUIDES_BATCH4 } from "./library/equipment-batch4";
 import { EQUIPMENT_GUIDES_BATCH5 } from "./library/equipment-batch5";
 import { EQUIPMENT_GUIDES_BATCH6 } from "./library/equipment-batch6";
+import { EQUIPMENT_GUIDES_BATCH7 } from "./library/equipment-batch7";
 import { CHILDREN_GALLERY, FAMILY_GALLERY } from "./library/galleries";
 import { FAQ_ITEMS } from "./faq";
 import { AWARENESS_EVENTS } from "./awareness-calendar";
@@ -71,7 +72,7 @@ const ARTICLES = [
 const SYMPTOM_GUIDES = [...SYMPTOM_GUIDES_CORE, ...SYMPTOM_GUIDES_BATCH2, ...SYMPTOM_GUIDES_BATCH3, ...SYMPTOM_GUIDES_BATCH4, ...SYMPTOM_GUIDES_BATCH5, ...SYMPTOM_GUIDES_BATCH6, ...SYMPTOM_GUIDES_BATCH7, ...SYMPTOM_GUIDES_BATCH8, ...SYMPTOM_GUIDES_BATCH9];
 
 /** All equipment guides (batches merged). */
-const EQUIPMENT_GUIDES = [...EQUIPMENT_GUIDES_CORE, ...EQUIPMENT_GUIDES_BATCH2, ...EQUIPMENT_GUIDES_BATCH3, ...EQUIPMENT_GUIDES_BATCH4, ...EQUIPMENT_GUIDES_BATCH5, ...EQUIPMENT_GUIDES_BATCH6];
+const EQUIPMENT_GUIDES = [...EQUIPMENT_GUIDES_CORE, ...EQUIPMENT_GUIDES_BATCH2, ...EQUIPMENT_GUIDES_BATCH3, ...EQUIPMENT_GUIDES_BATCH4, ...EQUIPMENT_GUIDES_BATCH5, ...EQUIPMENT_GUIDES_BATCH6, ...EQUIPMENT_GUIDES_BATCH7];
 
 export * from "./types";
 export {
