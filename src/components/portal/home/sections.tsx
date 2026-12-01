@@ -434,12 +434,14 @@ export function Specializations() {
 
 // ── 8. Health articles + awareness days teaser ────────────────────────
 
-type ArticleSummary = {
+export type ArticleSummary = {
   slug: string;
   title: string;
   titleBn: string | null;
   summary: string;
   category: string;
+  image?: string | null;
+  imageAlt?: string | null;
   readMinutes: number;
 };
 
@@ -555,7 +557,8 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
   const { t, lang } = useT();
   const title = lang === "bn" && article.titleBn ? article.titleBn : article.title;
   const visual =
-    article.category === "childrens-health"
+    article.image ??
+    (article.category === "childrens-health"
       ? "/images/library/children/pediatric-doctor-exam.png"
       : article.category === "elderly-care"
         ? "/images/library/family/grandparents-care.png"
@@ -563,7 +566,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
           ? "/images/library/family/affordable-diagnostics.png"
           : article.category === "first-aid"
             ? "/images/library/family/community-clinic-exam.png"
-            : "/images/cinematic/cta-education.jpg";
+            : "/images/cinematic/cta-education.jpg");
 
   return (
     <PortalLink
@@ -574,7 +577,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <span className="relative block aspect-[16/9] w-full overflow-hidden bg-accent">
         <Image
           src={visual}
-          alt=""
+          alt={article.image ? article.imageAlt ?? title : ""}
           fill
           sizes="(min-width: 640px) 22rem, 92vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
