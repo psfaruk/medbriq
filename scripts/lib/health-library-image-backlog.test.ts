@@ -43,6 +43,7 @@ describe("buildImageBacklogEntry", () => {
     }, publicRoot, () => true);
     expect(item.altTextStatus).toBe("provided");
     expect(item.sourceStatus).toBe("recorded");
+    expect(item.sourceUrl).toBe("https://example.org/source");
     expect(item.licenseStatus).toBe("recorded");
     expect(item.attributionStatus).toBe("recorded");
   });
@@ -62,6 +63,7 @@ describe("summarizeImageBacklog", () => {
       missingFiles: 0,
       missingAltText: 1,
       missingSource: 1,
+      invalidSourceUrls: 0,
       missingLicense: 1,
       missingAttribution: 1,
     });
@@ -80,4 +82,20 @@ test("summarizes image work separately for each collection", () => {
   expect(result.symptoms.totalRecords).toBe(2);
   expect(result.symptoms.presentAssets).toBe(1);
   expect(result.symptoms.missingImageMetadata).toBe(1);
+});
+
+test("flags non-HTTPS or malformed image source URLs", () => {
+  const insecure = buildImageBacklogEntry("articles", {
+    slug: "insecure",
+    image: "/images/library/articles/insecure.png",
+    imageSourceUrl: "http://example.org/image",
+  }, publicRoot, () => true);
+  const malformed = buildImageBacklogEntry("articles", {
+    slug: "malformed",
+    image: "/images/library/articles/malformed.png",
+    imageSourceUrl: "not a URL",
+  }, publicRoot, () => true);
+  expect(insecure.sourceStatus).toBe("invalid");
+  expect(malformed.sourceStatus).toBe("invalid");
+  expect(summarizeImageBacklog([insecure, malformed]).invalidSourceUrls).toBe(2);
 });
