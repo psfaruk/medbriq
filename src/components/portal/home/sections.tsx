@@ -577,12 +577,12 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <span className="relative block aspect-[16/9] w-full overflow-hidden bg-accent">
-        <Image
+        <HealthLibraryImage
           src={visual}
-          alt={article.image ? article.imageAlt ?? title : ""}
-          fill
+          alt={article.image ? article.imageAlt ?? title : `Illustration for ${categoryLabel(article.category)}`}
           sizes="(min-width: 640px) 22rem, 92vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="transition-transform duration-700 ease-out group-hover:scale-105"
+          fallback={<BookOpen className="h-10 w-10 text-muted-foreground" aria-hidden="true" />}
         />
         <span className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
       </span>
