@@ -12,9 +12,10 @@ export function transitionContentWorkflow(
   action: ContentWorkflowAction,
   actor: ContentWorkflowActor & { registrationNumber?: string },
   at: string,
-  note?: string
+  note?: string,
+  initialStatus: ContentStatus = "DRAFT"
 ): ContentWorkflowState {
-  const from: ContentStatus = current?.status ?? "DRAFT";
+  const from: ContentStatus = current?.status ?? initialStatus;
   let to: ContentStatus;
   let editorReviewer = current?.editorReviewer;
   let medicalReviewer = current?.medicalReviewer;

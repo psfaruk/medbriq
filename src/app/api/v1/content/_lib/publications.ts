@@ -61,7 +61,7 @@ export async function setPublicationOverride(
   invalidateMemoryCache("content:");
 }
 
-function getContentStatus(
+export function getSourceContentStatus(
   collection: "article" | "symptom" | "equipment",
   slug: string
 ): ContentStatus | null {
@@ -74,14 +74,14 @@ export function canEnablePublication(
   collection: "article" | "symptom" | "equipment",
   slug: string
 ): boolean {
-  return getContentStatus(collection, slug) === "PUBLISHED";
+  return getSourceContentStatus(collection, slug) === "PUBLISHED";
 }
 
 export function hasContentItem(
   collection: "article" | "symptom" | "equipment",
   slug: string
 ): boolean {
-  return getContentStatus(collection, slug) !== null;
+  return getSourceContentStatus(collection, slug) !== null;
 }
 
 function isPubliclyServed(

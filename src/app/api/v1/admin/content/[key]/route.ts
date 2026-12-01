@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { ROLES } from "@/lib/constants";
 import { getStore } from "@/lib/data";
 import {
-  canEnablePublication, getContentWorkflowState, hasContentItem,
+  canEnablePublication, getContentWorkflowState, getSourceContentStatus, hasContentItem,
   setContentWorkflowState, setPublicationOverride,
 } from "../../../content/_lib/publications";
 import { transitionContentWorkflow } from "../../../content/_lib/workflow";
@@ -73,7 +73,7 @@ export async function PATCH(
       return ok({ key, published: parsed.data.published });
     }
 
-    const isMedicalReview = action === "medical_review";
+    const isMedicalReview = parsed.data.action === "medical_review";
     if (isMedicalReview) {
       if (user.role !== ROLES.DOCTOR || user.verificationStatus !== "VERIFIED") {
         return fail("Only a verified doctor can record a medical review.", 403, "VERIFIED_DOCTOR_REQUIRED");
@@ -96,16 +96,18 @@ export async function PATCH(
       id: user.id, name: user.name, role: user.role,
       ...(registrationNumber ? { registrationNumber } : {}),
     };
-    const transitionAction = isMedicalReview
+    const transitionAction = parsed.data.action === "medical_review"
       ? (parsed.data.decision === "approve" ? "medical_approve" : "medical_request_changes")
-      : action;
+      : parsed.data.action;
+    const reviewNote = parsed.data.action === "medical_review" ? parsed.data.note : undefined;
     let next;
     try {
       next = transitionContentWorkflow(
         current, transitionAction,
         actor,
         now,
-        isMedicalReview ? parsed.data.note : undefined
+        reviewNote,
+        getSourceContentStatus(typedCollection, slug) ?? "DRAFT"
       );
     } catch (error) {
       return fail(error instanceof Error ? error.message : "Invalid workflow transition.", 409, "INVALID_WORKFLOW_TRANSITION");
@@ -117,7 +119,7 @@ export async function PATCH(
       action: `HEALTH_CONTENT_${action.toUpperCase()}`,
       entity: "HealthLibraryContent",
       entityId: key,
-      meta: JSON.stringify({ from: current?.status ?? "DRAFT", to: next.status, note: isMedicalReview ? parsed.data.note ?? null : null, at: now }),
+      meta: JSON.stringify({ from: current?.status ?? getSourceContentStatus(typedCollection, slug) ?? "DRAFT", to: next.status, note: reviewNote ?? null, at: now }),
     });
     return ok({ key, status: next.status, history: next.history });
   } catch (err) {
