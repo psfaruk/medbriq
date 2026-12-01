@@ -42,6 +42,10 @@ describe("buildImageBacklogEntry", () => {
       imageSourceUrl: "https://example.org/source",
       imageLicense: "CC BY 4.0",
       imageAttribution: "Example creator",
+      imageReviewStatus: "APPROVED",
+      imageReviewedBy: "Qualified reviewer",
+      imageReviewerCredentials: "Verified professional registration",
+      imageReviewedAt: "2026-11-30T10:00:00.000Z",
     }, publicRoot, () => true);
     expect(item.altTextStatus).toBe("provided");
     expect(item.sourceStatus).toBe("recorded");
@@ -63,6 +67,9 @@ describe("summarizeImageBacklog", () => {
       recordsNeedingCuration: 2,
       assetsNeeded: 1,
       metadataIncomplete: 1,
+      pendingImageReview: 1,
+      approvedImageReview: 0,
+      rejectedImageReview: 0,
       presentAssets: 1,
       missingImageMetadata: 1,
       invalidPaths: 0,
@@ -116,4 +123,25 @@ test("exports a standards-friendly CSV with escaped labels and curation fields",
   expect(csv).toContain('"A title, with ""quoted"" text"');
   expect(csv.endsWith("\n")).toBe(true);
   expect(csv).not.toContain("\\n");
+});
+
+test("keeps image review pending until reviewer identity, credentials and date exist", () => {
+  const incompleteApproval = buildImageBacklogEntry("articles", {
+    slug: "review-pending",
+    image: "/images/library/articles/review-pending.png",
+    imageAlt: "A neutral educational diagram",
+    imageSourceUrl: "https://example.org/source",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "Creator",
+    imageReviewStatus: "APPROVED",
+  }, publicRoot, () => true);
+  const rejected = buildImageBacklogEntry("articles", {
+    slug: "rejected",
+    image: "/images/library/articles/rejected.png",
+    imageReviewStatus: "REJECTED",
+  }, publicRoot, () => true);
+  expect(incompleteApproval.imageReviewStatus).toBe("incomplete");
+  expect(incompleteApproval.curationStatus).toBe("metadata_needed");
+  expect(rejected.imageReviewStatus).toBe("rejected");
+  expect(summarizeImageBacklog([incompleteApproval, rejected]).rejectedImageReview).toBe(1);
 });
