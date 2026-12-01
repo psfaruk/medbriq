@@ -10,6 +10,7 @@ import { ARTICLES_BATCH8 } from "./library/articles-batch8";
 import { ARTICLES_BATCH9 } from "./library/articles-batch9";
 import { ARTICLES_BATCH10 } from "./library/articles-batch10";
 import { ARTICLES_BATCH11 } from "./library/articles-batch11";
+import { ARTICLES_BATCH12 } from "./library/articles-batch12";
 import { SYMPTOM_GUIDES as SYMPTOM_GUIDES_CORE } from "./library/symptoms";
 import { SYMPTOM_GUIDES_BATCH2 } from "./library/symptoms-batch2";
 import { EQUIPMENT_GUIDES as EQUIPMENT_GUIDES_CORE } from "./library/equipment";
@@ -53,6 +54,7 @@ const ARTICLES = [
   ...ARTICLES_BATCH9,
   ...ARTICLES_BATCH10,
   ...ARTICLES_BATCH11,
+  ...ARTICLES_BATCH12,
 ];
 
 /** All published-eligible symptom guides (batches merged, samples kept out of listing). */
