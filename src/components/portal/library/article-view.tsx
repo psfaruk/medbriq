@@ -36,12 +36,15 @@ export default function ArticleView({ slug }: { slug: string }) {
   const { data, loading, error, reload } = usePortalData<ArticleResponse>(
     `/api/v1/content/articles?slug=${encodeURIComponent(slug)}`
   );
-  const all = usePortalData<{ items: ArticleSummary[] }>("/api/v1/content/articles?page=1&limit=60");
+  const relatedSlugs = (data?.relatedSlugs ?? []).filter((relatedSlug) => relatedSlug !== slug);
+  const relatedQuery = new URLSearchParams({ slugs: relatedSlugs.join(",") });
+  const relatedData = usePortalData<{ items: ArticleSummary[] }>(
+    `/api/v1/content/articles?${relatedQuery.toString()}`,
+    [relatedSlugs.join(",")]
+  );
 
   const article = data?.article ?? null;
-  const related = (all.data?.items ?? []).filter(
-    (a) => data?.relatedSlugs.includes(a.slug) && a.slug !== slug
-  );
+  const related = relatedData.data?.items ?? [];
 
   const title = article && lang === "bn" && article.titleBn ? article.titleBn : article?.title;
 
