@@ -62,6 +62,17 @@ jobs:
       - name: Health Library local image asset audit
         run: bun run audit:health-library:images
 
+      - name: Generate Health Library image curation backlog
+        run: bun run report:health-library:images
+
+      - name: Upload Health Library image curation backlog
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-library-image-curation-backlog
+          path: docs/health-library-image-backlog.json
+          if-no-files-found: error
+          retention-days: 30
+
   build:
     name: Production build
     runs-on: ubuntu-latest
