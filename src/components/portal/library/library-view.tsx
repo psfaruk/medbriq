@@ -36,6 +36,7 @@ export default function LibraryView({
   useTrackPageView("library");
   const [q, setQ] = useState("");
   const [category, setCategory] = useState<string>(initial?.category ?? "all");
+  const [visibleCount, setVisibleCount] = useState(18);
 
   const { data, loading, error, reload } = usePortalData<LibraryResponse>(
     "/api/v1/content/articles"
@@ -56,6 +57,7 @@ export default function LibraryView({
   }, [data, q, category, lang]);
 
   const categories = data?.categories ?? [];
+  const visibleItems = filtered.slice(0, visibleCount);
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -154,14 +156,14 @@ export default function LibraryView({
         <CategoryChip
           label={t("portal.library.allCategories")}
           active={category === "all"}
-          onClick={() => setCategory("all")}
+          onClick={() => { setCategory("all"); setVisibleCount(18); }}
         />
         {categories.map((c) => (
           <CategoryChip
             key={c.slug}
             label={lang === "bn" ? c.nameBn : c.name}
             active={category === c.slug}
-            onClick={() => setCategory(c.slug)}
+            onClick={() => { setCategory(c.slug); setVisibleCount(18); }}
           />
         ))}
       </nav>
@@ -180,7 +182,7 @@ export default function LibraryView({
           />
           <Input
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => { setQ(e.target.value); setVisibleCount(18); }}
             placeholder={t("portal.library.searchPlaceholder")}
             aria-label={t("portal.library.searchPlaceholder")}
             className="h-11 pl-9"
@@ -192,7 +194,7 @@ export default function LibraryView({
             variant="ghost"
             size="icon"
             aria-label={t("portal.doctor.clear")}
-            onClick={() => setQ("")}
+            onClick={() => { setQ(""); setVisibleCount(18); }}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -219,6 +221,7 @@ export default function LibraryView({
               onClick={() => {
                 setQ("");
                 setCategory("all");
+                setVisibleCount(18);
               }}
             >
               {t("portal.doctor.clear")}
@@ -234,10 +237,17 @@ export default function LibraryView({
               : `${filtered.length} in ${categoryLabel(category)}`}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((a) => (
+            {visibleItems.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
+          {visibleCount < filtered.length && (
+            <div className="mt-7 flex justify-center">
+              <Button type="button" variant="outline" onClick={() => setVisibleCount((count) => count + 18)}>
+                Show more ({filtered.length - visibleCount} remaining)
+              </Button>
+            </div>
+          )}
         </>
       )}
     </main>
