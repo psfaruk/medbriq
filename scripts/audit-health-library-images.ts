@@ -1,5 +1,5 @@
-import { existsSync } from "node:fs";
-import { relative, resolve, sep } from "node:path";
+import { resolve } from "node:path";
+import { inspectImageAsset, type ImageState } from "./lib/health-library-image-audit";
 import { ARTICLES, SYMPTOM_GUIDES, EQUIPMENT_GUIDES } from "../src/content";
 
 type ImageEntry = {
@@ -15,24 +15,7 @@ const collections: [string, ImageEntry[]][] = [
   ["equipment", EQUIPMENT_GUIDES],
 ];
 
-type ImageState = "present" | "missing_metadata" | "invalid_path" | "missing_file";
-
-function inspectImage(image: string | null | undefined): ImageState {
-  if (!image?.trim()) return "missing_metadata";
-  if (!image.startsWith("/images/library/") || image.includes("\\") || image.includes("?") || image.includes("#")) {
-    return "invalid_path";
-  }
-
-  const publicRoot = resolve(process.cwd(), "public");
-  const assetPath = resolve(publicRoot, image.slice(1));
-  const fromPublic = relative(publicRoot, assetPath);
-  if (!fromPublic || fromPublic === ".." || fromPublic.startsWith(`..${sep}`) || fromPublic.startsWith(sep)) {
-    return "invalid_path";
-  }
-
-  return existsSync(assetPath) ? "present" : "missing_file";
-}
-
+const publicRoot = resolve(process.cwd(), "public");
 const totals: Record<ImageState, number> = {
   present: 0,
   missing_metadata: 0,
@@ -44,7 +27,7 @@ const missing: { collection: string; slug: string; label: string; state: ImageSt
 
 for (const [collection, entries] of collections) {
   for (const entry of entries) {
-    const state = inspectImage(entry.image);
+    const state = inspectImageAsset(entry.image, publicRoot);
     totals[state]++;
     if (state !== "present") {
       missing.push({
