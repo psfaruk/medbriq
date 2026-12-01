@@ -5,7 +5,7 @@ const D = "2026-12-01";
 /** Batch 7: general musculoskeletal and skin symptoms. Educational drafts only. */
 export const SYMPTOM_GUIDES_BATCH7: SymptomGuide[] = [
   {
-    slug: "back-pain",
+    slug: "back-pain-overview",
     title: "Understanding Back Pain",
     titleBn: "পিঠে ব্যথা সম্পর্কে জানা",
     summary: "Back pain is discomfort anywhere along the back and may involve muscles, joints, discs or nearby structures.",
@@ -41,7 +41,7 @@ export const SYMPTOM_GUIDES_BATCH7: SymptomGuide[] = [
     sources: [{ title: "Knee pain", publisher: "NHS", url: "https://www.nhs.uk/conditions/knee-pain/" }],
   },
   {
-    slug: "joint-pain",
+    slug: "joint-discomfort",
     title: "Understanding Joint Pain",
     titleBn: "জয়েন্টে ব্যথা সম্পর্কে জানা",
     summary: "Joint pain is discomfort in one or more joints and may be associated with injury, inflammation or other conditions.",
