@@ -23,7 +23,7 @@ jobs:
       FIREBASE_PROJECT_ID: medifindbd
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Authenticate with GitHub OIDC / Workload Identity Federation
         uses: google-github-actions/auth@v3
