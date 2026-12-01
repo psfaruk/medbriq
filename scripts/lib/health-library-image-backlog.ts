@@ -121,5 +121,5 @@ export function imageBacklogToCsv(entries: ImageBacklogEntry[]): string {
   return [
     columns.join(","),
     ...entries.map((entry) => columns.map((column) => escape(entry[column])).join(",")),
-  ].join("\\n") + "\\n";
+  ].join("\n") + "\n";
 }
