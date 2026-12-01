@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     const query = (request.nextUrl.searchParams.get("q") ?? "").trim();
     const filtered = query
       ? items.filter((item) => matchesSearchTerms([
-          item.name, item.titleBn ?? "", item.summary, item.category ?? "",
+          item.name, item.nameBn ?? "", item.summary, item.category ?? "",
           ...item.aliases, ...item.aliasesBn, ...item.bodySystems, ...item.specialties,
         ], query))
       : items;
