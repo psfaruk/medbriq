@@ -117,6 +117,7 @@ export type Article = {
   imageReviewStatus?: ImageReviewStatus;
   imageReviewedBy?: string | null;
   imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
   imageReviewedAt?: string | null;
   category: ArticleCategorySlug;
   /** Search synonyms in English/Bangla; never used as diagnostic advice. */
@@ -165,6 +166,7 @@ export type SymptomGuide = {
   imageReviewStatus?: ImageReviewStatus;
   imageReviewedBy?: string | null;
   imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
   imageReviewedAt?: string | null;
   /** General, non-diagnostic meaning of the symptom. */
   whatItMeans: string;
@@ -207,6 +209,7 @@ export type EquipmentGuide = {
   imageReviewStatus?: ImageReviewStatus;
   imageReviewedBy?: string | null;
   imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
   imageReviewedAt?: string | null;
   whatItIs: string;
   whatItMeasures: string;
