@@ -156,7 +156,7 @@ const entries: ConditionEntry[] = [
     assessment: "A clinician may ask about the pattern, duration and associated features of headaches and perform an assessment to consider migraine and other possible causes. Further tests are used only when indicated.",
     careAndPrevention: "Care is individual and may include a clinician-guided plan for episodes and prevention. A headache diary may help a person discuss patterns with a healthcare professional. New, sudden or unusual severe headaches need prompt medical assessment.",
     sources: [{ title: "Migraine and Other Headache Disorders", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/headache-disorders" }],
-    relatedSlugs: ["electroencephalogram-ecg-explained", "understanding-stroke"]
+    relatedSlugs: ["understanding-stroke", "preparing-for-a-doctor-appointment"]
   },
   {
     slug: "understanding-osteoarthritis",
@@ -174,7 +174,7 @@ const entries: ConditionEntry[] = [
     assessment: "A clinician considers symptoms, movement, medical history and examination. Imaging may be used in selected situations, but a scan is not required for every person.",
     careAndPrevention: "A healthcare team can discuss a plan based on the affected joint, symptoms and daily needs. Rehabilitation, supportive strategies and other options may be considered; do not start a treatment programme based only on this overview.",
     sources: [{ title: "Osteoarthritis", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis" }],
-    relatedSlugs: ["understanding-copd", "understanding-chronic-kidney-disease"]
+    relatedSlugs: ["preparing-for-a-doctor-appointment", "managing-follow-up-appointments"]
   },
   {
     slug: "understanding-epilepsy",
@@ -192,7 +192,7 @@ const entries: ConditionEntry[] = [
     assessment: "A clinician reviews the person's history and any witness description and may arrange tests such as an EEG or brain imaging. The diagnosis depends on the overall clinical assessment rather than one test alone.",
     careAndPrevention: "Epilepsy care is individual and should be planned by a qualified clinician. People and families can ask the care team for an explanation of the diagnosis, safety planning and follow-up. Do not start, stop or change prescribed medicine without professional advice.",
     sources: [{ title: "Epilepsy", publisher: "World Health Organization", url: "https://www.who.int/news-room/fact-sheets/detail/epilepsy/" }],
-    relatedSlugs: ["electroencephalogram-ecg-explained", "understanding-stroke"]
+    relatedSlugs: ["understanding-stroke", "preparing-for-a-doctor-appointment"]
   }
 ];
 
