@@ -35,7 +35,7 @@ jobs:
     name: Lint & Typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -53,6 +53,26 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      - name: Health Library policy and API tests
+        run: bun run test:health-library
+
+      - name: Health Library catalogue integrity audit
+        run: bun run audit:health-library
+
+      - name: Health Library local image asset audit
+        run: bun run audit:health-library:images
+
+      - name: Generate Health Library image curation backlog
+        run: bun run report:health-library:images
+
+      - name: Upload Health Library image curation backlog
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-library-image-curation-backlog
+          path: docs/health-library-image-backlog.json
+          if-no-files-found: error
+          retention-days: 30
+
   build:
     name: Production build
     runs-on: ubuntu-latest
@@ -63,7 +83,7 @@ jobs:
       DATABASE_URL: "file:./ci-placeholder.db"
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -80,12 +100,12 @@ jobs:
     name: Secret scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -134,7 +154,7 @@ jobs:
       VVS_SIGNING_SECRET: ${{ secrets.VVS_SIGNING_SECRET }}
       APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
