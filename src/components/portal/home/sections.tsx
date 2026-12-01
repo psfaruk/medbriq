@@ -442,6 +442,7 @@ type ArticleSummary = {
   category: string;
   image?: string | null;
   imageAlt?: string | null;
+  imageAttribution?: string | null;
   readMinutes: number;
 };
 
@@ -604,7 +605,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
 
 // ── 9. Symptoms slider ────────────────────────────────────────────────
 
-type SymptomSummary = { slug: string; title: string; titleBn: string | null; summary: string; image: string | null };
+type SymptomSummary = { slug: string; title: string; titleBn: string | null; summary: string; image: string | null; imageAlt: string | null; imageAttribution: string | null };
 
 export function SymptomsSlider() {
   const { t, lang } = useT();
@@ -670,7 +671,7 @@ export function SymptomsSlider() {
                     <span className="relative block aspect-[4/3] w-full overflow-hidden bg-accent">
                       <Image
                         src={s.image}
-                        alt=""
+                        alt={s.imageAlt ?? s.title}
                         fill
                         sizes="18rem"
                         className="object-cover"
@@ -688,6 +689,11 @@ export function SymptomsSlider() {
                     <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
                       {s.summary}
                     </p>
+                    {s.imageAttribution && (
+                      <span className="mt-1 text-[10px] text-muted-foreground">
+                        Image: {s.imageAttribution}
+                      </span>
+                    )}
                     <span className="mt-auto pt-3 text-xs font-semibold text-primary">
                       {t("portal.cta.readMore")} →
                     </span>
@@ -708,7 +714,7 @@ export function SymptomsSlider() {
 
 // ── 10. Equipment gallery ─────────────────────────────────────────────
 
-type EquipmentSummary = { slug: string; name: string; nameBn: string | null; summary: string; icon: string; image: string | null };
+type EquipmentSummary = { slug: string; name: string; nameBn: string | null; summary: string; icon: string; image: string | null; imageAlt: string | null; imageAttribution: string | null };
 
 export function EquipmentGallery() {
   const { t, lang } = useT();
@@ -745,7 +751,7 @@ export function EquipmentGallery() {
                 <span className="relative block aspect-[4/3] w-full overflow-hidden bg-primary-soft">
                   <Image
                     src={e.image}
-                    alt=""
+                    alt={e.imageAlt ?? e.name}
                     fill
                     sizes="(min-width: 1024px) 12rem, 45vw"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -756,8 +762,13 @@ export function EquipmentGallery() {
                   <ContentIcon name={e.icon} className="h-6 w-6" />
                 </span>
               )}
-              <span className="px-3 pb-4 text-xs font-bold leading-snug text-foreground group-hover:text-primary sm:text-sm">
+              <span className="flex flex-col px-3 pb-4 text-xs font-bold leading-snug text-foreground group-hover:text-primary sm:text-sm">
                 {lang === "bn" && e.nameBn ? e.nameBn : e.name}
+                {e.imageAttribution && (
+                  <span className="mt-1 text-[10px] font-normal text-muted-foreground">
+                    Image: {e.imageAttribution}
+                  </span>
+                )}
               </span>
             </PortalLink>
           ))}
