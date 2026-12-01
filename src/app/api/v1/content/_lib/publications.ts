@@ -130,6 +130,10 @@ export type SymptomSummaryDto = {
   titleBn: string | null;
   summary: string;
   category: string | null;
+  aliases: string[];
+  aliasesBn: string[];
+  bodySystems: string[];
+  specialties: string[];
   image: string | null;
 };
 
@@ -140,6 +144,10 @@ export type EquipmentSummaryDto = {
   summary: string;
   icon: string;
   category: string | null;
+  aliases: string[];
+  aliasesBn: string[];
+  bodySystems: string[];
+  specialties: string[];
   image: string | null;
 };
 
@@ -190,6 +198,10 @@ export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
     titleBn: s.titleBn,
     summary: s.summary,
     category: s.category ?? null,
+    aliases: s.aliases ?? [],
+    aliasesBn: s.aliasesBn ?? [],
+    bodySystems: s.bodySystems ?? [],
+    specialties: s.relevantSpecialties ?? [],
     image: s.image ?? null,
   }));
 }
@@ -215,6 +227,10 @@ export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]>
     summary: e.summary,
     icon: e.icon,
     category: e.category ?? null,
+    aliases: e.aliases ?? [],
+    aliasesBn: e.aliasesBn ?? [],
+    bodySystems: e.bodySystems ?? [],
+    specialties: e.relatedSpecialties ?? [],
     image: e.image ?? null,
   }));
 }
