@@ -1489,6 +1489,26 @@ export class PrismaStore implements DataStore {
     };
   }
 
+  async getPlatformSetting(key: string): Promise<string | null> {
+    const row = await this.db.platformSetting.findUnique({ where: { key }, select: { value: true } });
+    return row?.value ?? null;
+  }
+
+  async listPlatformSettings(prefix: string): Promise<{ key: string; value: string }[]> {
+    return this.db.platformSetting.findMany({
+      where: { key: { startsWith: prefix } },
+      select: { key: true, value: true },
+    });
+  }
+
+  async setPlatformSetting(key: string, value: string, updatedBy: string | null): Promise<void> {
+    await this.db.platformSetting.upsert({
+      where: { key },
+      create: { key, value, updatedBy },
+      update: { value, updatedBy },
+    });
+  }
+
   async listAuditLogs(limit: number): Promise<AuditLogRecord[]> {
     const logs = await this.db.auditLog.findMany({
       orderBy: { createdAt: "desc" },

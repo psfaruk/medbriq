@@ -505,6 +505,13 @@ export class HybridStore implements DataStore {
     } satisfies AdminStats;
   }
 
+  // ── Platform settings → PRIMARY (content and non-regulated configuration) ─
+  getPlatformSetting(key: string) { return this.primary.getPlatformSetting(key); }
+  listPlatformSettings(prefix: string) { return this.primary.listPlatformSettings(prefix); }
+  setPlatformSetting(key: string, value: string, updatedBy: string | null) {
+    return this.primary.setPlatformSetting(key, value, updatedBy);
+  }
+
   // ── Audit trail → REGIONAL (the booking audit trail is regulated data) ─
 
   async createAuditLog(input: CreateAuditLogInput): Promise<void> {

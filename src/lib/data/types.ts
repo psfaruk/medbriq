@@ -840,6 +840,11 @@ export interface DataStore {
   /** User directory with optional role filter and name/email/phone search. */
   listUsers(filters: { role?: string; q?: string }): Promise<AdminUserRecord[]>;
 
+  // ── Platform settings (small metadata/config records) ────────────────
+  getPlatformSetting(key: string): Promise<string | null>;
+  listPlatformSettings(prefix: string): Promise<{ key: string; value: string }[]>;
+  setPlatformSetting(key: string, value: string, updatedBy: string | null): Promise<void>;
+
   // ── Admin ────────────────────────────────────────────────────────────
   getAdminStats(): Promise<AdminStats>;
   /** Most recent audit entries with actor names, newest first. */
