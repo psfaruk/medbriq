@@ -70,7 +70,7 @@ const markdown = [
   "- [ ] Record the exact license and required creator/organization attribution.",
   "- [ ] Write concise, factual alt text that describes the image without implying diagnosis or clinical certainty.",
   "- [ ] Record imageReviewStatus=APPROVED only after a qualified reviewer actually assesses suitability.",
-  "- [ ] Record the reviewer identity, professional credentials and review date; never invent them.",
+  "- [ ] Record the reviewer identity, professional credentials, verified registration reference and review date; never invent them.",
   "- [ ] Have a qualified reviewer assess clinical suitability before publication.",
   "- [ ] Verify mobile crop, readability, loading, and fallback behavior.",
   "",
