@@ -10,26 +10,26 @@ import { CONTENT_AUTHOR } from "../types";
  */
 export const ARTICLES_BATCH3: Article[] = [
   {
-    slug: "understanding-high-blood-pressure",
-    aliases: ["hypertension","high blood pressure","blood pressure"],
-    aliasesBn: ["উচ্চ রক্তচাপ","হাই ব্লাড প্রেসার","প্রেশার"],
+    slug: "how-blood-pressure-readings-are-assessed",
+    aliases: ["blood pressure reading","systolic pressure","diastolic pressure","blood pressure measurement"],
+    aliasesBn: ["রক্তচাপের রিডিং","সিস্টোলিক চাপ","ডায়াস্টোলিক চাপ","রক্তচাপ মাপা"],
     bodySystems: ["cardiovascular"],
     specialties: ["Medicine & Diabetology","Cardiology"],
-    title: "Understanding High Blood Pressure",
-    titleBn: "উচ্চ রক্তচাপ সম্পর্কে জানা",
-    summary: "A plain-language introduction to hypertension, why it may go unnoticed, and why measurements are interpreted by health professionals over time.",
+    title: "How Blood Pressure Readings Are Assessed",
+    titleBn: "রক্তচাপের রিডিং কীভাবে মূল্যায়ন করা হয়",
+    summary: "An educational overview of what blood pressure numbers represent and why clinicians consider repeat measurements and personal context.",
     category: "medical-conditions",
     keyPoints: [
-      "High blood pressure often has no obvious symptoms.",
-      "A single reading is not enough to interpret every person's health situation.",
-      "Health professionals consider repeated measurements and a person's wider health context.",
-      "This guide is educational and does not diagnose or recommend an individual treatment plan."
+      "A blood pressure reading is usually recorded as systolic and diastolic numbers.",
+      "One reading may not represent a person's usual blood pressure.",
+      "Measurement technique, timing and personal circumstances can affect a reading.",
+      "A qualified healthcare professional interprets readings over time and in context."
     ],
     sections: [
-      { heading: "What is hypertension?", body: "Hypertension is the medical term for persistently raised blood pressure. Blood pressure describes the force of blood against the walls of blood vessels. It is commonly discussed using two numbers: systolic pressure and diastolic pressure." },
-      { heading: "Why it can go unnoticed", body: "Many people with hypertension do not notice symptoms. This is one reason routine health checks can matter. A person should not use the absence of symptoms as proof that blood pressure is normal." },
-      { heading: "How clinicians assess it", body: "A healthcare professional considers properly taken measurements, often repeated on separate occasions, together with medical history and other relevant factors. The meaning of a reading can vary with the person's circumstances and the guideline being followed." },
-      { heading: "Understanding care", body: "Care decisions are individual. A clinician may discuss lifestyle factors, further assessment and available management options. This page does not provide medication instructions, dosage advice or a personal treatment plan." }
+      { heading: "What the two numbers describe", body: "Blood pressure describes the force of blood against artery walls. It is commonly recorded as two numbers: systolic pressure, measured as the heart beats, and diastolic pressure, measured between beats." },
+      { heading: "Why one reading may not tell the whole story", body: "Blood pressure can vary with activity, stress, rest, illness, medicines and measurement conditions. A single result may not represent a person's usual pattern, so clinicians may consider repeat measurements." },
+      { heading: "How professionals interpret readings", body: "A healthcare professional considers how the measurement was taken, whether readings were repeated, the person's health history and the guideline used. Different circumstances can affect how a result is understood." },
+      { heading: "Questions to ask at an appointment", body: "A person can ask why the measurement was taken, whether it should be repeated, what factors may affect the result and when to discuss the report. Decisions about diagnosis or care belong with a qualified healthcare professional." }
     ],
     whenToSeekHelp: [
       "Discuss blood pressure checks with a qualified healthcare professional as part of routine care.",
