@@ -29,7 +29,7 @@ writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 writeFileSync(csvPath, imageBacklogToCsv(records), "utf8");
 const missingImageRecords = report.missingImageMetadataRecords;
 const markdownRows = missingImageRecords.map((entry) =>
-  `| ${entry.collection} | ${entry.slug} | ${entry.label.replace(/\\|/g, "\\\\|")} | ${entry.expectedPath} | Asset needed; add alt text, HTTPS source, license and attribution after selection |`
+  `| ${entry.collection} | ${entry.slug} | ${entry.label.replace(/\|/g, "\\|")} | ${entry.expectedPath} | Asset needed; add alt text, HTTPS source, license and attribution after selection |`
 );
 const markdown = [
   "# Health Library image curation backlog",
