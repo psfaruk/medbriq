@@ -3,6 +3,7 @@ import { ok, fail, handleRouteError } from "@/lib/api";
 import { publicCacheHeaders } from "@/lib/cache";
 import { articlePageWindow } from "../_lib/pagination";
 import { normalizeRelatedSlugs, selectRelatedItems } from "../_lib/related";
+import { matchesSearchTerms } from "../_lib/search";
 import { ARTICLE_CATEGORIES, MEDICAL_DISCLAIMER } from "@/content";
 import {
   publicArticle,
@@ -65,10 +66,10 @@ export async function GET(request: NextRequest) {
     const filtered = items.filter((item) => {
       if (category && item.category !== category) return false;
       if (!query) return true;
-      return [
+      return matchesSearchTerms([
         item.title, item.titleBn ?? "", item.summary, item.category,
         ...item.aliases, ...item.aliasesBn, ...item.bodySystems, ...item.specialties,
-      ].some((value) => value.toLocaleLowerCase().includes(query));
+      ], query);
     });
 
     // Backward-compatible: no page parameter keeps the legacy complete list.
