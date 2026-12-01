@@ -21,7 +21,7 @@ The report is written to `docs/health-library-image-backlog.json`. It includes o
 - `assetState=invalid_path`: the path is outside the approved image directory or uses an unsupported path form.
 - `sourceStatus=invalid`: the recorded source URL is malformed or is not HTTPS.
 
-For an existing image, the report separately tracks `altTextStatus`, `sourceStatus`, `licenseStatus`, and `attributionStatus`. Values marked `missing` are editorial work, not assumed facts. Source URLs must be syntactically valid HTTPS URLs. Values marked `recorded` mean a value was entered; they are not automatically verified.
+For an existing image, the report separately tracks `altTextStatus`, `sourceStatus`, `licenseStatus`, and `attributionStatus`. Public detail pages show recorded attribution/license and expose a Source link only for HTTPS URLs. Values marked `missing` are editorial work, not assumed facts. Source URLs must be syntactically valid HTTPS URLs. Values marked `recorded` mean a value was entered; they are not automatically verified.
 
 ## Adding an image safely
 
