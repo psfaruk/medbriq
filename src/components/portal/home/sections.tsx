@@ -113,6 +113,27 @@ const EXPLORE_CARDS: {
     image: "/images/library/children/pediatric-doctor-exam.png",
     alt: "",
   },
+  {
+    key: "Diseases & Conditions",
+    sub: "রোগ ও স্বাস্থ্যসমস্যা সম্পর্কে বিস্তারিত",
+    view: { name: "library" },
+    image: "/images/cinematic/cta-education.jpg",
+    alt: "Health education materials",
+  },
+  {
+    key: "Tests & Scans",
+    sub: "পরীক্ষা, স্ক্যান ও রিপোর্ট বোঝার গাইড",
+    view: { name: "library" },
+    image: "/images/cinematic/scene-hospital.jpg",
+    alt: "Modern hospital diagnostic services",
+  },
+  {
+    key: "Care & Treatment Processes",
+    sub: "চিকিৎসার ধাপ ও রোগী-সহায়তা প্রক্রিয়া",
+    view: { name: "library" },
+    image: "/images/cinematic/scene-surgery.jpg",
+    alt: "Clinical care environment",
+  },
 ];
 
 export function ServiceCategories() {
