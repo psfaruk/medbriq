@@ -559,7 +559,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
         />
         <span className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
       </span>
-      <span className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5">
       <p className="text-[11px] font-bold uppercase tracking-wider text-[#0f8f87]">
         {categoryLabel(article.category)}
       </p>
@@ -572,7 +572,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <p className="mt-auto pt-3 text-xs font-medium text-muted-foreground">
         {t("portal.library.readTime", { minutes: article.readMinutes })}
       </p>
-      </span>
+      </div>
     </PortalLink>
   );
 }
