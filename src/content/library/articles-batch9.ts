@@ -188,7 +188,7 @@ const entries: TestEntry[] = [
     preparation: "Tell the healthcare team about oxygen support, medicines and relevant health conditions. Follow the instructions given for the specific clinical situation.",
     limitations: "ABG results are affected by oxygen support, breathing status, timing and sample handling. They do not diagnose the cause of a problem by themselves and must be interpreted with the person's condition.",
     sources: [{ title: "Arterial Blood Gas (ABG) Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/arterial-blood-gas-abg-test/" }],
-    relatedSlugs: ["spirometry-breathing-test", "pulse-oximeter", "lactate-blood-test"]
+    relatedSlugs: ["spirometry-breathing-test", "spirometry-breathing-test", "lactate-blood-test"]
   }
 ];
 
