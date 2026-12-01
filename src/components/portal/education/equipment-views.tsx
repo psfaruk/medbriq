@@ -37,6 +37,7 @@ type ListResponse = {
     image: string | null;
   }[];
   total: number;
+  searchTotal: number;
   categoryCounts: Record<string, number>;
   pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean };
   disclaimer: string;
@@ -108,19 +109,21 @@ export function EquipmentHomeView() {
         </div>
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
-      {data && data.items.length === 0 && (
-        <EmptyState icon={<Thermometer className="h-6 w-6" />} title="No equipment guides published yet." />
+      {data && (
+        <div className="mb-4 max-w-xl">
+          <Input
+            value={q}
+            onChange={(event) => { setQ(event.target.value); setPage(1); }}
+            placeholder="Search equipment in English or বাংলা"
+            aria-label="Search medical equipment guides"
+          />
+        </div>
+      )}
+      {data && data.total === 0 && (
+        <EmptyState icon={<Thermometer className="h-6 w-6" />} title={q ? "No matching equipment guides." : "No equipment guides published yet."} />
       )}
       {data && data.total > 0 && (
         <>
-          <div className="mb-4 max-w-xl">
-            <Input
-              value={q}
-              onChange={(event) => { setQ(event.target.value); setPage(1); }}
-              placeholder="Search equipment in English or বাংলা"
-              aria-label="Search medical equipment guides"
-            />
-          </div>
           {/* Category filter chips */}
           <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
             <button
@@ -134,7 +137,7 @@ export function EquipmentHomeView() {
                   : "border-border bg-card text-muted-foreground hover:bg-muted"
               )}
             >
-              All ({data.total})
+              All ({data.searchTotal})
             </button>
             {EQUIPMENT_CATEGORIES.map((c) => {
               const count = data.categoryCounts[c] ?? 0;

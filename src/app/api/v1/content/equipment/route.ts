@@ -49,13 +49,14 @@ export async function GET(request: NextRequest) {
       return ok({
         items: filtered.slice(window.start, window.end),
         total: filtered.length,
+        searchTotal: searched.length,
         categoryCounts,
         pagination: window.pagination,
         disclaimer: MEDICAL_DISCLAIMER,
       }, { headers: publicCacheHeaders(120) });
     }
     return ok(
-      { items: filtered, total: filtered.length, categoryCounts, disclaimer: MEDICAL_DISCLAIMER },
+      { items: filtered, total: filtered.length, searchTotal: searched.length, categoryCounts, disclaimer: MEDICAL_DISCLAIMER },
       { headers: publicCacheHeaders(120) }
     );
   } catch (err) {

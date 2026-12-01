@@ -28,7 +28,7 @@ import {
   useTrackPageView,
 } from "../shared";
 
-type ListResponse = { items: { slug: string; title: string; titleBn: string | null; summary: string; category: string | null; image: string | null }[]; total: number; categoryCounts: Record<string, number>; pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }; disclaimer: string };
+type ListResponse = { items: { slug: string; title: string; titleBn: string | null; summary: string; category: string | null; image: string | null }[]; total: number; searchTotal: number; categoryCounts: Record<string, number>; pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }; disclaimer: string };
 type DetailResponse = { guide: SymptomGuide; disclaimer: string };
 
 const SYMPTOM_CATEGORIES = [
@@ -98,19 +98,21 @@ export function SymptomsHomeView() {
         </div>
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
-      {data && data.items.length === 0 && (
-        <EmptyState icon={<Activity className="h-6 w-6" />} title="No symptom guides published yet." />
+      {data && (
+        <div className="mb-4 max-w-xl">
+          <Input
+            value={q}
+            onChange={(event) => { setQ(event.target.value); setPage(1); }}
+            placeholder="Search symptoms in English or বাংলা"
+            aria-label="Search symptom guides"
+          />
+        </div>
+      )}
+      {data && data.total === 0 && (
+        <EmptyState icon={<Activity className="h-6 w-6" />} title={q ? "No matching symptom guides." : "No symptom guides published yet."} />
       )}
       {data && data.total > 0 && (
         <>
-          <div className="mb-4 max-w-xl">
-            <Input
-              value={q}
-              onChange={(event) => { setQ(event.target.value); setPage(1); }}
-              placeholder="Search symptoms in English or বাংলা"
-              aria-label="Search symptom guides"
-            />
-          </div>
           {/* Category filter chips */}
           <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
             <button
@@ -124,7 +126,7 @@ export function SymptomsHomeView() {
                   : "border-border bg-card text-muted-foreground hover:bg-muted"
               )}
             >
-              All ({data.total})
+              All ({data.searchTotal})
             </button>
             {SYMPTOM_CATEGORIES.map((c) => {
               const count = data.categoryCounts[c] ?? 0;
