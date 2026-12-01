@@ -44,7 +44,8 @@ describe("buildImageBacklogEntry", () => {
       imageAttribution: "Example creator",
       imageReviewStatus: "APPROVED",
       imageReviewedBy: "Qualified reviewer",
-      imageReviewerCredentials: "Verified professional registration",
+      imageReviewerCredentials: "Registered medical professional",
+      imageReviewerRegistrationNumber: "VERIFIED-REG-001",
       imageReviewedAt: "2026-11-30T10:00:00.000Z",
     }, publicRoot, () => true);
     expect(item.altTextStatus).toBe("provided");
@@ -134,6 +135,10 @@ test("keeps image review pending until reviewer identity, credentials and date e
     imageLicense: "CC BY 4.0",
     imageAttribution: "Creator",
     imageReviewStatus: "APPROVED",
+    imageReviewedBy: "Qualified reviewer",
+    imageReviewerCredentials: "Registered medical professional",
+    imageReviewerRegistrationNumber: "VERIFIED-REG-001",
+    imageReviewedAt: "2026-11-30T10:00:00.000Z",
   }, publicRoot, () => true);
   const rejected = buildImageBacklogEntry("articles", {
     slug: "rejected",
