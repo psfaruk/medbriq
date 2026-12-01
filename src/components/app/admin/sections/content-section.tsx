@@ -6,8 +6,8 @@
  * Lists every content item across collections with its workflow stage
  * (DRAFT → EDITOR_REVIEW → MEDICAL_REVIEW → APPROVED → PUBLISHED),
  * medical-review state, and a publication override toggle (persisted in
- * PlatformSetting). The workflow gate is enforced server-side: only
- * PUBLISHED (+ override) items are ever served by the public content APIs.
+ * PlatformSetting). Only PUBLISHED workflow items can be served; overrides
+ * can hide or restore those items but cannot bypass review stages.
  */
 
 import { useEffect, useState } from "react";
@@ -307,13 +307,13 @@ export default function ContentSection() {
                           <Button
                             size="sm"
                             variant={item.served ? "outline" : "default"}
-                            disabled={busyKey === item.key}
+                            disabled={busyKey === item.key || (!item.served && !item.modulePublished)}
                             onClick={() => togglePublication(item)}
                           >
                             {busyKey === item.key && (
                               <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                             )}
-                            {item.served ? "Unpublish" : "Publish"}
+                            {item.served ? "Unpublish" : item.modulePublished ? "Publish" : "Review required"}
                           </Button>
                         </TableCell>
                       </TableRow>
@@ -386,14 +386,14 @@ export default function ContentSection() {
                       <Button
                         size="sm"
                         variant={item.served ? "outline" : "default"}
-                        disabled={busyKey === item.key}
+                        disabled={busyKey === item.key || (!item.served && !item.modulePublished)}
                         onClick={() => togglePublication(item)}
                         className="shrink-0"
                       >
                         {busyKey === item.key && (
                           <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                         )}
-                        {item.served ? "Unpublish" : "Publish"}
+                        {item.served ? "Unpublish" : item.modulePublished ? "Publish" : "Review required"}
                       </Button>
                     </div>
                   </li>
