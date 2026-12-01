@@ -98,7 +98,8 @@ for (const [collection, entries] of collections) {
       }
     }
 
-    if (!entry.image) {
+    if (!entry.image?.trim()) {
+      console.warn(`WARNING [${collection}/${entry.slug}]: missing licensed image or clearly labelled illustration`);
       warnings++;
     }
   }
