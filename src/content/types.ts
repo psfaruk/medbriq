@@ -105,6 +105,12 @@ export type Article = {
   image?: string | null;
   /** Descriptive alternative text for a record-specific illustration. */
   imageAlt?: string | null;
+  /** Original asset page or source URL; do not use an unverified URL. */
+  imageSourceUrl?: string | null;
+  /** SPDX identifier or clearly documented license name. */
+  imageLicense?: string | null;
+  /** Creator/organization credit required by the asset license. */
+  imageAttribution?: string | null;
   category: ArticleCategorySlug;
   /** Search synonyms in English/Bangla; never used as diagnostic advice. */
   aliases?: string[];
@@ -143,6 +149,11 @@ export type SymptomGuide = {
   bodySystems?: string[];
   /** Library illustration path under /images/library/symptoms/ (optional). */
   image?: string | null;
+  /** Descriptive alternative text; avoid diagnostic or misleading claims. */
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
   /** General, non-diagnostic meaning of the symptom. */
   whatItMeans: string;
   /** Commonly associated causes — framed as possibilities, never a diagnosis. */
@@ -175,6 +186,11 @@ export type EquipmentGuide = {
   bodySystems?: string[];
   /** Library illustration path under /images/library/equipment/ (optional). */
   image?: string | null;
+  /** Descriptive alt text and provenance for editorially approved assets. */
+  imageAlt?: string | null;
+  imageSourceUrl?: string | null;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
   whatItIs: string;
   whatItMeasures: string;
   /** Plain-language description of the working principle (optional). */
