@@ -114,25 +114,25 @@ const seeds: Seed[] = [
     ]
   },
   {
-    slug: "eeg-machine",
-    name: "Electroencephalogram (EEG) Machine",
-    nameBn: "ইইজি মেশিন",
-    summary: "A diagnostic recording system that measures electrical activity produced by the brain.",
+    slug: "otoscope",
+    name: "Otoscope",
+    nameBn: "অটোস্কোপ",
+    summary: "A handheld examination instrument that uses light and magnification to help a clinician view the outer ear canal and eardrum.",
     category: "Diagnostic and Imaging Equipment",
-    aliases: ["EEG recorder", "electroencephalograph", "brain wave monitor"],
-    aliasesBn: ["ইলেক্ট্রোএনসেফালোগ্রাম মেশিন", "মস্তিষ্কের বৈদ্যুতিক কার্যকলাপের যন্ত্র"],
-    bodySystems: ["neurological"],
-    whatItIs: "An EEG system includes small sensors called electrodes, connecting leads and a recording unit. It records patterns of electrical activity from the brain.",
-    whatItMeasures: "It records electrical signals detected at the scalp. It does not create a structural image of the brain and does not measure every type of brain function.",
-    howItWorks: "Electrodes detect small electrical signals at the scalp and transmit them to a recording system, which displays the signals as waveforms for clinical review.",
-    commonUses: ["Supporting assessment of seizures and epilepsy", "Investigating selected unexplained episodes or changes in awareness", "Monitoring brain activity in selected hospital settings"],
-    whoOperates: "A trained EEG technologist or neurophysiology professional performs the recording; a qualified clinician interprets the result.",
-    limitations: ["A routine recording may not capture an intermittent event.", "An EEG result must be interpreted with symptoms, history and other tests.", "A normal recording does not rule out every neurological condition."],
-    relatedSpecialties: ["Neurology", "Neurosurgery", "Paediatrics"],
-    icon: "Activity",
+    aliases: ["auriscope", "ear examination scope", "video otoscope"],
+    aliasesBn: ["কানের পরীক্ষা করার যন্ত্র", "অরিকোস্কোপ"],
+    bodySystems: ["ear", "sensory"],
+    whatItIs: "An otoscope is a handheld clinical instrument with a light source and viewing lens. Some models include a camera or display for recording and sharing images.",
+    whatItMeasures: "A standard otoscope does not produce a numerical measurement. It provides a magnified visual view of the external ear canal and eardrum for clinical examination.",
+    howItWorks: "A light illuminates the area being examined and a lens magnifies the view. Digital models may capture images for clinical documentation.",
+    commonUses: ["Visual examination of the external ear canal and eardrum", "Supporting assessment of selected ear-related symptoms", "Documenting visible findings during a clinical visit"],
+    whoOperates: "A trained healthcare professional such as a primary-care clinician, paediatrician or ear, nose and throat specialist performs the examination.",
+    limitations: ["The view may be limited by earwax, swelling, discomfort or the shape of the ear canal.", "An otoscope does not measure hearing and cannot show every structure of the middle or inner ear.", "A home device should not be used to diagnose or treat ear problems."],
+    relatedSpecialties: ["Otolaryngology (ENT)", "Paediatrics", "Audiology"],
+    icon: "Ear",
     sources: [
-      { title: "EEG", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/ency/article/003931.htm" },
-      WHO
+      { title: "Otoscope Examination", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/ency/imagepages/8771.htm" },
+      { title: "Otoscope", publisher: "World Health Organization MEDEVIS", url: "https://medevis.who-healthtechnologies.org/devices/COM_013" }
     ]
   },
   {
