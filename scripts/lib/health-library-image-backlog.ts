@@ -24,7 +24,7 @@ export type ImageBacklogEntry = {
   imagePath: string | null;
   expectedPath: string;
   altTextStatus: "provided" | "missing" | "not_applicable";
-  sourceStatus: "recorded" | "missing" | "not_applicable";
+  sourceStatus: "recorded" | "missing" | "invalid" | "not_applicable";
   licenseStatus: "recorded" | "missing" | "not_applicable";
   attributionStatus: "recorded" | "missing" | "not_applicable";
   sourceUrl: string | null;
@@ -40,6 +40,15 @@ export function buildImageBacklogEntry(
 ): ImageBacklogEntry {
   const hasImage = Boolean(entry.image?.trim());
   const recorded = (value: string | null | undefined) => Boolean(value?.trim());
+  const sourceUrl = entry.imageSourceUrl?.trim() ?? "";
+  let validHttpsSource = false;
+  if (sourceUrl) {
+    try {
+      validHttpsSource = new URL(sourceUrl).protocol === "https:";
+    } catch {
+      validHttpsSource = false;
+    }
+  }
   return {
     collection,
     slug: entry.slug,
@@ -51,12 +60,12 @@ export function buildImageBacklogEntry(
       ? entry.image!.trim()
       : `/images/library/${collection}/${entry.slug}.png`,
     altTextStatus: !hasImage ? "not_applicable" : recorded(entry.imageAlt) ? "provided" : "missing",
-    sourceStatus: !hasImage ? "not_applicable" : recorded(entry.imageSourceUrl) ? "recorded" : "missing",
+    sourceStatus: !hasImage ? "not_applicable" : !sourceUrl ? "missing" : validHttpsSource ? "recorded" : "invalid",
     licenseStatus: !hasImage ? "not_applicable" : recorded(entry.imageLicense) ? "recorded" : "missing",
     attributionStatus: !hasImage ? "not_applicable" : recorded(entry.imageAttribution) ? "recorded" : "missing",
-    sourceUrl: entry.imageSourceUrl ?? null,
-    license: entry.imageLicense ?? null,
-    attribution: entry.imageAttribution ?? null,
+    sourceUrl: sourceUrl || null,
+    license: entry.imageLicense?.trim() || null,
+    attribution: entry.imageAttribution?.trim() || null,
   };
 }
 
@@ -69,6 +78,7 @@ export function summarizeImageBacklog(entries: ImageBacklogEntry[]) {
     missingFiles: entries.filter((entry) => entry.assetState === "missing_file").length,
     missingAltText: entries.filter((entry) => entry.altTextStatus === "missing").length,
     missingSource: entries.filter((entry) => entry.sourceStatus === "missing").length,
+    invalidSourceUrls: entries.filter((entry) => entry.sourceStatus === "invalid").length,
     missingLicense: entries.filter((entry) => entry.licenseStatus === "missing").length,
     missingAttribution: entries.filter((entry) => entry.attributionStatus === "missing").length,
   };
