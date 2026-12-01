@@ -5,7 +5,7 @@
  * symptom + equipment hubs. Public — no account required.
  */
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Search, BookOpen, Activity, Thermometer, X, Baby, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,6 +25,7 @@ type LibraryResponse = {
   items: ArticleSummary[];
   categories: ArticleCategory[];
   disclaimer: string;
+  pagination?: { page: number; limit: number; total: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean };
 };
 
 export default function LibraryView({
@@ -36,28 +37,19 @@ export default function LibraryView({
   useTrackPageView("library");
   const [q, setQ] = useState("");
   const [category, setCategory] = useState<string>(initial?.category ?? "all");
-  const [visibleCount, setVisibleCount] = useState(18);
+  const [page, setPage] = useState(1);
+  const query = new URLSearchParams({ page: String(page), limit: "18" });
+  if (category !== "all") query.set("category", category);
+  if (q.trim()) query.set("q", q.trim());
 
   const { data, loading, error, reload } = usePortalData<LibraryResponse>(
-    "/api/v1/content/articles"
+    `/api/v1/content/articles?${query.toString()}`,
+    [page, category, q]
   );
 
-  const filtered = useMemo(() => {
-    const items = data?.items ?? [];
-    const needle = q.trim().toLowerCase();
-    return items.filter((a) => {
-      if (category !== "all" && a.category !== category) return false;
-      if (!needle) return true;
-      return (
-        a.title.toLowerCase().includes(needle) ||
-        (a.titleBn ?? "").includes(needle) ||
-        a.summary.toLowerCase().includes(needle)
-      );
-    });
-  }, [data, q, category, lang]);
-
+  const items = data?.items ?? [];
+  const pagination = data?.pagination;
   const categories = data?.categories ?? [];
-  const visibleItems = filtered.slice(0, visibleCount);
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -156,14 +148,14 @@ export default function LibraryView({
         <CategoryChip
           label={t("portal.library.allCategories")}
           active={category === "all"}
-          onClick={() => { setCategory("all"); setVisibleCount(18); }}
+          onClick={() => { setCategory("all"); setPage(1); }}
         />
         {categories.map((c) => (
           <CategoryChip
             key={c.slug}
             label={lang === "bn" ? c.nameBn : c.name}
             active={category === c.slug}
-            onClick={() => { setCategory(c.slug); setVisibleCount(18); }}
+            onClick={() => { setCategory(c.slug); setPage(1); }}
           />
         ))}
       </nav>
@@ -182,7 +174,7 @@ export default function LibraryView({
           />
           <Input
             value={q}
-            onChange={(e) => { setQ(e.target.value); setVisibleCount(18); }}
+            onChange={(e) => { setQ(e.target.value); setPage(1); }}
             placeholder={t("portal.library.searchPlaceholder")}
             aria-label={t("portal.library.searchPlaceholder")}
             className="h-11 pl-9"
@@ -194,7 +186,7 @@ export default function LibraryView({
             variant="ghost"
             size="icon"
             aria-label={t("portal.doctor.clear")}
-            onClick={() => { setQ(""); setVisibleCount(18); }}
+            onClick={() => { setQ(""); setPage(1); }}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -209,7 +201,7 @@ export default function LibraryView({
         </div>
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
-      {data && filtered.length === 0 && (
+      {data && items.length === 0 && (
         <EmptyState
           icon={<BookOpen className="h-6 w-6" />}
           title={t("portal.library.noResults")}
@@ -221,7 +213,7 @@ export default function LibraryView({
               onClick={() => {
                 setQ("");
                 setCategory("all");
-                setVisibleCount(18);
+                setPage(1);
               }}
             >
               {t("portal.doctor.clear")}
@@ -229,24 +221,42 @@ export default function LibraryView({
           }
         />
       )}
-      {data && filtered.length > 0 && (
+      {data && items.length > 0 && (
         <>
           <p className="mb-4 text-sm font-semibold text-muted-foreground" aria-live="polite">
             {category === "all"
-              ? `${filtered.length} ${t("portal.library.latest").toLowerCase()}`
-              : `${filtered.length} in ${categoryLabel(category)}`}
+              ? `${pagination?.total ?? items.length} ${t("portal.library.latest").toLowerCase()}`
+              : `${pagination?.total ?? items.length} in ${categoryLabel(category)}`}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map((a) => (
+            {items.map((a) => (
               <ArticleCard key={a.slug} article={a} />
             ))}
           </div>
-          {visibleCount < filtered.length && (
-            <div className="mt-7 flex justify-center">
-              <Button type="button" variant="outline" onClick={() => setVisibleCount((count) => count + 18)}>
-                Show more ({filtered.length - visibleCount} remaining)
+          {pagination && pagination.totalPages > 1 && (
+            <nav className="mt-7 flex items-center justify-center gap-3" aria-label="Library pagination">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!pagination.hasPreviousPage || loading}
+                onClick={() => setPage((current) => Math.max(1, current - 1))}
+              >
+                Previous
               </Button>
-            </div>
+              <span className="text-sm text-muted-foreground" aria-live="polite">
+                Page {pagination.page} of {pagination.totalPages}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!pagination.hasNextPage || loading}
+                onClick={() => setPage((current) => current + 1)}
+              >
+                Next
+              </Button>
+            </nav>
           )}
         </>
       )}
