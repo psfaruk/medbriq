@@ -1,5 +1,5 @@
 import { getStore } from "@/lib/data";
-import { canServeImageAsset, isPubliclyServed as applyPublicationPolicy } from "./publication-policy";
+import { canServeImageAsset, isPubliclyServed as applyPublicationPolicy, type PublicImageReviewInput } from "./publication-policy";
 import { cached, invalidateMemoryCache } from "@/lib/cache";
 import {
   ARTICLES,
@@ -93,6 +93,19 @@ function isPubliclyServed(
   return applyPublicationPolicy(status, overrides.get(contentKey(collection, slug)));
 }
 
+function publicImageFields(entry: PublicImageReviewInput) {
+  if (!canServeImageAsset(entry)) {
+    return { image: null, imageAlt: null, imageSourceUrl: null, imageLicense: null, imageAttribution: null };
+  }
+  return {
+    image: entry.image ?? null,
+    imageAlt: entry.imageAlt ?? null,
+    imageSourceUrl: entry.imageSourceUrl ?? null,
+    imageLicense: entry.imageLicense ?? null,
+    imageAttribution: entry.imageAttribution ?? null,
+  };
+}
+
 /** Public, non-diagnostic summary shapes (no workflow internals). */
 export type ArticleSummaryDto = {
   slug: string;
@@ -164,11 +177,7 @@ export async function publicArticles(): Promise<ArticleSummaryDto[]> {
     titleBn: a.titleBn,
     summary: a.summary,
     category: a.category,
-    image: canServeImageAsset(a) ? a.image ?? null : null,
-    imageAlt: canServeImageAsset(a) ? a.imageAlt ?? null : null,
-    imageSourceUrl: canServeImageAsset(a) ? a.imageSourceUrl ?? null : null,
-    imageLicense: canServeImageAsset(a) ? a.imageLicense ?? null : null,
-    imageAttribution: canServeImageAsset(a) ? a.imageAttribution ?? null : null,
+    ...publicImageFields(a),
     aliases: a.aliases ?? [],
     aliasesBn: a.aliasesBn ?? [],
     bodySystems: a.bodySystems ?? [],
@@ -189,7 +198,7 @@ export async function publicArticle(slug: string): Promise<Article | null> {
   if (!isPubliclyServed(article.status, article.slug, "article", overrides)) {
     return null;
   }
-  return { ...article, image: canServeImageAsset(article) ? article.image ?? null : null };
+  return { ...article, ...publicImageFields(article) };
 }
 
 export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
@@ -206,11 +215,7 @@ export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
     aliasesBn: s.aliasesBn ?? [],
     bodySystems: s.bodySystems ?? [],
     specialties: s.relevantSpecialties ?? [],
-    image: canServeImageAsset(s) ? s.image ?? null : null,
-    imageAlt: canServeImageAsset(s) ? s.imageAlt ?? null : null,
-    imageSourceUrl: canServeImageAsset(s) ? s.imageSourceUrl ?? null : null,
-    imageLicense: canServeImageAsset(s) ? s.imageLicense ?? null : null,
-    imageAttribution: canServeImageAsset(s) ? s.imageAttribution ?? null : null,
+    ...publicImageFields(s),
   }));
 }
 
@@ -221,7 +226,7 @@ export async function publicSymptom(slug: string): Promise<SymptomGuide | null> 
   if (!isPubliclyServed(guide.status, guide.slug, "symptom", overrides)) {
     return null;
   }
-  return { ...guide, image: canServeImageAsset(guide) ? guide.image ?? null : null };
+  return { ...guide, ...publicImageFields(guide) };
 }
 
 export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]> {
@@ -239,11 +244,7 @@ export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]>
     aliasesBn: e.aliasesBn ?? [],
     bodySystems: e.bodySystems ?? [],
     specialties: e.relatedSpecialties ?? [],
-    image: canServeImageAsset(e) ? e.image ?? null : null,
-    imageAlt: canServeImageAsset(e) ? e.imageAlt ?? null : null,
-    imageSourceUrl: canServeImageAsset(e) ? e.imageSourceUrl ?? null : null,
-    imageLicense: canServeImageAsset(e) ? e.imageLicense ?? null : null,
-    imageAttribution: canServeImageAsset(e) ? e.imageAttribution ?? null : null,
+    ...publicImageFields(e),
   }));
 }
 
