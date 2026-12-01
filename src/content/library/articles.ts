@@ -53,7 +53,7 @@ export const ARTICLES: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "PUBLISHED",
+    status: "DRAFT",
     publishedAt: "2026-11-20",
     updatedAt: "2026-11-20",
     reviewedAt: null,
