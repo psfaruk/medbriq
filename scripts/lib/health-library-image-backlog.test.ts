@@ -114,6 +114,6 @@ test("exports a standards-friendly CSV with escaped labels and curation fields",
   const csv = imageBacklogToCsv([item]);
   expect(csv.startsWith("collection,slug,label,labelBn,curationStatus")).toBe(true);
   expect(csv).toContain('"A title, with ""quoted"" text"');
-  expect(csv.endsWith("\\n")).toBe(true);
-  expect(csv).not.toContain("\\\\n");
+  expect(csv.endsWith("\n")).toBe(true);
+  expect(csv).not.toContain("\\n");
 });
