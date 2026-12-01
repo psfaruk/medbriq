@@ -457,6 +457,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "medical-conditions": "Medical Conditions",
   "first-aid": "First Aid",
   "medical-tests": "Medical Tests",
+  "care-processes": "Care Processes",
 };
 
 export function categoryLabel(slug: string): string {
