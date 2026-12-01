@@ -42,6 +42,28 @@ export async function GET(request: NextRequest) {
     }
 
     const params = request.nextUrl.searchParams;
+    const requestedSlugs = params.get("slugs");
+    if (requestedSlugs !== null) {
+      // Related-content lookup is deliberately bounded and publication-aware.
+      const slugs = [...new Set(
+        requestedSlugs
+          .split(",")
+          .map((value) => value.trim())
+          .filter((value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value))
+      )].slice(0, 6);
+      const publishedItems = await publicArticles();
+      const bySlug = new Map(publishedItems.map((item) => [item.slug, item]));
+      return ok(
+        {
+          items: slugs
+            .map((requestedSlug) => bySlug.get(requestedSlug))
+            .filter((item): item is (typeof publishedItems)[number] => !!item),
+          disclaimer: MEDICAL_DISCLAIMER,
+        },
+        { headers: publicCacheHeaders(120) }
+      );
+    }
+
     const category = params.get("category");
     const query = (params.get("q") ?? "").trim().toLocaleLowerCase();
     const pageParam = params.get("page");
