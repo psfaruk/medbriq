@@ -37,6 +37,18 @@ For an existing image, the report separately tracks `altTextStatus`, `sourceStat
 
 Do not infer a license from a search result, image host, or filename. Do not invent a creator, source URL, medical reviewer, or review date. If provenance cannot be verified, leave the field empty and keep the asset out of production use until resolved.
 
+## Finishing the pending artwork queue
+
+`docs/health-library-image-pending.json` lists every published guide whose illustration has not been generated yet (each entry carries the prompt, alt text, licence and provenance to record). To finish the queue, run:
+
+```bash
+bun scripts/generate-pending-library-images.ts
+bun run audit:health-library:images
+bun run test:health-library
+```
+
+The script needs the `z-ai` CLI for generation; any other image tool works too — create the file at the recorded path, then re-run the script so it applies the metadata block to the content record. Records without a finished asset keep the neutral icon fallback and are listed by the audit image work queue.
+
 ## Current limitation
 
 The report is a curation queue, not medical approval. Image metadata being present does not replace a qualified clinical review of medical content or a human check of image suitability, accessibility, and licensing.
