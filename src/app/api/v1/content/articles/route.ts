@@ -65,8 +65,10 @@ export async function GET(request: NextRequest) {
     const filtered = items.filter((item) => {
       if (category && item.category !== category) return false;
       if (!query) return true;
-      return [item.title, item.titleBn ?? "", item.summary, item.category]
-        .some((value) => value.toLocaleLowerCase().includes(query));
+      return [
+        item.title, item.titleBn ?? "", item.summary, item.category,
+        ...item.aliases, ...item.aliasesBn, ...item.bodySystems, ...item.specialties,
+      ].some((value) => value.toLocaleLowerCase().includes(query));
     });
 
     // Backward-compatible: no page parameter keeps the legacy complete list.

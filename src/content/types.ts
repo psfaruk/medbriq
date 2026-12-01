@@ -102,6 +102,12 @@ export type Article = {
   titleBn: string | null;
   summary: string;
   category: ArticleCategorySlug;
+  /** Search synonyms in English/Bangla; never used as diagnostic advice. */
+  aliases?: string[];
+  aliasesBn?: string[];
+  /** Optional structured navigation facets for library discovery. */
+  bodySystems?: string[];
+  specialties?: string[];
   /** 3-6 takeaway bullets shown in a highlighted box. */
   keyPoints: string[];
   sections: ArticleSection[];
@@ -127,6 +133,10 @@ export type SymptomGuide = {
   summary: string;
   /** Broad educational grouping shown as filter chips (optional). */
   category?: SymptomCategory;
+  /** Search synonyms and navigation facets; descriptive, not diagnostic. */
+  aliases?: string[];
+  aliasesBn?: string[];
+  bodySystems?: string[];
   /** Library illustration path under /images/library/symptoms/ (optional). */
   image?: string | null;
   /** General, non-diagnostic meaning of the symptom. */
@@ -155,6 +165,10 @@ export type EquipmentGuide = {
   summary: string;
   /** Broad educational grouping shown as filter chips (optional). */
   category?: EquipmentCategory;
+  /** Search synonyms and navigation facets; descriptive, not diagnostic. */
+  aliases?: string[];
+  aliasesBn?: string[];
+  bodySystems?: string[];
   /** Library illustration path under /images/library/equipment/ (optional). */
   image?: string | null;
   whatItIs: string;

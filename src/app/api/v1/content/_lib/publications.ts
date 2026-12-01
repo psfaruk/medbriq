@@ -114,6 +114,10 @@ export type ArticleSummaryDto = {
   titleBn: string | null;
   summary: string;
   category: string;
+  aliases: string[];
+  aliasesBn: string[];
+  bodySystems: string[];
+  specialties: string[];
   publishedAt: string;
   updatedAt: string;
   readMinutes: number;
@@ -153,6 +157,10 @@ export async function publicArticles(): Promise<ArticleSummaryDto[]> {
     titleBn: a.titleBn,
     summary: a.summary,
     category: a.category,
+    aliases: a.aliases ?? [],
+    aliasesBn: a.aliasesBn ?? [],
+    bodySystems: a.bodySystems ?? [],
+    specialties: a.specialties ?? [],
     publishedAt: a.publishedAt,
     updatedAt: a.updatedAt,
     readMinutes: readMinutes(

@@ -11,6 +11,10 @@ import { CONTENT_AUTHOR } from "../types";
 export const ARTICLES_BATCH3: Article[] = [
   {
     slug: "understanding-high-blood-pressure",
+    aliases: ["hypertension","high blood pressure","blood pressure"],
+    aliasesBn: ["উচ্চ রক্তচাপ","হাই ব্লাড প্রেসার","প্রেশার"],
+    bodySystems: ["cardiovascular"],
+    specialties: ["Medicine & Diabetology","Cardiology"],
     title: "Understanding High Blood Pressure",
     titleBn: "উচ্চ রক্তচাপ সম্পর্কে জানা",
     summary: "A plain-language introduction to hypertension, why it may go unnoticed, and why measurements are interpreted by health professionals over time.",
@@ -46,6 +50,10 @@ export const ARTICLES_BATCH3: Article[] = [
   },
   {
     slug: "electrocardiogram-ecg-explained",
+    aliases: ["ECG","EKG","electrocardiogram","heart electrical test"],
+    aliasesBn: ["ইসিজি","ইকেজি","হৃদযন্ত্রের বৈদ্যুতিক পরীক্ষা"],
+    bodySystems: ["cardiovascular"],
+    specialties: ["Cardiology","Medicine & Diabetology"],
     title: "Electrocardiogram (ECG): What the Test Records",
     titleBn: "ইসিজি (ECG) পরীক্ষা কী তথ্য দেয়",
     summary: "An introduction to the ECG, a test that records the heart's electrical activity and is interpreted alongside a person's symptoms and clinical history.",
@@ -81,6 +89,10 @@ export const ARTICLES_BATCH3: Article[] = [
   },
   {
     slug: "magnetic-resonance-imaging-mri",
+    aliases: ["MRI","magnetic resonance imaging","MRI scan"],
+    aliasesBn: ["এমআরআই","এমআরআই স্ক্যান","চৌম্বক অনুরণন ইমেজিং"],
+    bodySystems: ["nervous","musculoskeletal"],
+    specialties: ["Radiology","Neurology","Orthopedics"],
     title: "MRI Scan: A Patient-Friendly Overview",
     titleBn: "এমআরআই (MRI) স্ক্যান সম্পর্কে ধারণা",
     summary: "Learn what magnetic resonance imaging is used to create, why a clinician may request it, and why the images need professional interpretation.",
@@ -115,6 +127,10 @@ export const ARTICLES_BATCH3: Article[] = [
   },
   {
     slug: "understanding-a-hospital-referral",
+    aliases: ["referral","specialist referral","hospital referral"],
+    aliasesBn: ["রেফারেল","বিশেষজ্ঞের কাছে পাঠানো","হাসপাতালে রেফার"],
+    bodySystems: ["general"],
+    specialties: ["General Practice","Medicine & Diabetology"],
     title: "Understanding a Hospital Referral",
     titleBn: "হাসপাতালে রেফারেল কীভাবে কাজ করে",
     summary: "A practical overview of why a healthcare professional may refer someone to another service, what information may be shared, and what questions patients can ask.",
@@ -149,6 +165,10 @@ export const ARTICLES_BATCH3: Article[] = [
   },
   {
     slug: "what-to-expect-at-an-outpatient-appointment",
+    aliases: ["outpatient","OPD","clinic appointment"],
+    aliasesBn: ["বহির্বিভাগ","ওপিডি","ডাক্তারের অ্যাপয়েন্টমেন্ট"],
+    bodySystems: ["general"],
+    specialties: ["General Practice"],
     title: "What to Expect at an Outpatient Appointment",
     titleBn: "বহির্বিভাগে চিকিৎসকের অ্যাপয়েন্টমেন্টে কী হয়",
     summary: "A step-by-step, non-clinical explanation of a typical outpatient visit, from registration and discussion to follow-up arrangements.",
