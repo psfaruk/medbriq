@@ -100,6 +100,8 @@ export type ArticleSummaryDto = {
   titleBn: string | null;
   summary: string;
   category: string;
+  image: string | null;
+  imageAlt: string | null;
   aliases: string[];
   aliasesBn: string[];
   bodySystems: string[];
@@ -151,6 +153,8 @@ export async function publicArticles(): Promise<ArticleSummaryDto[]> {
     titleBn: a.titleBn,
     summary: a.summary,
     category: a.category,
+    image: a.image ?? null,
+    imageAlt: a.imageAlt ?? null,
     aliases: a.aliases ?? [],
     aliasesBn: a.aliasesBn ?? [],
     bodySystems: a.bodySystems ?? [],
