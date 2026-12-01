@@ -26,7 +26,7 @@ const entries: TestEntry[] = [
     preparation: "Preparation depends on the laboratory and any other tests ordered at the same time. Follow the instructions from the testing service and tell the clinician about supplements or medicines you use.",
     limitations: "Different vitamin D tests measure different forms. Results should be interpreted using the correct laboratory range and clinical context; this page does not recommend supplements or doses.",
     sources: [{ title: "Vitamin D Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/vitamin-d-test/" }],
-    relatedSlugs: ["calcium-blood-test", "complete-blood-count-cbc"]
+    relatedSlugs: ["complete-blood-count-cbc", "serum-creatinine-and-egfr-test"]
   },
   {
     slug: "vitamin-b-test",
@@ -98,7 +98,7 @@ const entries: TestEntry[] = [
     preparation: "Follow the laboratory's sample-collection and return instructions. Ask whether any medicines or other factors could affect the test and do not stop prescribed treatment without professional advice.",
     limitations: "Parasites may not be present in every sample, so one negative result may not answer every clinical question. Other tests may be needed depending on symptoms and exposure history.",
     sources: [{ title: "Ova and Parasite Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/ova-and-parasite-test/" }],
-    relatedSlugs: ["diarrhea", "calprotectin-stool-test"]
+    relatedSlugs: ["fecal-occult-blood-test", "calprotectin-stool-test"]
   },
   {
     slug: "malaria-diagnostic-test",
@@ -119,7 +119,7 @@ const entries: TestEntry[] = [
       { title: "Malaria Tests", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/malaria-tests/" },
       { title: "Clinical Testing and Diagnosis for Malaria", publisher: "U.S. Centers for Disease Control and Prevention", url: "https://www.cdc.gov/malaria/hcp/diagnosis-testing/index.html" }
     ],
-    relatedSlugs: ["complete-blood-count-cbc", "blood-smear-test"]
+    relatedSlugs: ["complete-blood-count-cbc", "reticulocyte-count-test"]
   },
   {
     slug: "dengue-diagnostic-test",
