@@ -116,11 +116,11 @@ test("flags non-HTTPS or malformed image source URLs", () => {
 test("exports a standards-friendly CSV with escaped labels and curation fields", () => {
   const item = buildImageBacklogEntry("articles", {
     slug: "comma",
-    title: 'A title, with "quoted" text\\ncontinued',
+    title: 'A title, with "quoted" text\ncontinued',
   }, publicRoot);
   const csv = imageBacklogToCsv([item]);
   expect(csv.startsWith("collection,slug,label,labelBn,curationStatus")).toBe(true);
-  expect(csv).toContain('"A title, with ""quoted"" text\\ncontinued"');
+  expect(csv).toContain('"A title, with ""quoted"" text\ncontinued"');
   expect(csv.endsWith("\n")).toBe(true);
   expect(csv).not.toContain("\\n");
 });
