@@ -62,7 +62,8 @@ export type ArticleCategorySlug =
   | "preventive-health"
   | "medical-conditions"
   | "first-aid"
-  | "medical-tests";
+  | "medical-tests"
+  | "care-processes";
 
 export type ArticleCategory = {
   slug: ArticleCategorySlug;
@@ -85,6 +86,7 @@ export const ARTICLE_CATEGORIES: ArticleCategory[] = [
   { slug: "medical-conditions", name: "Medical Conditions", nameBn: "চিকিৎসা সম্পর্কে ধারণা", description: "Plain-language overviews of common chronic conditions." },
   { slug: "first-aid", name: "First Aid", nameBn: "প্রাথমিক চিকিৎসা", description: "Immediate steps for common injuries — and when to call for help." },
   { slug: "medical-tests", name: "Medical Tests & Reports", nameBn: "মেডিকেল পরীক্ষা", description: "What common lab tests measure and what they do not." },
+  { slug: "care-processes", name: "Care Processes", nameBn: "চিকিৎসা সেবার ধাপ", description: "Patient-friendly explainers about appointments, referrals and care journeys." },
 ];
 
 export type ArticleSection = {
