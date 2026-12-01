@@ -64,6 +64,7 @@ import {
   ContentIcon,
 } from "../shared";
 import { DoctorCard as DoctorCardComponent } from "../doctors/doctor-card";
+import { HealthLibraryImage } from "../education/health-library-image";
 import { CinematicVideo, Reveal } from "./cinematic";
 
 // ── 4. Service categories ─────────────────────────────────────────────
@@ -662,11 +663,11 @@ export function SymptomsSlider() {
         <>
           <ul
             ref={scroller}
-            className="flex list-none gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]"
+            className="flex list-none snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]"
             aria-label={t("portal.section.symptoms")}
           >
             {data.items.map((s) => (
-              <li key={s.slug} className="w-64 shrink-0 sm:w-72">
+              <li key={s.slug} className="w-64 shrink-0 snap-start sm:w-72">
                 <PortalLink
                   view={{ name: "symptom", slug: s.slug }}
                   ctaLabel="symptom-card"
@@ -674,12 +675,11 @@ export function SymptomsSlider() {
                 >
                   {s.image ? (
                     <span className="relative block aspect-[4/3] w-full overflow-hidden bg-accent">
-                      <Image
+                      <HealthLibraryImage
                         src={s.image}
                         alt={s.imageAlt ?? s.title}
-                        fill
                         sizes="18rem"
-                        className="object-cover"
+                        fallback={<Activity className="h-8 w-8" aria-hidden="true" />}
                       />
                     </span>
                   ) : (
@@ -754,12 +754,12 @@ export function EquipmentGallery() {
             >
               {e.image ? (
                 <span className="relative block aspect-[4/3] w-full overflow-hidden bg-primary-soft">
-                  <Image
+                  <HealthLibraryImage
                     src={e.image}
                     alt={e.imageAlt ?? e.name}
-                    fill
                     sizes="(min-width: 1024px) 12rem, 45vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="transition-transform duration-300 group-hover:scale-105"
+                    fallback={<ContentIcon name={e.icon} className="h-10 w-10" />}
                   />
                 </span>
               ) : (
