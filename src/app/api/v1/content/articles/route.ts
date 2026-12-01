@@ -64,18 +64,21 @@ export async function GET(request: NextRequest) {
         : 24;
       const total = filtered.length;
       const totalPages = Math.max(1, Math.ceil(total / limit));
-      const start = (page - 1) * limit;
+      // Keep page metadata and offsets consistent when a client requests a
+      // page beyond the final result page (including an empty catalogue).
+      const normalizedPage = Math.min(page, totalPages);
+      const start = (normalizedPage - 1) * limit;
       return ok(
         {
           items: filtered.slice(start, start + limit),
           categories: ARTICLE_CATEGORIES,
           pagination: {
-            page,
+            page: normalizedPage,
             limit,
             total,
             totalPages,
-            hasNextPage: page < totalPages,
-            hasPreviousPage: page > 1 && total > 0,
+            hasNextPage: normalizedPage < totalPages,
+            hasPreviousPage: normalizedPage > 1 && total > 0,
           },
           disclaimer: MEDICAL_DISCLAIMER,
         },
