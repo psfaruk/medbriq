@@ -15,6 +15,7 @@ export type ImageMetadataInput = {
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   imageReviewedBy?: string | null;
   imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
   imageReviewedAt?: string | null;
 };
 
@@ -49,6 +50,7 @@ export function buildImageBacklogEntry(
   const reviewStatus = entry.imageReviewStatus ?? "PENDING";
   const reviewerDetailsComplete = recorded(entry.imageReviewedBy)
     && recorded(entry.imageReviewerCredentials)
+    && recorded(entry.imageReviewerRegistrationNumber)
     && Boolean(entry.imageReviewedAt && Number.isFinite(Date.parse(entry.imageReviewedAt)));
   const imageReviewStatus: ImageBacklogEntry["imageReviewStatus"] = !hasImage
     ? "not_applicable"
