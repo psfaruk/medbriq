@@ -101,6 +101,10 @@ export type Article = {
   title: string;
   titleBn: string | null;
   summary: string;
+  /** Optional record-specific local illustration; falls back to category artwork when absent. */
+  image?: string | null;
+  /** Descriptive alternative text for a record-specific illustration. */
+  imageAlt?: string | null;
   category: ArticleCategorySlug;
   /** Search synonyms in English/Bangla; never used as diagnostic advice. */
   aliases?: string[];
