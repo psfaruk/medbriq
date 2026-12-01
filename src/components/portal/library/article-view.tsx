@@ -6,6 +6,7 @@
  * guides and the standing medical disclaimer.
  */
 
+import Image from "next/image";
 import { CalendarDays, UserRound, FileText } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -99,6 +100,27 @@ export default function ArticleView({ slug }: { slug: string }) {
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             {article.summary}
           </p>
+
+          {article.image && (
+            <figure className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
+              <div className="relative aspect-[16/9] w-full bg-accent">
+                <Image
+                  src={article.image}
+                  alt={article.imageAlt ?? title ?? article.title}
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 48rem, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              {(article.imageAttribution || article.imageLicense) && (
+                <figcaption className="flex flex-wrap gap-x-2 gap-y-1 px-3 py-2 text-[11px] text-muted-foreground">
+                  {article.imageAttribution && <span>Image: {article.imageAttribution}</span>}
+                  {article.imageLicense && <span>License: {article.imageLicense}</span>}
+                </figcaption>
+              )}
+            </figure>
+          )}
 
           {article.category === "medical-tests" && (
             <aside role="note" className="mt-5 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm leading-relaxed text-sky-950">
