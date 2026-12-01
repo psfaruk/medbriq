@@ -29,6 +29,25 @@ The categories above are editorial targets. Avoid duplicate entries that merely 
 
 Before implementation, inventory the actual unique slugs returned by the public APIs and reconcile them against source modules. Existing sample/draft records must not be counted as published.
 
+## Implementation status — current branch
+
+The following engineering work is now present on `feature/500-health-library`:
+
+- The article listing API supports server-side English/Bangla title and summary search, category filtering, and bounded page/limit responses. Requests beyond the last page are normalized to the final page.
+- The public library client now sends search, category and page state to that API and renders 18 results per page with previous/next navigation; it no longer downloads the entire article catalogue to filter it in the browser.
+- Article detail pages now add contextual education notes for conditions, tests/scans and care-process explainers. Existing symptom and equipment detail views remain in place.
+- A repeatable catalogue audit command is available: `bun run audit:health-library`. It reports per-collection totals, duplicate slugs, missing summaries, malformed/non-HTTPS references, absent sources, missing images and published records without a recorded medical reviewer. Structural errors fail the command; editorial gaps remain visible warnings.
+- The 500+ roadmap remains a target, not a live count. New starter articles remain drafts and are not returned by public listing/detail endpoints.
+
+### Still required before calling the library complete
+
+- Run the catalogue audit and reconcile its findings; verify the actual public count against API output and publication overrides.
+- Add licensed/owned images and meaningful alt text through a reviewed asset manifest. Do not use unlicensed hotlinked images or label generic stock images as real equipment/procedures.
+- Add richer structured aliases/body-system/specialty metadata and broaden search only when the content model is ready.
+- Complete reviewer workflow checks and ensure publication overrides cannot bypass editorial and clinical approval policy.
+- Add automated API/component tests and accessibility/performance checks on low-end Android/mobile layouts.
+- Populate the 500-record target in reviewed batches. Do not generate bulk medical copy and publish it automatically.
+
 ## Required detail-page structure
 
 ### Disease / condition
