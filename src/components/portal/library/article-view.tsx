@@ -36,7 +36,7 @@ export default function ArticleView({ slug }: { slug: string }) {
   const { data, loading, error, reload } = usePortalData<ArticleResponse>(
     `/api/v1/content/articles?slug=${encodeURIComponent(slug)}`
   );
-  const all = usePortalData<{ items: ArticleSummary[] }>("/api/v1/content/articles");
+  const all = usePortalData<{ items: ArticleSummary[] }>("/api/v1/content/articles?page=1&limit=60");
 
   const article = data?.article ?? null;
   const related = (all.data?.items ?? []).filter(
