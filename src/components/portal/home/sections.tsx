@@ -434,7 +434,7 @@ export function Specializations() {
 
 // ── 8. Health articles + awareness days teaser ────────────────────────
 
-export type ArticleSummary = {
+type ArticleSummary = {
   slug: string;
   title: string;
   titleBn: string | null;
