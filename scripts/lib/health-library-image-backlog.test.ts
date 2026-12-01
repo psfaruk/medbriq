@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { join } from "node:path";
-import { buildImageBacklogEntry, summarizeImageBacklog } from "./health-library-image-backlog";
+import { buildImageBacklogEntry, summarizeImageBacklog, summarizeImageBacklogByCollection } from "./health-library-image-backlog";
 
 const publicRoot = join("/repo", "public");
 
@@ -66,4 +66,18 @@ describe("summarizeImageBacklog", () => {
       missingAttribution: 1,
     });
   });
+});
+
+test("summarizes image work separately for each collection", () => {
+  const entries = [
+    buildImageBacklogEntry("articles", { slug: "a" }, publicRoot),
+    buildImageBacklogEntry("symptoms", { slug: "b" }, publicRoot),
+    buildImageBacklogEntry("symptoms", { slug: "c", image: "/images/library/symptoms/c.png" }, publicRoot, () => true),
+  ];
+  const result = summarizeImageBacklogByCollection(entries);
+  expect(result.articles.totalRecords).toBe(1);
+  expect(result.articles.missingImageMetadata).toBe(1);
+  expect(result.symptoms.totalRecords).toBe(2);
+  expect(result.symptoms.presentAssets).toBe(1);
+  expect(result.symptoms.missingImageMetadata).toBe(1);
 });
