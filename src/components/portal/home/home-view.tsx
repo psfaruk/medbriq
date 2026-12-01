@@ -30,7 +30,7 @@ import {
 
 export default function HomeView() {
   return (
-    <main id="main" >
+    <main id="main">
       {/* 1. Primary task: find a doctor, hospital or specialty. */}
       <PortalHero />
 
