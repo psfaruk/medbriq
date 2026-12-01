@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ARTICLES, SYMPTOM_GUIDES, EQUIPMENT_GUIDES } from "../src/content";
-import { buildImageBacklogEntry, summarizeImageBacklog } from "./lib/health-library-image-backlog";
+import { buildImageBacklogEntry, summarizeImageBacklog, summarizeImageBacklogByCollection } from "./lib/health-library-image-backlog";
 
 const publicRoot = resolve(process.cwd(), "public");
 const outputPath = resolve(process.cwd(), "docs/health-library-image-backlog.json");
@@ -16,6 +16,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   policy: "Missing provenance or alt text is reported, never fabricated. Existing asset presence does not imply clinical review or license verification.",
   summary: summarizeImageBacklog(records),
+  summaryByCollection: summarizeImageBacklogByCollection(records),
   records,
 };
 
