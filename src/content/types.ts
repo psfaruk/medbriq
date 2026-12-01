@@ -17,6 +17,8 @@
  *     treatment claims, no fear-based wording.
  */
 
+export type ImageReviewStatus = "PENDING" | "APPROVED" | "REJECTED";
+
 export type ContentStatus =
   | "DRAFT"
   | "EDITOR_REVIEW"
@@ -111,6 +113,11 @@ export type Article = {
   imageLicense?: string | null;
   /** Creator/organization credit required by the asset license. */
   imageAttribution?: string | null;
+  /** Independent image suitability review; never infer approval from content approval. */
+  imageReviewStatus?: ImageReviewStatus;
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewedAt?: string | null;
   category: ArticleCategorySlug;
   /** Search synonyms in English/Bangla; never used as diagnostic advice. */
   aliases?: string[];
@@ -154,6 +161,11 @@ export type SymptomGuide = {
   imageSourceUrl?: string | null;
   imageLicense?: string | null;
   imageAttribution?: string | null;
+  /** Independent image suitability review; never infer approval from content approval. */
+  imageReviewStatus?: ImageReviewStatus;
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewedAt?: string | null;
   /** General, non-diagnostic meaning of the symptom. */
   whatItMeans: string;
   /** Commonly associated causes — framed as possibilities, never a diagnosis. */
@@ -191,6 +203,11 @@ export type EquipmentGuide = {
   imageSourceUrl?: string | null;
   imageLicense?: string | null;
   imageAttribution?: string | null;
+  /** Independent image suitability review; never infer approval from content approval. */
+  imageReviewStatus?: ImageReviewStatus;
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewedAt?: string | null;
   whatItIs: string;
   whatItMeasures: string;
   /** Plain-language description of the working principle (optional). */
