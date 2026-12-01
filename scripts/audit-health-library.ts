@@ -39,10 +39,21 @@ for (const [collection, entries] of collections) {
       errors++;
     }
 
+    for (const field of ["publishedAt", "updatedAt"] as const) {
+      if (!Number.isFinite(Date.parse(entry[field]))) {
+        console.error(`ERROR [${collection}/${entry.slug}]: invalid ${field} date`);
+        errors++;
+      }
+    }
+
     if (entry.status === "PUBLISHED") {
       published++;
-      if (!entry.medicalReviewer) {
-        console.warn(`WARNING [${collection}/${entry.slug}]: published without a recorded medical reviewer`);
+      if (!entry.medicalReviewer || !entry.medicalReviewer.name.trim() || !entry.medicalReviewer.credentials.trim()) {
+        console.warn(`WARNING [${collection}/${entry.slug}]: published without complete qualified reviewer details`);
+        warnings++;
+      }
+      if (!entry.reviewedAt || !Number.isFinite(Date.parse(entry.reviewedAt))) {
+        console.warn(`WARNING [${collection}/${entry.slug}]: published without a valid review date`);
         warnings++;
       }
     } else {
@@ -57,8 +68,12 @@ for (const [collection, entries] of collections) {
     for (const source of entry.sources) {
       try {
         const url = new URL(source.url);
-        if (url.protocol !== "https:") {
-          console.warn(`WARNING [${collection}/${entry.slug}]: non-HTTPS source URL`);
+        if (url.protocol !== "https:" || !url.hostname) {
+          console.warn(`WARNING [${collection}/${entry.slug}]: source URL is not a secure HTTPS URL`);
+          warnings++;
+        }
+        if (!source.title.trim() || !source.publisher.trim()) {
+          console.warn(`WARNING [${collection}/${entry.slug}]: source is missing a title or publisher`);
           warnings++;
         }
       } catch {
@@ -75,6 +90,6 @@ for (const [collection, entries] of collections) {
   console.log(`${collection}: ${entries.length} records | ${published} module-published | ${drafts} not published`);
 }
 
-console.log(`\nHealth Library audit: ${total} total records | ${errors} errors | ${warnings} warnings`);
+console.log(`\nHealth Library audit: ${total} total records | ${Math.min(100, Math.round((total / 500) * 100))}% of the 500-record target | ${errors} errors | ${warnings} warnings`);
 console.log("Note: module status is not the same as the live public count; admin publication overrides may change public visibility.");
 if (errors > 0) process.exitCode = 1;
