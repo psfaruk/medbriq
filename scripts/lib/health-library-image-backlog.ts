@@ -13,6 +13,10 @@ export type ImageMetadataInput = {
   imageSourceUrl?: string | null;
   imageLicense?: string | null;
   imageAttribution?: string | null;
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
+  imageReviewedBy?: string | null;
+  imageReviewerCredentials?: string | null;
+  imageReviewedAt?: string | null;
 };
 
 export type ImageBacklogEntry = {
@@ -28,6 +32,7 @@ export type ImageBacklogEntry = {
   licenseStatus: "recorded" | "missing" | "not_applicable";
   attributionStatus: "recorded" | "missing" | "not_applicable";
   curationStatus: "asset_needed" | "metadata_needed" | "complete";
+  imageReviewStatus: "pending" | "approved" | "rejected" | "incomplete" | "not_applicable";
   sourceUrl: string | null;
   license: string | null;
   attribution: string | null;
@@ -42,6 +47,19 @@ export function buildImageBacklogEntry(
   const hasImage = Boolean(entry.image?.trim());
   const recorded = (value: string | null | undefined) => Boolean(value?.trim());
   const sourceUrl = entry.imageSourceUrl?.trim() ?? "";
+  const reviewStatus = entry.imageReviewStatus ?? "PENDING";
+  const reviewerDetailsComplete = recorded(entry.imageReviewedBy)
+    && recorded(entry.imageReviewerCredentials)
+    && Boolean(entry.imageReviewedAt && Number.isFinite(Date.parse(entry.imageReviewedAt)));
+  const imageReviewStatus: ImageBacklogEntry["imageReviewStatus"] = !hasImage
+    ? "not_applicable"
+    : reviewStatus === "REJECTED"
+      ? "rejected"
+      : reviewStatus === "APPROVED" && reviewerDetailsComplete
+        ? "approved"
+        : reviewStatus === "APPROVED"
+          ? "incomplete"
+          : "pending";
   let validHttpsSource = false;
   if (sourceUrl) {
     try {
@@ -66,9 +84,10 @@ export function buildImageBacklogEntry(
     attributionStatus: !hasImage ? "not_applicable" : recorded(entry.imageAttribution) ? "recorded" : "missing",
     curationStatus: !hasImage || inspectImageAsset(entry.image, publicRoot, fileExists) !== "present"
       ? "asset_needed"
-      : (!recorded(entry.imageAlt) || !validHttpsSource || !recorded(entry.imageLicense) || !recorded(entry.imageAttribution))
+      : (!recorded(entry.imageAlt) || !validHttpsSource || !recorded(entry.imageLicense) || !recorded(entry.imageAttribution) || imageReviewStatus !== "approved")
         ? "metadata_needed"
         : "complete",
+    imageReviewStatus,
     sourceUrl: sourceUrl || null,
     license: entry.imageLicense?.trim() || null,
     attribution: entry.imageAttribution?.trim() || null,
@@ -81,6 +100,9 @@ export function summarizeImageBacklog(entries: ImageBacklogEntry[]) {
     recordsNeedingCuration: entries.filter((entry) => entry.curationStatus !== "complete").length,
     assetsNeeded: entries.filter((entry) => entry.curationStatus === "asset_needed").length,
     metadataIncomplete: entries.filter((entry) => entry.curationStatus === "metadata_needed").length,
+    pendingImageReview: entries.filter((entry) => entry.imageReviewStatus === "pending" || entry.imageReviewStatus === "incomplete").length,
+    approvedImageReview: entries.filter((entry) => entry.imageReviewStatus === "approved").length,
+    rejectedImageReview: entries.filter((entry) => entry.imageReviewStatus === "rejected").length,
     presentAssets: entries.filter((entry) => entry.assetState === "present").length,
     missingImageMetadata: entries.filter((entry) => entry.assetState === "missing_metadata").length,
     invalidPaths: entries.filter((entry) => entry.assetState === "invalid_path").length,
@@ -112,7 +134,7 @@ export function imageBacklogToCsv(entries: ImageBacklogEntry[]): string {
   const columns: (keyof ImageBacklogEntry)[] = [
     "collection", "slug", "label", "labelBn", "curationStatus", "assetState",
     "imagePath", "expectedPath", "altTextStatus", "sourceStatus", "sourceUrl",
-    "licenseStatus", "license", "attributionStatus", "attribution",
+    "imageReviewStatus", "licenseStatus", "license", "attributionStatus", "attribution",
   ];
   const escape = (value: unknown) => {
     const text = value == null ? "" : String(value);
