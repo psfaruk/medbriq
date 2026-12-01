@@ -53,7 +53,7 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
-      - name: Health Library pagination tests
+      - name: Health Library policy and API tests
         run: bun run test:health-library
 
   build:
