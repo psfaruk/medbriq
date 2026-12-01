@@ -32,7 +32,7 @@ export function HealthLibraryImage({
     return (
       <div
         role="img"
-        aria-label={alt}
+        aria-label={`Image unavailable: ${alt}`}
         className={`absolute inset-0 flex items-center justify-center bg-muted p-4 text-center text-xs text-muted-foreground ${className}`}
       >
         {fallback}
