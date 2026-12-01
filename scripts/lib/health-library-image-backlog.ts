@@ -73,3 +73,17 @@ export function summarizeImageBacklog(entries: ImageBacklogEntry[]) {
     missingAttribution: entries.filter((entry) => entry.attributionStatus === "missing").length,
   };
 }
+
+export function summarizeImageBacklogByCollection(entries: ImageBacklogEntry[]) {
+  const grouped = new Map<string, ImageBacklogEntry[]>();
+  for (const entry of entries) {
+    const current = grouped.get(entry.collection) ?? [];
+    current.push(entry);
+    grouped.set(entry.collection, current);
+  }
+  return Object.fromEntries(
+    [...grouped.entries()]
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([collection, items]) => [collection, summarizeImageBacklog(items)]),
+  );
+}
