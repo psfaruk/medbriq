@@ -255,7 +255,7 @@ export async function publicEquipment(slug: string): Promise<EquipmentGuide | nu
   if (!isPubliclyServed(guide.status, guide.slug, "equipment", overrides)) {
     return null;
   }
-  return { ...guide, image: canServeImageAsset(guide) ? guide.image ?? null : null };
+  return { ...guide, ...publicImageFields(guide) };
 }
 
 /** Related published articles for an article (admin-invisible filtering). */
