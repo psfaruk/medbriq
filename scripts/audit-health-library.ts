@@ -5,6 +5,7 @@ type Auditable = {
   summary: string;
   sources: { title: string; publisher: string; url: string }[];
   status: string;
+  reviewedAt: string | null;
   medicalReviewer: { name: string; credentials: string } | null;
   image?: string | null;
 };
