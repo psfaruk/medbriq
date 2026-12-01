@@ -113,10 +113,13 @@ export default function ArticleView({ slug }: { slug: string }) {
                   className="object-cover"
                 />
               </div>
-              {(article.imageAttribution || article.imageLicense) && (
+              {(article.imageAttribution || article.imageLicense || article.imageSourceUrl?.startsWith("https://")) && (
                 <figcaption className="flex flex-wrap gap-x-2 gap-y-1 px-3 py-2 text-[11px] text-muted-foreground">
                   {article.imageAttribution && <span>Image: {article.imageAttribution}</span>}
                   {article.imageLicense && <span>License: {article.imageLicense}</span>}
+                  {article.imageSourceUrl?.startsWith("https://") && (
+                    <a href={article.imageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source</a>
+                  )}
                 </figcaption>
               )}
             </figure>
