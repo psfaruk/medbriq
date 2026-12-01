@@ -2,6 +2,7 @@ import type { NextRequest } from "next/server";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import { publicCacheHeaders } from "@/lib/cache";
 import { articlePageWindow } from "../_lib/pagination";
+import { normalizeRelatedSlugs, selectRelatedItems } from "../_lib/related";
 import { ARTICLE_CATEGORIES, MEDICAL_DISCLAIMER } from "@/content";
 import {
   publicArticle,
@@ -45,19 +46,11 @@ export async function GET(request: NextRequest) {
     const requestedSlugs = params.get("slugs");
     if (requestedSlugs !== null) {
       // Related-content lookup is deliberately bounded and publication-aware.
-      const slugs = [...new Set(
-        requestedSlugs
-          .split(",")
-          .map((value) => value.trim())
-          .filter((value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value))
-      )].slice(0, 6);
+      const slugs = normalizeRelatedSlugs(requestedSlugs);
       const publishedItems = await publicArticles();
-      const bySlug = new Map(publishedItems.map((item) => [item.slug, item]));
       return ok(
         {
-          items: slugs
-            .map((requestedSlug) => bySlug.get(requestedSlug))
-            .filter((item): item is (typeof publishedItems)[number] => !!item),
+          items: selectRelatedItems(slugs, publishedItems),
           disclaimer: MEDICAL_DISCLAIMER,
         },
         { headers: publicCacheHeaders(120) }
