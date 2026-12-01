@@ -30,7 +30,7 @@ export async function GET() {
       workflow: CONTENT_STATUSES,
       author: CONTENT_AUTHOR,
       policy:
-        "Only items whose version-controlled workflow status is PUBLISHED can be served. Overrides can hide or restore eligible published items; they cannot bypass editorial or medical review. A null medicalReviewer remains explicitly pending and must never be represented as medically reviewed.",
+        "Editorial and medical review stages are persisted with reviewer identity and audit history. Only verified doctors with a registered profile can record medical review. Public serving additionally requires the source module to be marked PUBLISHED; overrides cannot bypass review.",
     });
   } catch (err) {
     return handleRouteError(err);

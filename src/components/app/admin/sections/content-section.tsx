@@ -56,6 +56,8 @@ type AdminContentItem = {
   override: boolean | null;
   served: boolean;
   medicalReviewer: string | null;
+  editorReviewer: string | null;
+  reviewedAt: string | null;
   publishedAt: string;
   updatedAt: string;
 };
@@ -116,6 +118,19 @@ export default function ContentSection() {
       alive = false;
     };
   }, [nonce]);
+
+  async function advanceWorkflow(item: AdminContentItem, action: "submit_for_editor_review" | "request_medical_review") {
+    setBusyKey(item.key);
+    try {
+      await apiPatch(`/api/v1/admin/content/${encodeURIComponent(item.key)}`, { action });
+      toast({ title: "Workflow updated", description: `${item.title} moved to the next review stage.` });
+      setNonce((n) => n + 1);
+    } catch (e) {
+      toast({ title: "Workflow update failed", description: e instanceof Error ? e.message : "Please try again.", variant: "destructive" });
+    } finally {
+      setBusyKey(null);
+    }
+  }
 
   async function togglePublication(item: AdminContentItem) {
     setBusyKey(item.key);
@@ -304,6 +319,13 @@ export default function ContentSection() {
                           )}
                         </TableCell>
                         <TableCell className="text-right">
+                          <div className="flex flex-wrap justify-end gap-1">
+                            {item.status === "DRAFT" && (
+                              <Button size="sm" variant="outline" disabled={busyKey === item.key} onClick={() => advanceWorkflow(item, "submit_for_editor_review")}>Submit for editorial review</Button>
+                            )}
+                            {item.status === "EDITOR_REVIEW" && (
+                              <Button size="sm" variant="outline" disabled={busyKey === item.key} onClick={() => advanceWorkflow(item, "request_medical_review")}>Request medical review</Button>
+                            )}
                           <Button
                             size="sm"
                             variant={item.served ? "outline" : "default"}
@@ -315,6 +337,7 @@ export default function ContentSection() {
                             )}
                             {item.served ? "Unpublish" : item.modulePublished ? "Publish" : "Review required"}
                           </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     );
@@ -383,6 +406,12 @@ export default function ContentSection() {
                           </span>
                         )}
                       </span>
+                      {item.status === "DRAFT" && (
+                        <Button size="sm" variant="outline" disabled={busyKey === item.key} onClick={() => advanceWorkflow(item, "submit_for_editor_review")}>Submit for editorial review</Button>
+                      )}
+                      {item.status === "EDITOR_REVIEW" && (
+                        <Button size="sm" variant="outline" disabled={busyKey === item.key} onClick={() => advanceWorkflow(item, "request_medical_review")}>Request medical review</Button>
+                      )}
                       <Button
                         size="sm"
                         variant={item.served ? "outline" : "default"}
@@ -412,9 +441,7 @@ export default function ContentSection() {
       <p className="text-xs leading-relaxed text-muted-foreground">
         Source of truth: <code className="rounded bg-muted px-1 py-0.5">src/content/</code>{" "}
         typed modules (versioned in git). Publish toggles persist in the
-        database and take effect on the public site within ~30 seconds. AI or
-        draft content stays invisible to the public until it passes review and
-        is published here. {t("adminNav.system") && ""}
+        database and take effect on the public site within ~30 seconds. Editorial actions and medical reviewer decisions are persisted with an audit history. Verified doctors record medical decisions through the protected medical-review endpoint. Draft content remains invisible until the source is explicitly published. {t("adminNav.system") && ""}
       </p>
     </div>
   );

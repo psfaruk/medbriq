@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { getStore } from "@/lib/data";
 import { isPubliclyServed as applyPublicationPolicy } from "./publication-policy";
 import { cached, invalidateMemoryCache } from "@/lib/cache";
 import {
@@ -6,6 +6,7 @@ import {
   EQUIPMENT_GUIDES,
   SYMPTOM_GUIDES,
   contentKey,
+  CONTENT_STATUSES,
   type Article,
   type ContentStatus,
   type EquipmentGuide,
@@ -19,9 +20,8 @@ import {
  * may hide or restore an eligible item, but can never promote a draft or
  * bypass an earlier editorial / medical review stage.
  *
- * Overrides are read via Prisma directly (like the v2 dashboards): locally
- * this is the real DB; on Firestore deployments the read degrades
- * gracefully to module defaults if the table is unavailable.
+ * Publication overrides and editorial workflow state use the active DataStore
+ * so local Prisma, Firestore and Hybrid deployments share the same semantics.
  */
 
 const OVERRIDE_PREFIX = "content:pub:";
@@ -30,10 +30,7 @@ type Overrides = Map<string, boolean>;
 
 async function loadOverrides(): Promise<Overrides> {
   try {
-    const rows = await db.platformSetting.findMany({
-      where: { key: { startsWith: OVERRIDE_PREFIX } },
-      select: { key: true, value: true },
-    });
+    const rows = await getStore().listPlatformSettings(OVERRIDE_PREFIX);
     const map = new Map<string, boolean>();
     for (const row of rows) {
       map.set(row.key.slice(OVERRIDE_PREFIX.length), row.value === "true");
@@ -52,26 +49,15 @@ function overridesCached(): Promise<Overrides> {
 export async function setPublicationOverride(
   collection: "article" | "symptom" | "equipment",
   slug: string,
-  published: boolean
+  published: boolean,
+  updatedBy: string | null = null
 ): Promise<void> {
   const key = `${OVERRIDE_PREFIX}${contentKey(collection, slug)}`;
   if (!hasContentItem(collection, slug)) throw new Error("Content item not found.");
   if (published && !canEnablePublication(collection, slug)) {
     throw new Error("Content must reach the PUBLISHED workflow stage before it can be served publicly.");
   }
-  if (published) {
-    await db.platformSetting.upsert({
-      where: { key },
-      create: { key, value: "true" },
-      update: { value: "true" },
-    });
-  } else {
-    await db.platformSetting.upsert({
-      where: { key },
-      create: { key, value: "false" },
-      update: { value: "false" },
-    });
-  }
+  await getStore().setPlatformSetting(key, String(published), updatedBy);
   invalidateMemoryCache("content:");
 }
 
@@ -257,6 +243,61 @@ export async function publishedSlugsFor(article: Article): Promise<Set<string>> 
   return set;
 }
 
+
+const WORKFLOW_PREFIX = "content:workflow:";
+
+export type ContentWorkflowActor = { id: string; name: string; role: string };
+export type ContentWorkflowState = {
+  status: ContentStatus;
+  editorReviewer?: ContentWorkflowActor;
+  medicalReviewer?: ContentWorkflowActor & { registrationNumber: string; reviewedAt: string; decision: "approve" | "request_changes" };
+  history: Array<{ from: ContentStatus; to: ContentStatus; action: string; actorId: string; actorName: string; at: string; note?: string }>;
+  updatedAt: string;
+};
+
+function parseWorkflowState(raw: string | null): ContentWorkflowState | null {
+  if (!raw) return null;
+  try {
+    const value = JSON.parse(raw) as ContentWorkflowState;
+    if (!value || !Array.isArray(value.history) || !CONTENT_STATUSES.includes(value.status)) return null;
+    return value;
+  } catch {
+    return null;
+  }
+}
+
+export async function getContentWorkflowState(
+  collection: "article" | "symptom" | "equipment",
+  slug: string
+): Promise<ContentWorkflowState | null> {
+  return parseWorkflowState(await getStore().getPlatformSetting(`${WORKFLOW_PREFIX}${contentKey(collection, slug)}`));
+}
+
+async function loadWorkflowStates(): Promise<Map<string, ContentWorkflowState>> {
+  const rows = await getStore().listPlatformSettings(WORKFLOW_PREFIX);
+  const states = new Map<string, ContentWorkflowState>();
+  for (const row of rows) {
+    const key = row.key.slice(WORKFLOW_PREFIX.length);
+    const state = parseWorkflowState(row.value);
+    if (state) states.set(key, state);
+  }
+  return states;
+}
+
+export async function setContentWorkflowState(
+  collection: "article" | "symptom" | "equipment",
+  slug: string,
+  state: ContentWorkflowState,
+  updatedBy: string
+): Promise<void> {
+  await getStore().setPlatformSetting(
+    `${WORKFLOW_PREFIX}${contentKey(collection, slug)}`,
+    JSON.stringify(state),
+    updatedBy
+  );
+  invalidateMemoryCache("content:workflow:");
+}
+
 // ── Admin-facing (includes workflow internals) ─────────────────────
 
 export type AdminContentItem = {
@@ -269,57 +310,68 @@ export type AdminContentItem = {
   override: boolean | null;
   served: boolean;
   medicalReviewer: string | null;
+  editorReviewer: string | null;
+  reviewedAt: string | null;
   publishedAt: string;
   updatedAt: string;
 };
 
 export async function adminContentList(): Promise<AdminContentItem[]> {
-  const overrides = await overridesCached();
+  const [overrides, workflowStates] = await Promise.all([overridesCached(), loadWorkflowStates()]);
   const items: AdminContentItem[] = [];
   for (const a of ARTICLES) {
     const override = overrides.get(contentKey("article", a.slug)) ?? null;
+    const workflow = workflowStates.get(contentKey("article", a.slug));
     items.push({
       collection: "article",
       key: contentKey("article", a.slug),
       title: a.title,
       category: a.category,
-      status: a.status,
+      status: workflow?.status ?? a.status,
       modulePublished: a.status === "PUBLISHED",
       override,
       served: isPubliclyServed(a.status, a.slug, "article", overrides),
-      medicalReviewer: a.medicalReviewer?.name ?? null,
+      medicalReviewer: workflow?.medicalReviewer?.name ?? a.medicalReviewer?.name ?? null,
+      editorReviewer: workflow?.editorReviewer?.name ?? null,
+      reviewedAt: workflow?.medicalReviewer?.reviewedAt ?? a.reviewedAt,
       publishedAt: a.publishedAt,
       updatedAt: a.updatedAt,
     });
   }
   for (const s of SYMPTOM_GUIDES) {
     const override = overrides.get(contentKey("symptom", s.slug)) ?? null;
+    const workflow = workflowStates.get(contentKey("symptom", s.slug));
     items.push({
       collection: "symptom",
       key: contentKey("symptom", s.slug),
       title: s.title,
       category: "Symptom guide",
-      status: s.status,
+      status: workflow?.status ?? s.status,
       modulePublished: s.status === "PUBLISHED",
       override,
       served: isPubliclyServed(s.status, s.slug, "symptom", overrides),
-      medicalReviewer: s.medicalReviewer?.name ?? null,
+      medicalReviewer: workflow?.medicalReviewer?.name ?? s.medicalReviewer?.name ?? null,
+      editorReviewer: workflow?.editorReviewer?.name ?? null,
+      reviewedAt: workflow?.medicalReviewer?.reviewedAt ?? s.reviewedAt,
       publishedAt: s.publishedAt,
       updatedAt: s.updatedAt,
     });
   }
   for (const e of EQUIPMENT_GUIDES) {
     const override = overrides.get(contentKey("equipment", e.slug)) ?? null;
+    const workflow = workflowStates.get(contentKey("equipment", e.slug));
     items.push({
       collection: "equipment",
       key: contentKey("equipment", e.slug),
       title: e.name,
       category: "Equipment guide",
-      status: e.status,
+      status: workflow?.status ?? e.status,
       modulePublished: e.status === "PUBLISHED",
       override,
       served: isPubliclyServed(e.status, e.slug, "equipment", overrides),
-      medicalReviewer: e.medicalReviewer?.name ?? null,
+      medicalReviewer: workflow?.medicalReviewer?.name ?? e.medicalReviewer?.name ?? null,
+      editorReviewer: workflow?.editorReviewer?.name ?? null,
+      reviewedAt: workflow?.medicalReviewer?.reviewedAt ?? e.reviewedAt,
       publishedAt: e.publishedAt,
       updatedAt: e.updatedAt,
     });
