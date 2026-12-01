@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { isPubliclyServed as applyPublicationPolicy } from "./publication-policy";
 import { cached, invalidateMemoryCache } from "@/lib/cache";
 import {
   ARTICLES,
@@ -14,10 +15,9 @@ import {
 /**
  * Content publication resolution (spec §13).
  *
- * Workflow gate: an item is served publicly only when its module status is
- * PUBLISHED. Admins can additionally override publication per item; the
- * override is persisted in PlatformSetting under `content:pub:{collection}:{slug}`
- * ("true" = force-publish e.g. after medical review, "false" = unlist).
+ * Only items with source status PUBLISHED can be served publicly. Overrides
+ * may hide or restore an eligible item, but can never promote a draft or
+ * bypass an earlier editorial / medical review stage.
  *
  * Overrides are read via Prisma directly (like the v2 dashboards): locally
  * this is the real DB; on Firestore deployments the read degrades
@@ -55,6 +55,10 @@ export async function setPublicationOverride(
   published: boolean
 ): Promise<void> {
   const key = `${OVERRIDE_PREFIX}${contentKey(collection, slug)}`;
+  if (!hasContentItem(collection, slug)) throw new Error("Content item not found.");
+  if (published && !canEnablePublication(collection, slug)) {
+    throw new Error("Content must reach the PUBLISHED workflow stage before it can be served publicly.");
+  }
   if (published) {
     await db.platformSetting.upsert({
       where: { key },
@@ -71,15 +75,36 @@ export async function setPublicationOverride(
   invalidateMemoryCache("content:");
 }
 
+function getContentStatus(
+  collection: "article" | "symptom" | "equipment",
+  slug: string
+): ContentStatus | null {
+  if (collection === "article") return ARTICLES.find((item) => item.slug === slug)?.status ?? null;
+  if (collection === "symptom") return SYMPTOM_GUIDES.find((item) => item.slug === slug)?.status ?? null;
+  return EQUIPMENT_GUIDES.find((item) => item.slug === slug)?.status ?? null;
+}
+
+export function canEnablePublication(
+  collection: "article" | "symptom" | "equipment",
+  slug: string
+): boolean {
+  return getContentStatus(collection, slug) === "PUBLISHED";
+}
+
+export function hasContentItem(
+  collection: "article" | "symptom" | "equipment",
+  slug: string
+): boolean {
+  return getContentStatus(collection, slug) !== null;
+}
+
 function isPubliclyServed(
   status: ContentStatus,
   slug: string,
   collection: "article" | "symptom" | "equipment",
   overrides: Overrides
 ): boolean {
-  const override = overrides.get(contentKey(collection, slug));
-  if (override !== undefined) return override;
-  return status === "PUBLISHED";
+  return applyPublicationPolicy(status, overrides.get(contentKey(collection, slug)));
 }
 
 /** Public, non-diagnostic summary shapes (no workflow internals). */

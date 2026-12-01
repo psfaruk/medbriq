@@ -3,7 +3,7 @@ import { z } from "zod";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
 import { ROLES } from "@/lib/constants";
-import { setPublicationOverride } from "../../../content/_lib/publications";
+import { canEnablePublication, hasContentItem, setPublicationOverride } from "../../../content/_lib/publications";
 
 export const dynamic = "force-dynamic";
 
@@ -45,11 +45,19 @@ export async function PATCH(
       return fail("Body must be { action: 'publish', published: boolean }.", 400, "INVALID_BODY");
     }
 
-    await setPublicationOverride(
-      collection as "article" | "symptom" | "equipment",
-      slug,
-      parsed.data.published
-    );
+    const typedCollection = collection as "article" | "symptom" | "equipment";
+    if (!hasContentItem(typedCollection, slug)) {
+      return fail("Content item not found.", 404, "CONTENT_NOT_FOUND");
+    }
+    if (parsed.data.published && !canEnablePublication(typedCollection, slug)) {
+      return fail(
+        "This item cannot be published yet. Complete the editorial and medical review workflow first.",
+        409,
+        "PUBLICATION_REVIEW_REQUIRED"
+      );
+    }
+
+    await setPublicationOverride(typedCollection, slug, parsed.data.published);
     return ok({ key, published: parsed.data.published });
   } catch (err) {
     return handleRouteError(err);
