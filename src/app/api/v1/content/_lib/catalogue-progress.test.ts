@@ -18,7 +18,7 @@ describe("Health Library catalogue progress", () => {
       symptoms: [{}, {}],
       equipment: [{}],
     });
-    expect(result.publishedTotal).toBe(6);
+    expect(result.publishedTotal).toBe(7);
     expect(result.progressPercent).toBe(1);
     expect(result.collections.map((item) => item.published)).toEqual([2, 2, 1, 1, 1]);
   });
