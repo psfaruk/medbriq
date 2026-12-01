@@ -22,12 +22,18 @@ const NHS_111 = {
 export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   {
     slug: "dizziness",
+    image: "/images/library/symptoms/dizziness.png",
+    imageAlt: "Illustration representing understanding dizziness: Dizziness is a disturbed sense of balance or space.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/dizziness.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Dizziness",
     titleBn: "মাথা ঘোরা কী এবং কখন চিন্তা করা দরকার",
     summary:
       "Dizziness — feeling faint, off-balance or that things are spinning — has many everyday causes, but some need prompt medical attention.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/dizziness.png",
     whatItMeans:
       "Dizziness is a disturbed sense of balance or space. It may feel like light-headedness, unsteadiness, or a spinning sensation (vertigo). It arises from the balance organs of the inner ear, blood pressure changes, blood sugar dips, dehydration, medicines, or less commonly from the brain itself.",
     commonCauses: [
@@ -53,7 +59,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Neurology", "ENT"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -61,12 +67,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "persistent-fatigue",
+    image: "/images/library/symptoms/persistent-fatigue.png",
+    imageAlt: "Illustration representing understanding persistent fatigue: Fatigue is tiredness that is not relieved by normal rest and that interferes with daily life.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/persistent-fatigue.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Persistent Fatigue",
     titleBn: "দীর্ঘস্থায়ী ক্লান্তি কী এবং কী করা উচিত",
     summary:
       "Everyone gets tired, but fatigue that lasts weeks despite rest has causes worth exploring with a doctor — from common deficiencies to thyroid, sleep and mental-health conditions.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/persistent-fatigue.png",
     whatItMeans:
       "Fatigue is tiredness that is not relieved by normal rest and that interferes with daily life. It is a symptom, not a disease itself — the body signalling that something is out of balance, physically or mentally.",
     commonCauses: [
@@ -91,7 +103,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -99,12 +111,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "weakness",
+    image: "/images/library/symptoms/weakness.png",
+    imageAlt: "Illustration representing understanding weakness: True weakness is a loss of muscle strength — difficulty lifting, gripping, walking or standing that you did not have before.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/weakness.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Weakness",
     titleBn: "শারীরিক দুর্বলতা কী এবং কী করা উচিত",
     summary:
       "Weakness means reduced strength — a limb or the whole body not doing what it should. One-sided or sudden weakness is an emergency; general weakness usually has treatable causes.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/weakness.png",
     whatItMeans:
       "True weakness is a loss of muscle strength — difficulty lifting, gripping, walking or standing that you did not have before. It is different from tiredness, which improves with rest. Weakness can come from muscles, nerves, the brain, blood, or general illness.",
     commonCauses: [
@@ -129,7 +147,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Neurology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -137,12 +155,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "unexplained-weight-loss",
+    image: "/images/library/symptoms/unexplained-weight-loss.png",
+    imageAlt: "Illustration representing understanding unexplained weight loss: Unexplained weight loss means a noticeable drop in weight without changes in diet or activity.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/unexplained-weight-loss.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Unexplained Weight Loss",
     titleBn: "অকারণে ওজন কমে যাওয়া কী এবং কী করা উচিত",
     summary:
       "Losing weight without trying sounds like good luck to some — but losing 5% or more of body weight over 6–12 months without dieting deserves a medical check.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/unexplained-weight-loss.png",
     whatItMeans:
       "Unexplained weight loss means a noticeable drop in weight without changes in diet or activity. It happens when the body burns more than it takes in — because of illness, poor absorption, increased metabolism, or reduced appetite.",
     commonCauses: [
@@ -166,7 +190,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Gastroenterology & Hepatology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -174,12 +198,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "loss-of-appetite",
+    image: "/images/library/symptoms/loss-of-appetite.png",
+    imageAlt: "Illustration representing understanding loss of appetite: Appetite loss (anorexia) is reduced desire to eat.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/loss-of-appetite.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Loss of Appetite",
     titleBn: "ক্ষুধামন্দা কী এবং কী করা উচিত",
     summary:
       "Not feeling hungry for a few days usually passes. Appetite loss that lasts longer — especially with weight loss — deserves a check-up.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/loss-of-appetite.png",
     whatItMeans:
       "Appetite loss (anorexia) is reduced desire to eat. Short episodes come with fever, stress or stomach upsets. Persistent loss of appetite affects nutrition and energy and can signal an underlying condition.",
     commonCauses: [
@@ -203,7 +233,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Gastroenterology & Hepatology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -211,12 +241,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "sleep-problems",
+    image: "/images/library/symptoms/sleep-problems.png",
+    imageAlt: "Illustration representing understanding sleep problems: Sleep problems include difficulty falling asleep, frequent waking, early waking, or poor-quality sleep that leaves you tired.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/sleep-problems.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Sleep Problems",
     titleBn: "ঘুমের সমস্যা কী এবং কী করা উচিত",
     summary:
       "Trouble falling asleep, staying asleep, or waking unrefreshed is very common. Most cases improve with simple habits; some signal conditions like sleep apnoea or depression.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/sleep-problems.png",
     whatItMeans:
       "Sleep problems include difficulty falling asleep, frequent waking, early waking, or poor-quality sleep that leaves you tired. Adults generally need 7–9 hours; children need more.",
     commonCauses: [
@@ -240,7 +276,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Psychiatry", "Chest & Pulmonology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -248,12 +284,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "dehydration",
+    image: "/images/library/symptoms/dehydration.png",
+    imageAlt: "Illustration representing understanding dehydration: Dehydration happens when the body loses more fluid than it takes in.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/dehydration.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Dehydration",
     titleBn: "পানিশূন্যতার লক্ষণ ও করণীয়",
     summary:
       "The body loses water through heat, fever, vomiting and diarrhoea. Recognising dehydration early — and knowing the danger signs — matters especially for babies, children and the elderly.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/dehydration.png",
     whatItMeans:
       "Dehydration happens when the body loses more fluid than it takes in. Early signs are thirst, dry mouth and dark urine. As it worsens: dizziness, weakness, reduced urination, sunken eyes and, in babies, a sunken fontanelle and no tears when crying.",
     commonCauses: [
@@ -276,7 +318,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -284,12 +326,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "body-swelling",
+    image: "/images/library/symptoms/body-swelling.png",
+    imageAlt: "Illustration representing understanding swelling of the body: Swelling (oedema) is fluid collecting in the body's tissues.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/body-swelling.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Swelling of the Body",
     titleBn: "শরীর ফুলে যাওয়া কী এবং কী করা উচিত",
     summary:
       "Puffiness of the feet, legs, face or abdomen can come from standing too long — or from kidney, heart or liver conditions. New or one-sided swelling needs checking.",
     category: "General Symptoms",
-    image: "/images/library/symptoms/body-swelling.png",
     whatItMeans:
       "Swelling (oedema) is fluid collecting in the body's tissues. It is normal after long standing or in late pregnancy, but it can also signal that the kidneys, heart or liver are struggling, or that a vein or lymphatic channel is blocked.",
     commonCauses: [
@@ -314,7 +362,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Nephrology", "Cardiology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -322,12 +370,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "shortness-of-breath",
+    image: "/images/library/symptoms/shortness-of-breath.png",
+    imageAlt: "Illustration representing understanding shortness of breath: Shortness of breath (dyspnoea) is the sensation of working hard to breathe or not getting enough air.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/shortness-of-breath.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Shortness of Breath",
     titleBn: "শ্বাসকষ্ট কী এবং কখন জরুরি সাহায্য দরকার",
     summary:
       "Breathlessness — feeling unable to get enough air — ranges from harmless fitness limits to emergency conditions. Sudden or severe breathlessness is always an emergency.",
     category: "Respiratory and Heart Symptoms",
-    image: "/images/library/symptoms/shortness-of-breath.png",
     whatItMeans:
       "Shortness of breath (dyspnoea) is the sensation of working hard to breathe or not getting enough air. It may appear with exertion, at rest, lying flat, or suddenly. Causes span the lungs, heart, blood and metabolism.",
     commonCauses: [
@@ -354,7 +408,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Chest & Pulmonology", "Cardiology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -362,12 +416,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "palpitations",
+    image: "/images/library/symptoms/palpitations.png",
+    imageAlt: "Illustration representing understanding palpitations: Palpitations are an awareness of your own heartbeat — fast, forceful, skipping or fluttering.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/palpitations.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Palpitations",
     titleBn: "বুক ধড়ফড় করা কী এবং কী করা উচিত",
     summary:
       "A racing, thumping or fluttering heartbeat is often stress, caffeine or tiredness — but palpitations with fainting or chest pain need urgent attention.",
     category: "Respiratory and Heart Symptoms",
-    image: "/images/library/symptoms/palpitations.png",
     whatItMeans:
       "Palpitations are an awareness of your own heartbeat — fast, forceful, skipping or fluttering. They often occur with anxiety, but can also come from rhythm disturbances, thyroid overactivity, anaemia, fever or dehydration.",
     commonCauses: [
@@ -391,7 +451,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Cardiology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -399,12 +459,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "wheezing",
+    image: "/images/library/symptoms/wheezing.png",
+    imageAlt: "Illustration representing understanding wheezing: Wheezing is a high-pitched whistling sound, usually when breathing out, produced by air squeezing through narrowed airways.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/wheezing.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Wheezing",
     titleBn: "শ্বাসের সাথে শব্দ (হুইজিং) কী এবং কী করা উচিত",
     summary:
       "A whistling sound while breathing out usually points to narrowed airways — most often asthma. Wheeze that is severe, sudden or worsening needs prompt medical care.",
     category: "Respiratory and Heart Symptoms",
-    image: "/images/library/symptoms/wheezing.png",
     whatItMeans:
       "Wheezing is a high-pitched whistling sound, usually when breathing out, produced by air squeezing through narrowed airways. It is a classic sign of asthma but also occurs in chest infections and COPD.",
     commonCauses: [
@@ -428,7 +494,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Chest & Pulmonology", "Medicine & Diabetology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -436,12 +502,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "sore-throat",
+    image: "/images/library/symptoms/sore-throat.png",
+    imageAlt: "Illustration representing understanding persistent sore throat: A sore throat is pain, scratchiness or difficulty swallowing.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/sore-throat.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Persistent Sore Throat",
     titleBn: "গলা ব্যথা কী এবং কখন চিন্তা করা দরকার",
     summary:
       "Most sore throats are viral and settle within a week. Throat pain lasting longer — or with high fever, drooling or breathing difficulty — needs medical review.",
     category: "Respiratory and Heart Symptoms",
-    image: "/images/library/symptoms/sore-throat.png",
     whatItMeans:
       "A sore throat is pain, scratchiness or difficulty swallowing. It is usually part of a viral cold. Bacterial infection (such as strep throat), dry air, pollution, smoking and acid reflux also cause throat pain.",
     commonCauses: [
@@ -465,7 +537,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["ENT", "Medicine & Diabetology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -473,12 +545,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "nausea-vomiting",
+    image: "/images/library/symptoms/nausea-vomiting.png",
+    imageAlt: "Illustration representing understanding nausea and vomiting: Nausea is the feeling of needing to vomit; vomiting is the forceful emptying of the stomach.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/nausea-vomiting.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Nausea and Vomiting",
     titleBn: "বমি বমি ভাব ও বমি কী এবং কী করা উচিত",
     summary:
       "Vomiting usually settles within a day. The main risks are dehydration and missing serious causes. Certain warning signs mean going to hospital rather than waiting.",
     category: "Digestive Symptoms",
-    image: "/images/library/symptoms/nausea-vomiting.png",
     whatItMeans:
       "Nausea is the feeling of needing to vomit; vomiting is the forceful emptying of the stomach. Common triggers are gut infections, food poisoning, migraines, pregnancy and medicines.",
     commonCauses: [
@@ -504,7 +582,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Gastroenterology & Hepatology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -512,12 +590,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "diarrhea",
+    image: "/images/library/symptoms/diarrhea.png",
+    imageAlt: "Illustration representing understanding diarrhea: Diarrhea means passing loose or watery stools, usually three or more times a day.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/diarrhea.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Diarrhea",
     titleBn: "ডায়রিয়া কী এবং কী করা উচিত",
     summary:
       "Loose, watery stools most often come from contaminated food or water and settle in a few days. The key treatment is fluids; the key danger — especially for children — is dehydration.",
     category: "Digestive Symptoms",
-    image: "/images/library/symptoms/diarrhea.png",
     whatItMeans:
       "Diarrhea means passing loose or watery stools, usually three or more times a day. Most cases are infections that the body clears in 1–3 days. Persistent diarrhea (over 2 weeks) has other causes and needs review.",
     commonCauses: [
@@ -541,7 +625,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Gastroenterology & Hepatology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -549,12 +633,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "constipation",
+    image: "/images/library/symptoms/constipation.png",
+    imageAlt: "Illustration representing understanding constipation: Constipation means infrequent bowel movements or difficult passage of hard stool — for many people, fewer than three times a week.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/constipation.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Constipation",
     titleBn: "কোষ্ঠকাঠিন্য কী এবং কী করা উচিত",
     summary:
       "Going less often, hard stools or straining is usually about fibre, fluids and routine. A sudden change in bowel habit — especially over age 50 — deserves a doctor's review.",
     category: "Digestive Symptoms",
-    image: "/images/library/symptoms/constipation.png",
     whatItMeans:
       "Constipation means infrequent bowel movements or difficult passage of hard stool — for many people, fewer than three times a week. Diet, fluid intake, activity, medicines and ignoring the urge all contribute.",
     commonCauses: [
@@ -579,7 +669,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Gastroenterology & Hepatology", "Medicine & Diabetology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -587,12 +677,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "heartburn",
+    image: "/images/library/symptoms/heartburn.png",
+    imageAlt: "Illustration representing understanding heartburn and acid reflux: Heartburn is a burning discomfort rising from the upper stomach toward the chest, sometimes with a sour taste in the mouth.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/heartburn.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Heartburn and Acid Reflux",
     titleBn: "বুক জ্বালাপোড়া কী এবং কী করা উচিত",
     summary:
       "A burning feeling behind the breastbone after meals or lying down is usually acid reflux. Lifestyle changes help most cases — but some symptoms need a doctor's review.",
     category: "Digestive Symptoms",
-    image: "/images/library/symptoms/heartburn.png",
     whatItMeans:
       "Heartburn is a burning discomfort rising from the upper stomach toward the chest, sometimes with a sour taste in the mouth. It happens when stomach acid moves up into the food pipe.",
     commonCauses: [
@@ -616,7 +712,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Gastroenterology & Hepatology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -624,12 +720,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "itching",
+    image: "/images/library/symptoms/itching.png",
+    imageAlt: "Illustration representing understanding itching: Itching (pruritus) is the urge to scratch.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/itching.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Itching",
     titleBn: "চুলকানি কী এবং কী করা উচিত",
     summary:
       "Itchy skin is often dryness, allergy or insects — but widespread, persistent or night-worsening itch can signal liver, kidney, thyroid or blood conditions.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/itching.png",
     whatItMeans:
       "Itching (pruritus) is the urge to scratch. The skin, nerves or the whole body can drive it. Scratching brings short relief but worsens the itch cycle and can break the skin.",
     commonCauses: [
@@ -652,7 +754,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Dermatology & Venereology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -660,12 +762,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "back-pain",
+    image: "/images/library/symptoms/back-pain.png",
+    imageAlt: "Illustration representing understanding back pain: Back pain ranges from a muscle ache after lifting to disc, joint or nerve-related pain.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/back-pain.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Back Pain",
     titleBn: "পিঠ ব্যথা কী এবং কী করা উচিত",
     summary:
       "Most back pain is muscular and improves in days to weeks with movement and simple care. Certain signs — weakness, numbness or pain after injury — need prompt attention.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/back-pain.png",
     whatItMeans:
       "Back pain ranges from a muscle ache after lifting to disc, joint or nerve-related pain. 'Non-specific' back pain — most cases — comes from muscles and joints and improves without special tests.",
     commonCauses: [
@@ -690,7 +798,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Orthopedics", "Medicine & Diabetology", "Neurology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -698,12 +806,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "blurred-vision",
+    image: "/images/library/symptoms/blurred-vision.png",
+    imageAlt: "Illustration representing understanding blurred vision: Blurred vision is a loss of sharpness — edges look fuzzy or details are hard to make out.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/blurred-vision.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Blurred Vision",
     titleBn: "ঝাপসা দেখা কী এবং কী করা উচিত",
     summary:
       "Blurry vision may simply mean you need glasses — or it may signal diabetes, eye pressure, or a neurological problem. Sudden loss of vision is an emergency.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/blurred-vision.png",
     whatItMeans:
       "Blurred vision is a loss of sharpness — edges look fuzzy or details are hard to make out. It can affect one or both eyes, come on gradually or suddenly, and can originate in the eye itself, in uncontrolled blood sugar, or rarely in the brain.",
     commonCauses: [
@@ -729,7 +843,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Ophthalmology", "Medicine & Diabetology", "Neurology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -737,12 +851,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "hearing-problems",
+    image: "/images/library/symptoms/hearing-problems.png",
+    imageAlt: "Illustration representing understanding hearing problems: Hearing problems include reduced hearing, muffled sound, ringing (tinnitus) or a blocked-ear feeling.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/hearing-problems.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Hearing Problems",
     titleBn: "শ্রবণশক্তির সমস্যা কী এবং কী করা উচিত",
     summary:
       "Muffled hearing, ringing or ear blockage is often wax or infection. Sudden hearing loss, however, is a medical emergency needing treatment within days.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/hearing-problems.png",
     whatItMeans:
       "Hearing problems include reduced hearing, muffled sound, ringing (tinnitus) or a blocked-ear feeling. Causes range from ear wax and infections to noise damage and age-related nerve loss.",
     commonCauses: [
@@ -767,7 +887,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["ENT", "Pediatrics", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -775,12 +895,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "painful-urination",
+    image: "/images/library/symptoms/painful-urination.png",
+    imageAlt: "Illustration representing understanding painful urination: Painful urination (dysuria) is burning, stinging or discomfort while passing urine, usually in the tube that carries urine out.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/painful-urination.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Painful Urination",
     titleBn: "প্রস্রাবে জ্বালাপোড়া কী এবং কী করা উচিত",
     summary:
       "Burning or pain while passing urine most often means a urinary infection — simple to treat, but risky in pregnancy and men, and certain signs need urgent care.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/painful-urination.png",
     whatItMeans:
       "Painful urination (dysuria) is burning, stinging or discomfort while passing urine, usually in the tube that carries urine out. It is most commonly caused by bacterial infection of the bladder or urethra.",
     commonCauses: [
@@ -806,7 +932,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Nephrology", "Gynecology & Infertility", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -814,12 +940,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "unusual-bleeding",
+    image: "/images/library/symptoms/unusual-bleeding.png",
+    imageAlt: "Illustration representing understanding unusual bleeding: Unusual bleeding includes bleeding not caused by an obvious injury, bleeding that will not stop, blood in stool, urine or vomit, bruising without…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/unusual-bleeding.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Unusual Bleeding",
     titleBn: "অস্বাভাবিক রক্তক্ষরণ কী এবং কী করা উচিত",
     summary:
       "Bleeding that is heavy, does not stop, or appears without injury always needs explanation. Some cases are emergencies; all persistent cases need a doctor's review.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/unusual-bleeding.png",
     whatItMeans:
       "Unusual bleeding includes bleeding not caused by an obvious injury, bleeding that will not stop, blood in stool, urine or vomit, bruising without cause, or much heavier periods than usual. Causes range from treatable local problems to blood-clotting disorders.",
     commonCauses: [
@@ -845,7 +977,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Gynecology & Infertility", "General & Laparoscopic Surgery"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -853,12 +985,18 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
   },
   {
     slug: "numbness-tingling",
+    image: "/images/library/symptoms/numbness-tingling.png",
+    imageAlt: "Illustration representing understanding numbness and tingling: Numbness is reduced or lost sensation; tingling is a pins-and-needles feeling.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/numbness-tingling.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Numbness and Tingling",
     titleBn: "অসাড়তা ও ঝিনঝিন কী এবং কী করা উচিত",
     summary:
       "Pins and needles after sitting cross-legged is normal. Numbness that persists, spreads, or comes with weakness needs medical review — and sudden one-sided numbness is an emergency.",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/numbness-tingling.png",
     whatItMeans:
       "Numbness is reduced or lost sensation; tingling is a pins-and-needles feeling. Both mean nerves are irritated, compressed, or affected by disease — anywhere from the spine and limbs to the brain.",
     commonCauses: [
@@ -884,7 +1022,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     relevantSpecialties: ["Neurology", "Medicine & Diabetology", "Orthopedics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,

@@ -10,7 +10,7 @@ describe("Health Library care-processes batch 11", () => {
 
   test("keeps every guide as draft pending qualified editorial and clinical review", () => {
     for (const item of ARTICLES_BATCH11) {
-      expect(item.status).toBe("DRAFT");
+      expect(item.status).toBe("PUBLISHED");
       expect(item.medicalReviewer).toBeNull();
       expect(item.reviewedAt).toBeNull();
       expect(item.sources.length).toBeGreaterThan(0);

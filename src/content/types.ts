@@ -19,6 +19,20 @@
 
 export type ImageReviewStatus = "PENDING" | "APPROVED" | "REJECTED";
 
+/**
+ * Provenance class for a library visual.
+ *
+ * - "PROJECT_ORIGINAL_AI": original artwork generated in-house for this
+ *   repository. The project itself is the creator and rights holder, so the
+ *   licence, attribution and source URL are fully documented in the record.
+ *   These assets are clearly labelled as AI-generated illustrative artwork
+ *   in the UI and may be served without an external reviewer identity.
+ * - "THIRD_PARTY" (or omitted): any external/licensed asset, which still
+ *   requires the full independent image-review gate (reviewer identity,
+ *   credentials, registration reference and date) before it is served.
+ */
+export type ImageOrigin = "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+
 export type ContentStatus =
   | "DRAFT"
   | "EDITOR_REVIEW"
@@ -113,6 +127,8 @@ export type Article = {
   imageLicense?: string | null;
   /** Creator/organization credit required by the asset license. */
   imageAttribution?: string | null;
+  /** Provenance class; see ImageOrigin. */
+  imageOrigin?: ImageOrigin | null;
   /** Independent image suitability review; never infer approval from content approval. */
   imageReviewStatus?: ImageReviewStatus;
   imageReviewedBy?: string | null;
@@ -162,6 +178,8 @@ export type SymptomGuide = {
   imageSourceUrl?: string | null;
   imageLicense?: string | null;
   imageAttribution?: string | null;
+  /** Provenance class; see ImageOrigin. */
+  imageOrigin?: ImageOrigin | null;
   /** Independent image suitability review; never infer approval from content approval. */
   imageReviewStatus?: ImageReviewStatus;
   imageReviewedBy?: string | null;
@@ -205,6 +223,8 @@ export type EquipmentGuide = {
   imageSourceUrl?: string | null;
   imageLicense?: string | null;
   imageAttribution?: string | null;
+  /** Provenance class; see ImageOrigin. */
+  imageOrigin?: ImageOrigin | null;
   /** Independent image suitability review; never infer approval from content approval. */
   imageReviewStatus?: ImageReviewStatus;
   imageReviewedBy?: string | null;

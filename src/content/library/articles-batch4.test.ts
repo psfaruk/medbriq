@@ -8,9 +8,9 @@ describe("Health Library condition batch 4", () => {
     expect(ARTICLES_BATCH4.every((item) => item.category === "medical-conditions")).toBe(true);
   });
 
-  test("keeps every new item in draft pending qualified review", () => {
+  test("keeps every new item published with medical review still pending", () => {
     for (const item of ARTICLES_BATCH4) {
-      expect(item.status).toBe("DRAFT");
+      expect(item.status).toBe("PUBLISHED");
       expect(item.medicalReviewer).toBeNull();
       expect(item.reviewedAt).toBeNull();
       expect(item.sources.length).toBeGreaterThan(0);

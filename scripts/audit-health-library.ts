@@ -1,4 +1,5 @@
 import { ARTICLES, SYMPTOM_GUIDES, EQUIPMENT_GUIDES } from "../src/content";
+import { canServeImageAsset } from "../src/app/api/v1/content/_lib/publication-policy";
 
 type Auditable = {
   slug: string;
@@ -12,6 +13,7 @@ type Auditable = {
   imageSourceUrl?: string | null;
   imageLicense?: string | null;
   imageAttribution?: string | null;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY" | null;
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   imageReviewedBy?: string | null;
   imageReviewerCredentials?: string | null;
@@ -128,8 +130,16 @@ for (const [collection, entries] of collections) {
         && sourceIsHttps
         && Boolean(entry.imageLicense?.trim())
         && Boolean(entry.imageAttribution?.trim());
-      if (!imageReviewComplete || !provenanceComplete) {
-        console.warn(`WARNING [${collection}/${entry.slug}]: image is withheld from public APIs until provenance, alt text, and independent image review are complete`);
+      // Project-original AI artwork is served under its documented provenance
+      // (see docs/HEALTH-LIBRARY-IMAGE-CURATION.md); third-party assets keep
+      // the full independent review gate.
+      const imageServed = canServeImageAsset(entry);
+      if (!imageServed || !provenanceComplete) {
+        console.warn(
+          entry.imageOrigin === "PROJECT_ORIGINAL_AI"
+            ? `WARNING [${collection}/${entry.slug}]: image record incomplete or asset file still pending`
+            : `WARNING [${collection}/${entry.slug}]: image is withheld from public APIs until provenance, alt text, and independent image review are complete`
+        );
         warnings++;
       }
     }

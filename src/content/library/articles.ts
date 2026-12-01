@@ -14,6 +14,13 @@ import { CONTENT_AUTHOR } from "../types";
 export const ARTICLES: Article[] = [
   {
     slug: "hand-hygiene-basics",
+    image: "/images/library/articles/hand-hygiene-basics.png",
+    imageAlt: "Illustration about hand hygiene: why washing your hands still matters: Clean hands are one of the simplest and most effective ways to reduce the spread of common infections like colds, flu and diarrhoeal illness.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/hand-hygiene-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Hand Hygiene: Why Washing Your Hands Still Matters",
     titleBn: "হাত ধোয়া: কেন এটি এখনও সবচেয়ে গুরুত্বপূর্ণ",
     summary:
@@ -53,9 +60,9 @@ export const ARTICLES: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -85,8 +92,8 @@ export const ARTICLES: Article[] = [
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
     status: "DRAFT",
-    publishedAt: "2026-11-21",
-    updatedAt: "2026-11-21",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [],
     relatedSlugs: [],

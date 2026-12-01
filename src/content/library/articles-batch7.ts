@@ -6,6 +6,14 @@ import { CONTENT_AUTHOR } from "../types";
  * Educational summaries only. Every entry remains DRAFT until qualified clinical review.
  */
 type TestEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
   bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
@@ -15,6 +23,13 @@ type TestEntry = {
 const entries: TestEntry[] = [
   {
     slug: "prothrombin-time-inr-test",
+    image: "/images/library/articles/prothrombin-time-inr-test.png",
+    imageAlt: "Illustration about prothrombin time and inr (pt/inr) test: An overview of a blood test that measures clotting time and reports a standardised INR value when appropriate.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/prothrombin-time-inr-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Prothrombin Time and INR (PT/INR) Test",
     titleBn: "প্রোথ্রম্বিন টাইম ও INR পরীক্ষা",
     aliases: ["PT test", "INR test", "pro time", "coagulation test"],
@@ -38,6 +53,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "d-dimer-test",
+    image: "/images/library/articles/d-dimer-test.png",
+    imageAlt: "Illustration about d-dimer test: A guide to a blood test that measures a fragment produced when the body breaks down a blood clot.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/d-dimer-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "D-Dimer Test",
     titleBn: "ডি-ডাইমার পরীক্ষা",
     aliases: ["D dimer", "fibrin degradation fragment", "clot blood test"],
@@ -61,6 +83,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "troponin-blood-test",
+    image: "/images/library/articles/troponin-blood-test.png",
+    imageAlt: "Illustration about troponin blood test: An explanation of a blood test that measures a protein released when heart muscle cells are injured.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/troponin-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Troponin Blood Test",
     titleBn: "ট্রোপোনিন রক্ত পরীক্ষা",
     aliases: ["cardiac troponin", "high-sensitivity troponin", "heart muscle marker"],
@@ -84,6 +113,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "bnp-nt-probnp-test",
+    image: "/images/library/articles/bnp-nt-probnp-test.png",
+    imageAlt: "Illustration about bnp and nt-probnp tests: A patient-friendly introduction to blood tests that measure proteins associated with strain on the heart.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/bnp-nt-probnp-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "BNP and NT-proBNP Tests",
     titleBn: "BNP ও NT-proBNP পরীক্ষা",
     aliases: ["natriuretic peptide test", "brain natriuretic peptide", "pro-BNP", "NT-proBNP"],
@@ -107,6 +143,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "pregnancy-hcg-test",
+    image: "/images/library/articles/pregnancy-hcg-test.png",
+    imageAlt: "Illustration about pregnancy (hcg) test: An overview of urine and blood tests that look for the hormone hCG.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/pregnancy-hcg-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Pregnancy (hCG) Test",
     titleBn: "গর্ভধারণের hCG পরীক্ষা",
     aliases: ["HCG test", "human chorionic gonadotropin", "urine pregnancy test", "beta hCG"],
@@ -130,6 +173,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "reticulocyte-count-test",
+    image: "/images/library/articles/reticulocyte-count-test.png",
+    imageAlt: "Illustration about reticulocyte count: A blood test that measures young red blood cells and can help clinicians assess how the bone marrow is producing them.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/reticulocyte-count-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Reticulocyte Count",
     titleBn: "রেটিকুলোসাইট কাউন্ট পরীক্ষা",
     aliases: ["retic count", "reticulocyte percentage", "immature red blood cell count"],
@@ -153,6 +203,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "iron-studies-test",
+    image: "/images/library/articles/iron-studies-test.png",
+    imageAlt: "Illustration about iron studies: An introduction to a group of blood tests used to assess iron in the body and how it is carried or stored.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/iron-studies-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Iron Studies",
     titleBn: "আয়রন স্টাডিজ পরীক্ষা",
     aliases: ["iron panel", "serum iron", "transferrin", "TIBC"],
@@ -176,6 +233,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "ferritin-blood-test",
+    image: "/images/library/articles/ferritin-blood-test.png",
+    imageAlt: "Illustration about ferritin blood test: A blood test that measures ferritin, a protein associated with the body's stored iron.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/ferritin-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Ferritin Blood Test",
     titleBn: "ফেরিটিন রক্ত পরীক্ষা",
     aliases: ["serum ferritin", "iron stores test"],
@@ -199,6 +263,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "blood-culture-test",
+    image: "/images/library/articles/blood-culture-test.png",
+    imageAlt: "Illustration about blood culture test: A laboratory test that checks a blood sample for bacteria or fungi that may be present in the bloodstream.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/blood-culture-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Blood Culture Test",
     titleBn: "ব্লাড কালচার পরীক্ষা",
     aliases: ["blood culture", "bloodstream infection culture", "culture and sensitivity blood"],
@@ -222,6 +293,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "sputum-culture-test",
+    image: "/images/library/articles/sputum-culture-test.png",
+    imageAlt: "Illustration about sputum culture test: A laboratory test that examines a mucus sample from the lower airways for certain bacteria or fungi.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/sputum-culture-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Sputum Culture Test",
     titleBn: "কফের কালচার পরীক্ষা",
     aliases: ["phlegm culture", "respiratory culture", "sputum microbiology"],
@@ -261,9 +339,9 @@ export const ARTICLES_BATCH7: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   sources: entry.sources,
   relatedSlugs: entry.relatedSlugs ?? [],

@@ -23,12 +23,18 @@ const FDA_DEVICES = {
 export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   {
     slug: "manual-bp-apparatus",
+    image: "/images/library/equipment/manual-bp-apparatus.png",
+    imageAlt: "Illustration of a manual blood pressure apparatus (aneroid): An aneroid sphygmomanometer: an arm cuff connected to a small dial gauge and a hand bulb.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/manual-bp-apparatus.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Manual Blood Pressure Apparatus (Aneroid)",
     nameBn: "ম্যানুয়াল (অ্যানেরয়েড) রক্তচাপ যন্ত্র",
     summary:
       "The cuff-and-dial device used by health workers to check blood pressure by listening with a stethoscope. Accurate in trained hands — but self-measurement without training often gives wrong numbers.",
     category: "Monitoring and Basic Equipment",
-    image: "/images/library/equipment/manual-bp-apparatus.png",
     whatItIs:
       "An aneroid sphygmomanometer: an arm cuff connected to a small dial gauge and a hand bulb. The user inflates the cuff, then releases air slowly while listening to blood-flow sounds with a stethoscope to read systolic and diastolic pressure. Modern versions contain no mercury, unlike older hospital gauges.",
     whatItMeasures:
@@ -64,7 +70,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Gauge",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -72,12 +78,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "infrared-thermometer",
+    image: "/images/library/equipment/infrared-thermometer.png",
+    imageAlt: "Illustration of a infrared (non-contact) thermometer: A handheld device that measures the infrared heat radiating from the skin, usually the forehead, without touching the person.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/infrared-thermometer.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Infrared (Non-Contact) Thermometer",
     nameBn: "ইনফ্রারেড (নন-কন্টাক্ট) থার্মোমিটার",
     summary:
       "A point-and-hold device that reads forehead temperature from a distance in seconds. Convenient for screening — but several factors can shift the number, so unusual readings should be re-checked.",
     category: "Monitoring and Basic Equipment",
-    image: "/images/library/equipment/infrared-thermometer.png",
     whatItIs:
       "A handheld device that measures the infrared heat radiating from the skin, usually the forehead, without touching the person. It shows a temperature within one to three seconds.",
     whatItMeasures:
@@ -112,7 +124,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Thermometer",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -120,12 +132,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "multiparameter-monitor",
+    image: "/images/library/equipment/multiparameter-monitor.png",
+    imageAlt: "Illustration of a multiparameter patient monitor: A central monitor connected to a patient through several sensors: ECG electrodes, a pulse oximeter probe, a blood pressure cuff and sometimes…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/multiparameter-monitor.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Multiparameter Patient Monitor",
     nameBn: "মাল্টিপ্যারামিটার পেশেন্ট মনিটর",
     summary:
       "The bedside screen seen in hospitals and ICUs that continuously shows heart rate, oxygen level, blood pressure and more. A hospital-grade device operated by trained staff — this page explains what the numbers mean.",
     category: "Monitoring and Basic Equipment",
-    image: "/images/library/equipment/multiparameter-monitor.png",
     whatItIs:
       "A central monitor connected to a patient through several sensors: ECG electrodes, a pulse oximeter probe, a blood pressure cuff and sometimes breathing and temperature sensors. It displays live values and alerts staff when a value crosses a safe range.",
     whatItMeasures:
@@ -157,7 +175,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Monitor",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -165,12 +183,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "spirometer",
+    image: "/images/library/equipment/spirometer.png",
+    imageAlt: "Illustration of a spirometer: A device with a mouthpiece, tube and sensor that records the volume and speed of air exhaled in a deep, forceful breath.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/spirometer.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Spirometer",
     nameBn: "স্পাইরোমিটার",
     summary:
       "A lung-function device that measures how much air you can breathe out and how fast — the key test for asthma and COPD. Performed in clinics with coaching from a technician.",
     category: "Monitoring and Basic Equipment",
-    image: "/images/library/equipment/spirometer.png",
     whatItIs:
       "A device with a mouthpiece, tube and sensor that records the volume and speed of air exhaled in a deep, forceful breath. The result is printed as a graph of lung performance.",
     whatItMeasures:
@@ -203,7 +227,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Wind",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -218,12 +242,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "ultrasound-machine",
+    image: "/images/library/equipment/ultrasound-machine.png",
+    imageAlt: "Illustration of a ultrasound machine: A machine with a monitor and a handheld probe (transducer) that is moved over the skin with gel.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/ultrasound-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Ultrasound Machine",
     nameBn: "আল্ট্রাসাউন্ড মেশিন",
     summary:
       "The imaging device that uses painless sound waves to see inside the body — pregnancies, abdomen, heart and more. Performed by trained sonographers or doctors; the images need professional interpretation.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/ultrasound-machine.png",
     whatItIs:
       "A machine with a monitor and a handheld probe (transducer) that is moved over the skin with gel. It sends high-frequency sound waves and builds a live picture from the echoes.",
     whatItMeasures:
@@ -255,7 +285,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Scan",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -263,12 +293,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "x-ray-machine",
+    image: "/images/library/equipment/x-ray-machine.png",
+    imageAlt: "Illustration of a x-ray machine: An X-ray tube that sends a brief, controlled beam of radiation through the body onto a detector, producing images — most famously of bones, but…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/x-ray-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "X-Ray Machine",
     nameBn: "এক্স-রে মেশিন",
     summary:
       "The classic imaging machine that looks through the body to show bones and some tissues using a small, carefully controlled dose of radiation. Operated by radiographers; reports come from radiologists.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/x-ray-machine.png",
     whatItIs:
       "An X-ray tube that sends a brief, controlled beam of radiation through the body onto a detector, producing images — most famously of bones, but also the chest and abdomen.",
     whatItMeasures:
@@ -299,7 +335,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "ScanLine",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -307,12 +343,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "ct-scanner",
+    image: "/images/library/equipment/ct-scanner.png",
+    imageAlt: "Illustration of a ct scanner: A CT (computed tomography) scanner rotates an X-ray source around the patient lying on a moving table, and a computer reconstructs detailed…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/ct-scanner.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "CT Scanner",
     nameBn: "সিটি স্ক্যানার",
     summary:
       "A ring-shaped machine that takes rapid cross-sectional X-ray images of the body, giving far more detail than a plain X-ray. A hospital service ordered and interpreted by doctors.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/ct-scanner.png",
     whatItIs:
       "A CT (computed tomography) scanner rotates an X-ray source around the patient lying on a moving table, and a computer reconstructs detailed slice-by-slice pictures — or a full 3D view — of the inside of the body.",
     whatItMeasures:
@@ -343,7 +385,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Layers",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -358,12 +400,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "mri-scanner",
+    image: "/images/library/equipment/mri-scanner.png",
+    imageAlt: "Illustration of a mri scanner: An MRI (magnetic resonance imaging) scanner surrounds the patient with a powerful magnet.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/mri-scanner.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "MRI Scanner",
     nameBn: "এমআরআই স্ক্যানার",
     summary:
       "A tunnel-shaped machine that uses a strong magnetic field and radio waves — no radiation — to create the most detailed images of soft tissues like the brain, spine and joints.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/mri-scanner.png",
     whatItIs:
       "An MRI (magnetic resonance imaging) scanner surrounds the patient with a powerful magnet. Radio signals from the body's own water molecules are converted into highly detailed pictures of organs, nerves, joints and blood vessels.",
     whatItMeasures:
@@ -395,7 +443,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Layers",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -410,12 +458,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "mammography-machine",
+    image: "/images/library/equipment/mammography-machine.png",
+    imageAlt: "Illustration of a mammography machine: A dedicated X-ray system designed exclusively for breast imaging.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/mammography-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Mammography Machine",
     nameBn: "ম্যামোগ্রাফি মেশিন",
     summary:
       "A specialised low-dose X-ray machine for breast screening that can find cancers before a lump is felt. Trained radiographers perform it; screening decisions belong with you and your doctor.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/mammography-machine.png",
     whatItIs:
       "A dedicated X-ray system designed exclusively for breast imaging. The breast is briefly compressed between two plates while a low-dose X-ray picture is taken from two angles.",
     whatItMeasures:
@@ -447,7 +501,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Scan",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -462,12 +516,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "dexa-scanner",
+    image: "/images/library/equipment/dexa-scanner.png",
+    imageAlt: "Illustration of a dexa bone density scanner: A DEXA (dual-energy X-ray absorptiometry) scanner: a padded table with an overhead arm that passes very low-dose X-rays through the hip and lower…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/dexa-scanner.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "DEXA Bone Density Scanner",
     nameBn: "ডেক্সা (হাড়ের ঘনত্ব) স্ক্যানার",
     summary:
       "A gentle, low-radiation scan that measures bone strength and flags osteoporosis — the silent bone-thinning that makes fractures more likely, especially after menopause.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/dexa-scanner.png",
     whatItIs:
       "A DEXA (dual-energy X-ray absorptiometry) scanner: a padded table with an overhead arm that passes very low-dose X-rays through the hip and lower spine.",
     whatItMeasures:
@@ -497,7 +557,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Bone",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -512,12 +572,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "eeg-machine",
+    image: "/images/library/equipment/eeg-machine.png",
+    imageAlt: "Illustration of a eeg machine: An electroencephalography (EEG) system: small electrodes attached to the scalp with paste record the faint electrical signals the brain produces…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/eeg-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "EEG Machine",
     nameBn: "ইইজি মেশিন",
     summary:
       "A machine that records the brain's natural electrical activity through electrodes on the scalp — the key test for epilepsy and other brain conditions. Painless, and performed by trained technicians.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/eeg-machine.png",
     whatItIs:
       "An electroencephalography (EEG) system: small electrodes attached to the scalp with paste record the faint electrical signals the brain produces constantly, while the machine draws them as wavy lines.",
     whatItMeasures:
@@ -548,7 +614,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Brain",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -563,12 +629,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "emg-machine",
+    image: "/images/library/equipment/emg-machine.png",
+    imageAlt: "Illustration of a emg / nerve conduction machine: An electromyography and nerve conduction study system.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/emg-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "EMG / Nerve Conduction Machine",
     nameBn: "ইএমজি / নার্ভ কন্ডাকশন মেশিন",
     summary:
       "A diagnostic system that checks how well nerves and muscles carry electrical signals — used for numbness, tingling, weakness and conditions like carpal tunnel syndrome and neuropathy.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/emg-machine.png",
     whatItIs:
       "An electromyography and nerve conduction study system. Small electrodes on the skin deliver tiny pulses to nerves, and a fine needle electrode can record muscle electrical activity directly.",
     whatItMeasures:
@@ -600,7 +672,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Activity",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -615,12 +687,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "endoscopy-system",
+    image: "/images/library/equipment/endoscopy-system.png",
+    imageAlt: "Illustration of a endoscopy system: An endoscopy tower: a flexible tube with a camera and light at its tip, connected to a monitor.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/endoscopy-system.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Endoscopy System",
     nameBn: "এন্ডোস্কোপি সিস্টেম",
     summary:
       "A flexible camera instrument that lets doctors look directly inside the stomach, colon, lungs or joints — and take samples. A specialist procedure done with sedation in hospitals.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/endoscopy-system.png",
     whatItIs:
       "An endoscopy tower: a flexible tube with a camera and light at its tip, connected to a monitor. Depending on the type, it enters through the mouth (gastroscopy), anus (colonoscopy) or other routes.",
     whatItMeasures:
@@ -652,7 +730,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Camera",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -667,12 +745,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "echocardiography-machine",
+    image: "/images/library/equipment/echocardiography-machine.png",
+    imageAlt: "Illustration of a echocardiography machine (echo): An echocardiograph: a specialised ultrasound system whose probe is placed on the chest to show a live moving picture of the beating heart.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/echocardiography-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Echocardiography Machine (Echo)",
     nameBn: "ইকোকার্ডিওগ্রাফি (ইকো) মেশিন",
     summary:
       "An ultrasound machine dedicated to the heart — a painless scan that shows its chambers, valves and pumping strength in real time. Performed by trained cardiac sonographers or cardiologists.",
     category: "Diagnostic and Imaging Equipment",
-    image: "/images/library/equipment/echocardiography-machine.png",
     whatItIs:
       "An echocardiograph: a specialised ultrasound system whose probe is placed on the chest to show a live moving picture of the beating heart.",
     whatItMeasures:
@@ -702,7 +786,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "HeartPulse",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -717,12 +801,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "oxygen-concentrator",
+    image: "/images/library/equipment/oxygen-concentrator.png",
+    imageAlt: "Illustration of a oxygen concentrator: A bedside machine that takes in ordinary air, removes nitrogen through filters (sieve beds), and delivers concentrated oxygen through nasal tubing…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/oxygen-concentrator.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Oxygen Concentrator",
     nameBn: "অক্সিজেন কনসেন্ট্রেটর",
     summary:
       "A machine that pulls oxygen from room air and delivers it through a tube — widely used for home oxygen therapy. It must be prescribed with a flow rate; using oxygen without medical advice can be harmful.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/oxygen-concentrator.png",
     whatItIs:
       "A bedside machine that takes in ordinary air, removes nitrogen through filters (sieve beds), and delivers concentrated oxygen through nasal tubing or a mask. It runs on electricity and needs no refilling.",
     whatItMeasures:
@@ -757,7 +847,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Wind",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -765,12 +855,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "oxygen-cylinder",
+    image: "/images/library/equipment/oxygen-cylinder.png",
+    imageAlt: "Illustration of a medical oxygen cylinder and regulator: A steel or aluminium cylinder filled with oxygen under high pressure, fitted with a regulator that reduces and controls the flow to the patient.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/oxygen-cylinder.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Medical Oxygen Cylinder and Regulator",
     nameBn: "মেডিকেল অক্সিজেন সিলিন্ডার",
     summary:
       "A pressurised cylinder that stores oxygen for medical use — the backbone of emergency and home oxygen supply. Handling requires care: correct regulators, upright storage and fire safety.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/oxygen-cylinder.png",
     whatItIs:
       "A steel or aluminium cylinder filled with oxygen under high pressure, fitted with a regulator that reduces and controls the flow to the patient.",
     whatItMeasures:
@@ -803,7 +899,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Gauge",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -811,12 +907,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "ventilator",
+    image: "/images/library/equipment/ventilator.png",
+    imageAlt: "Illustration of a ventilator: A sophisticated machine that pushes controlled breaths of air (with or without extra oxygen) into a patient's lungs through a breathing tube, and…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/ventilator.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Ventilator",
     nameBn: "ভেন্টিলেটর",
     summary:
       "The intensive-care machine that breathes for patients who cannot breathe adequately on their own. Operated exclusively by trained critical-care teams — this page only explains what it does.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/ventilator.png",
     whatItIs:
       "A sophisticated machine that pushes controlled breaths of air (with or without extra oxygen) into a patient's lungs through a breathing tube, and monitors every phase of each breath.",
     whatItMeasures:
@@ -847,7 +949,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Waves",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -855,12 +957,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "cpap-bipap",
+    image: "/images/library/equipment/cpap-bipap.png",
+    imageAlt: "Illustration of a cpap / bipap machine: A small bedside blower unit connected to a mask over the nose (or nose and mouth).",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/cpap-bipap.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "CPAP / BiPAP Machine",
     nameBn: "সিপ্যাপ / বাইপ্যাপ মেশিন",
     summary:
       "A night-time breathing support device for sleep apnoea and some lung conditions, prescribed after a sleep study. The mask feels strange at first — most people adapt within weeks.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/cpap-bipap.png",
     whatItIs:
       "A small bedside blower unit connected to a mask over the nose (or nose and mouth). CPAP holds one constant air pressure; BiPAP alternates between higher pressure on inhale and lower on exhale.",
     whatItMeasures:
@@ -892,7 +1000,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Wind",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -900,12 +1008,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "defibrillator",
+    image: "/images/library/equipment/defibrillator.png",
+    imageAlt: "Illustration of a defibrillator: A defibrillator (manual or automated AED) reads the heart's rhythm through pads on the chest and, when a shockable chaotic rhythm is detected,…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/defibrillator.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Defibrillator",
     nameBn: "ডিফাইব্রিলেটর",
     summary:
       "The device that delivers a controlled electric shock to restart a heart in life-threatening rhythm arrest. Hospital and ambulance crews use manual units; public AEDs guide bystanders with voice prompts.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/defibrillator.png",
     whatItIs:
       "A defibrillator (manual or automated AED) reads the heart's rhythm through pads on the chest and, when a shockable chaotic rhythm is detected, delivers a brief electric current to let the heart reset.",
     whatItMeasures:
@@ -936,7 +1050,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Zap",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -944,12 +1058,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "infusion-pump",
+    image: "/images/library/equipment/infusion-pump.png",
+    imageAlt: "Illustration of a infusion pump: An electronic pump that pushes fluid from an IV bag through a drip set at a controlled rate — for example, millilitres per hour — with alarms for…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/infusion-pump.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Infusion Pump",
     nameBn: "ইনফিউশন পাম্প",
     summary:
       "A precision hospital pump that delivers fluids, medicines and nutrition into a vein at exactly the programmed rate. Nursing and pharmacy teams set and monitor it — accuracy is the whole point.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/infusion-pump.png",
     whatItIs:
       "An electronic pump that pushes fluid from an IV bag through a drip set at a controlled rate — for example, millilitres per hour — with alarms for blockages, air and completion.",
     whatItMeasures:
@@ -978,7 +1098,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Pill",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -986,12 +1106,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "syringe-pump",
+    image: "/images/library/equipment/syringe-pump.png",
+    imageAlt: "Illustration of a syringe pump: A compact device that clamps a syringe and drives its plunger at a programmable, very low rate — often fractions of a millilitre per hour.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/syringe-pump.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Syringe Pump",
     nameBn: "সিরিঞ্জ পাম্প",
     summary:
       "A small hospital pump that pushes a syringe very slowly and precisely — used for tiny, exact doses such as neonatal care, strong painkillers and ICU medicines.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/syringe-pump.png",
     whatItIs:
       "A compact device that clamps a syringe and drives its plunger at a programmable, very low rate — often fractions of a millilitre per hour.",
     whatItMeasures:
@@ -1019,7 +1145,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Syringe",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -1027,12 +1153,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "dialysis-machine",
+    image: "/images/library/equipment/dialysis-machine.png",
+    imageAlt: "Illustration of a dialysis machine: A haemodialysis machine that pumps blood out of the body through a filter (dialyser), cleans it of waste products and excess water, and returns it…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/dialysis-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Dialysis Machine",
     nameBn: "ডায়ালাইসিস মেশিন",
     summary:
       "The machine that filters waste and fluid from the blood when kidneys can no longer do it — a life-sustaining treatment given in dialysis centres, several hours at a time, on a fixed schedule.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/dialysis-machine.png",
     whatItIs:
       "A haemodialysis machine that pumps blood out of the body through a filter (dialyser), cleans it of waste products and excess water, and returns it — typically 4 hours per session, 2–3 times a week.",
     whatItMeasures:
@@ -1065,7 +1197,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Droplets",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,
@@ -1073,12 +1205,18 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
   },
   {
     slug: "anesthesia-machine",
+    image: "/images/library/equipment/anesthesia-machine.png",
+    imageAlt: "Illustration of a anesthesia machine: A system that blends medical gases (oxygen, air, nitrous oxide) with volatile anaesthetic agents, delivers them to the patient through a breathing…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/anesthesia-machine.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     name: "Anesthesia Machine",
     nameBn: "অ্যানেস্থেসিয়া মেশিন",
     summary:
       "The operating-theatre workstation that keeps anaesthetised patients breathing with precise gas mixtures. Operated solely by anaesthesia specialists — one of the most safety-critical devices in the hospital.",
     category: "Treatment and Life-Support Equipment",
-    image: "/images/library/equipment/anesthesia-machine.png",
     whatItIs:
       "A system that blends medical gases (oxygen, air, nitrous oxide) with volatile anaesthetic agents, delivers them to the patient through a breathing circuit, and removes exhaled carbon dioxide.",
     whatItMeasures:
@@ -1108,7 +1246,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     icon: "Waves",
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
+    status: "PUBLISHED",
     publishedAt: D,
     updatedAt: D,
     reviewedAt: null,

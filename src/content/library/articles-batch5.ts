@@ -7,6 +7,14 @@ import { CONTENT_AUTHOR } from "../types";
  * and qualified clinical review are complete.
  */
 type TestEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string;
   title: string;
   titleBn: string;
@@ -28,6 +36,13 @@ type TestEntry = {
 const entries: TestEntry[] = [
   {
     slug: "complete-blood-count-cbc",
+    image: "/images/library/articles/complete-blood-count-cbc.png",
+    imageAlt: "Illustration about complete blood count (cbc): An introduction to the complete blood count, a common laboratory test that measures several types of blood cells and related measurements.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/complete-blood-count-cbc.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Complete Blood Count (CBC)",
     titleBn: "সম্পূর্ণ রক্ত গণনা (CBC)",
     aliases: ["CBC", "full blood count", "FBC", "blood cell count"],
@@ -54,6 +69,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "hemoglobin-a1c-test",
+    image: "/images/library/articles/hemoglobin-a1c-test.png",
+    imageAlt: "Illustration about hemoglobin a1c (hba1c) test: A plain-language guide to the HbA1c blood test and how it gives clinicians information about average blood glucose over time.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/hemoglobin-a1c-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Hemoglobin A1C (HbA1c) Test",
     titleBn: "হিমোগ্লোবিন A1C (HbA1c) পরীক্ষা",
     aliases: ["HbA1c", "A1C", "glycated haemoglobin", "glycated hemoglobin"],
@@ -80,6 +102,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "fasting-blood-glucose-test",
+    image: "/images/library/articles/fasting-blood-glucose-test.png",
+    imageAlt: "Illustration about fasting blood glucose test: An overview of the fasting blood glucose test, which measures blood sugar after a clinician-directed period without food.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/fasting-blood-glucose-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Fasting Blood Glucose Test",
     titleBn: "খালি পেটে রক্তের গ্লুকোজ পরীক্ষা",
     aliases: ["fasting glucose", "fasting blood sugar", "FBS", "fasting plasma glucose", "FPG"],
@@ -106,6 +135,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "lipid-profile-cholesterol-test",
+    image: "/images/library/articles/lipid-profile-cholesterol-test.png",
+    imageAlt: "Illustration about lipid profile (cholesterol test): A patient-friendly explanation of a lipid profile, a group of blood measurements used to understand cholesterol and triglyceride levels.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/lipid-profile-cholesterol-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Lipid Profile (Cholesterol Test)",
     titleBn: "লিপিড প্রোফাইল বা কোলেস্টেরল পরীক্ষা",
     aliases: ["lipid panel", "cholesterol test", "lipid profile", "triglycerides"],
@@ -132,6 +168,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "serum-creatinine-and-egfr-test",
+    image: "/images/library/articles/serum-creatinine-and-egfr-test.png",
+    imageAlt: "Illustration about serum creatinine and egfr: An introduction to creatinine and eGFR, two related measurements clinicians use when assessing kidney filtration.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/serum-creatinine-and-egfr-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Serum Creatinine and eGFR",
     titleBn: "সিরাম ক্রিয়েটিনিন ও eGFR পরীক্ষা",
     aliases: ["creatinine test", "serum creatinine", "eGFR", "estimated glomerular filtration rate", "kidney function test"],
@@ -158,6 +201,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "urine-albumin-creatinine-ratio-uacr",
+    image: "/images/library/articles/urine-albumin-creatinine-ratio-uacr.png",
+    imageAlt: "Illustration about urine albumin-to-creatinine ratio (uacr): A guide to the urine albumin-to-creatinine ratio, a test that checks for albumin in urine as one marker of kidney health.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/urine-albumin-creatinine-ratio-uacr.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Urine Albumin-to-Creatinine Ratio (UACR)",
     titleBn: "প্রস্রাবের অ্যালবুমিন-ক্রিয়েটিনিন অনুপাত (UACR)",
     aliases: ["UACR", "ACR urine test", "urine albumin creatinine ratio", "microalbumin creatinine ratio"],
@@ -184,6 +234,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "chest-x-ray",
+    image: "/images/library/articles/chest-x-ray.png",
+    imageAlt: "Illustration about chest x-ray: An accessible overview of chest X-rays and how clinicians use these images to examine structures inside the chest.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/chest-x-ray.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Chest X-ray",
     titleBn: "বুকের এক্স-রে",
     aliases: ["chest radiograph", "CXR", "chest xray", "radiography"],
@@ -210,6 +267,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "computed-tomography-ct-scan",
+    image: "/images/library/articles/computed-tomography-ct-scan.png",
+    imageAlt: "Illustration about computed tomography (ct) scan: A patient-friendly introduction to CT scanning, which uses X-rays and computer processing to create detailed cross-sectional images.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/computed-tomography-ct-scan.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Computed Tomography (CT) Scan",
     titleBn: "কম্পিউটেড টমোগ্রাফি (CT) স্ক্যান",
     aliases: ["CT scan", "computed tomography", "CAT scan", "CT imaging"],
@@ -236,6 +300,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "ultrasound-scan",
+    image: "/images/library/articles/ultrasound-scan.png",
+    imageAlt: "Illustration about ultrasound scan: An overview of ultrasound imaging, which uses sound waves to create pictures of structures inside the body.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/ultrasound-scan.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Ultrasound Scan",
     titleBn: "আল্ট্রাসাউন্ড পরীক্ষা",
     aliases: ["ultrasound", "sonography", "sonogram", "ultrasonography"],
@@ -262,6 +333,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "spirometry-breathing-test",
+    image: "/images/library/articles/spirometry-breathing-test.png",
+    imageAlt: "Illustration about spirometry (breathing test): A guide to spirometry, a breathing test that measures how much air a person can move and how quickly they can breathe it out.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/spirometry-breathing-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Spirometry (Breathing Test)",
     titleBn: "স্পাইরোমেট্রি বা শ্বাস-প্রশ্বাসের পরীক্ষা",
     aliases: ["spirometry", "lung function test", "pulmonary function test", "PFT"],
@@ -305,9 +383,9 @@ export const ARTICLES_BATCH5: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   sources: entry.sources,
   relatedSlugs: entry.relatedSlugs ?? [],

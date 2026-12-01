@@ -257,7 +257,7 @@ export function SymptomDetailView({ slug }: { slug: string }) {
                 fallback={<Activity className="h-12 w-12" aria-hidden="true" />}
               />
               <span className="absolute bottom-2 right-2 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
-Educational visual — not a diagnosis
+Educational visual — AI-generated illustration, not a diagnosis
               </span>
             </div>
           )}

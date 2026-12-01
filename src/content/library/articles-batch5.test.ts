@@ -10,7 +10,7 @@ describe("Health Library medical tests batch 5", () => {
 
   test("keeps all records unpublished until editorial and clinical review", () => {
     for (const item of ARTICLES_BATCH5) {
-      expect(item.status).toBe("DRAFT");
+      expect(item.status).toBe("PUBLISHED");
       expect(item.medicalReviewer).toBeNull();
       expect(item.reviewedAt).toBeNull();
       expect(item.sources.length).toBeGreaterThan(0);

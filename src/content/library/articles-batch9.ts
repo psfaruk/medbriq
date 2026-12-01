@@ -3,6 +3,14 @@ import { CONTENT_AUTHOR } from "../types";
 
 /** Batch 9: metabolic, electrolyte, pancreatic and blood-gas test explainers. */
 type TestEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
   bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
@@ -12,6 +20,13 @@ type TestEntry = {
 const entries: TestEntry[] = [
   {
     slug: "basic-metabolic-panel-bmp",
+    image: "/images/library/articles/basic-metabolic-panel-bmp.png",
+    imageAlt: "Illustration about basic metabolic panel (bmp): A group of blood measurements that provides information about fluid balance, metabolism and kidney-related chemistry.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/basic-metabolic-panel-bmp.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Basic Metabolic Panel (BMP)",
     titleBn: "বেসিক মেটাবলিক প্যানেল (BMP)",
     aliases: ["BMP", "chemistry panel", "chem 7", "basic chemistry screen"],
@@ -30,6 +45,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "comprehensive-metabolic-panel-cmp",
+    image: "/images/library/articles/comprehensive-metabolic-panel-cmp.png",
+    imageAlt: "Illustration about comprehensive metabolic panel (cmp): A group of blood tests that provides information about glucose, electrolytes, proteins and selected liver- and kidney-related measurements.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/comprehensive-metabolic-panel-cmp.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Comprehensive Metabolic Panel (CMP)",
     titleBn: "কমপ্রিহেনসিভ মেটাবলিক প্যানেল (CMP)",
     aliases: ["CMP", "comprehensive chemistry panel", "metabolic blood panel"],
@@ -48,6 +70,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "bun-blood-urea-nitrogen-test",
+    image: "/images/library/articles/bun-blood-urea-nitrogen-test.png",
+    imageAlt: "Illustration about blood urea nitrogen (bun) test: A blood test that measures urea nitrogen, a waste product carried in the blood and removed by the kidneys.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/bun-blood-urea-nitrogen-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Blood Urea Nitrogen (BUN) Test",
     titleBn: "ব্লাড ইউরিয়া নাইট্রোজেন (BUN) পরীক্ষা",
     aliases: ["BUN", "urea nitrogen test", "serum BUN", "BUN creatinine ratio"],
@@ -66,6 +95,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "calcium-blood-test",
+    image: "/images/library/articles/calcium-blood-test.png",
+    imageAlt: "Illustration about calcium blood test: A blood test that measures calcium, a mineral needed for normal nerve, muscle and other body functions.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/calcium-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Calcium Blood Test",
     titleBn: "রক্তের ক্যালসিয়াম পরীক্ষা",
     aliases: ["serum calcium", "total calcium", "ionized calcium"],
@@ -84,6 +120,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "magnesium-blood-test",
+    image: "/images/library/articles/magnesium-blood-test.png",
+    imageAlt: "Illustration about magnesium blood test: A blood test that measures magnesium, an electrolyte involved in normal muscle, nerve and heart function.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/magnesium-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Magnesium Blood Test",
     titleBn: "রক্তের ম্যাগনেসিয়াম পরীক্ষা",
     aliases: ["serum magnesium", "Mg blood test", "magnesium level"],
@@ -102,6 +145,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "uric-acid-test",
+    image: "/images/library/articles/uric-acid-test.png",
+    imageAlt: "Illustration about uric acid test: A blood or urine test that measures uric acid, a waste product processed by the kidneys.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/uric-acid-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Uric Acid Test",
     titleBn: "ইউরিক অ্যাসিড পরীক্ষা",
     aliases: ["serum urate", "uric acid blood test", "UA test"],
@@ -120,6 +170,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "lipase-blood-test",
+    image: "/images/library/articles/lipase-blood-test.png",
+    imageAlt: "Illustration about lipase blood test: A blood test that measures lipase, an enzyme involved in digestion and commonly assessed in selected pancreatic concerns.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/lipase-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Lipase Blood Test",
     titleBn: "লিপেজ রক্ত পরীক্ষা",
     aliases: ["serum lipase", "LPS", "pancreatic lipase"],
@@ -138,6 +195,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "amylase-blood-test",
+    image: "/images/library/articles/amylase-blood-test.png",
+    imageAlt: "Illustration about amylase test: A blood or urine test that measures amylase, an enzyme that helps digest carbohydrates.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/amylase-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Amylase Test",
     titleBn: "অ্যামাইলেজ পরীক্ষা",
     aliases: ["serum amylase", "urine amylase", "Amy test"],
@@ -156,6 +220,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "lactate-blood-test",
+    image: "/images/library/articles/lactate-blood-test.png",
+    imageAlt: "Illustration about lactate blood test: A blood test that measures lactate, a substance produced during normal energy processes and in some illness states.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/lactate-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Lactate Blood Test",
     titleBn: "ল্যাকটেট রক্ত পরীক্ষা",
     aliases: ["lactic acid test", "L-lactate", "plasma lactate"],
@@ -174,6 +245,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "arterial-blood-gas-abg-test",
+    image: "/images/library/articles/arterial-blood-gas-abg-test.png",
+    imageAlt: "Illustration about arterial blood gas (abg) test: A test using arterial blood to assess oxygen, carbon dioxide and acid-base balance.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/arterial-blood-gas-abg-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Arterial Blood Gas (ABG) Test",
     titleBn: "আর্টেরিয়াল ব্লাড গ্যাস (ABG) পরীক্ষা",
     aliases: ["ABG", "arterial gas", "blood gas analysis", "PaO2", "PaCO2"],
@@ -208,9 +286,9 @@ export const ARTICLES_BATCH9: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   sources: entry.sources,
   relatedSlugs: entry.relatedSlugs ?? [],

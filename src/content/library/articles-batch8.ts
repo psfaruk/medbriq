@@ -3,6 +3,14 @@ import { CONTENT_AUTHOR } from "../types";
 
 /** Batch 8: additional diagnostic-test explainers. All content remains draft. */
 type TestEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
   bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
@@ -12,6 +20,13 @@ type TestEntry = {
 const entries: TestEntry[] = [
   {
     slug: "vitamin-d-blood-test",
+    image: "/images/library/articles/vitamin-d-blood-test.png",
+    imageAlt: "Illustration about vitamin d blood test: An overview of a blood test that measures a form of vitamin D commonly used to assess vitamin D status.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/vitamin-d-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Vitamin D Blood Test",
     titleBn: "ভিটামিন ডি রক্ত পরীক্ষা",
     aliases: ["25-hydroxyvitamin D", "25(OH)D", "25-OH vitamin D", "calcidiol"],
@@ -30,6 +45,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "vitamin-b-test",
+    image: "/images/library/articles/vitamin-b-test.png",
+    imageAlt: "Illustration about vitamin b tests: A guide to tests that measure one or more B vitamins in blood or urine.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/vitamin-b-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Vitamin B Tests",
     titleBn: "ভিটামিন বি পরীক্ষা",
     aliases: ["B vitamin panel", "vitamin B12", "folate", "B complex test"],
@@ -48,6 +70,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "g6pd-enzyme-test",
+    image: "/images/library/articles/g6pd-enzyme-test.png",
+    imageAlt: "Illustration about g6pd enzyme test: A blood test that measures an enzyme in red blood cells and can help identify inherited G6PD deficiency.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/g6pd-enzyme-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "G6PD Enzyme Test",
     titleBn: "G6PD এনজাইম পরীক্ষা",
     aliases: ["glucose-6-phosphate dehydrogenase test", "G-6-PD", "G6PD deficiency test"],
@@ -66,6 +95,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "h-pylori-test",
+    image: "/images/library/articles/h-pylori-test.png",
+    imageAlt: "Illustration about helicobacter pylori (h. pylori) tests: An overview of breath, stool, blood and selected tissue tests used to look for H.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/h-pylori-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Helicobacter pylori (H. pylori) Tests",
     titleBn: "হেলিকোব্যাক্টার পাইলোরি (H. pylori) পরীক্ষা",
     aliases: ["H pylori test", "urea breath test", "stool antigen test", "rapid urease test"],
@@ -84,6 +120,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "stool-ova-and-parasite-test",
+    image: "/images/library/articles/stool-ova-and-parasite-test.png",
+    imageAlt: "Illustration about stool ova and parasite (o&p) test: A laboratory examination of a stool sample for intestinal parasites and their eggs.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/stool-ova-and-parasite-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Stool Ova and Parasite (O&P) Test",
     titleBn: "মলের ওভা ও প্যারাসাইট (O&P) পরীক্ষা",
     aliases: ["O&P test", "stool parasite test", "ova and parasite examination", "fecal parasite test"],
@@ -102,6 +145,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "malaria-diagnostic-test",
+    image: "/images/library/articles/malaria-diagnostic-test.png",
+    imageAlt: "Illustration about malaria diagnostic tests: An overview of blood tests used by healthcare teams to look for malaria parasites.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/malaria-diagnostic-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Malaria Diagnostic Tests",
     titleBn: "ম্যালেরিয়া নির্ণয়ের পরীক্ষা",
     aliases: ["malaria blood test", "malaria smear", "malaria rapid diagnostic test", "RDT"],
@@ -123,6 +173,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "dengue-diagnostic-test",
+    image: "/images/library/articles/dengue-diagnostic-test.png",
+    imageAlt: "Illustration about dengue diagnostic tests: An introduction to blood tests that detect dengue virus material or the body's antibody response.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/dengue-diagnostic-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Dengue Diagnostic Tests",
     titleBn: "ডেঙ্গু নির্ণয়ের পরীক্ষা",
     aliases: ["dengue NS1", "dengue PCR", "dengue IgM", "dengue antibody test"],
@@ -144,6 +201,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "tuberculosis-screening-test",
+    image: "/images/library/articles/tuberculosis-screening-test.png",
+    imageAlt: "Illustration about tuberculosis (tb) screening tests: An overview of blood and skin tests used to identify TB infection and why further assessment may be needed.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/tuberculosis-screening-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Tuberculosis (TB) Screening Tests",
     titleBn: "যক্ষ্মা (টিবি) স্ক্রিনিং পরীক্ষা",
     aliases: ["TB test", "IGRA", "tuberculin skin test", "Mantoux test", "TB blood test"],
@@ -165,6 +229,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "calprotectin-stool-test",
+    image: "/images/library/articles/calprotectin-stool-test.png",
+    imageAlt: "Illustration about calprotectin stool test: A stool test that measures a protein associated with inflammation in the intestines.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/calprotectin-stool-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Calprotectin Stool Test",
     titleBn: "মলের ক্যালপ্রোটেকটিন পরীক্ষা",
     aliases: ["fecal calprotectin", "stool calprotectin", "FC test"],
@@ -183,6 +254,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "procalcitonin-blood-test",
+    image: "/images/library/articles/procalcitonin-blood-test.png",
+    imageAlt: "Illustration about procalcitonin blood test: A blood test that measures procalcitonin and may support assessment of a serious systemic infection.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/procalcitonin-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Procalcitonin Blood Test",
     titleBn: "প্রোক্যালসিটোনিন রক্ত পরীক্ষা",
     aliases: ["PCT test", "procalcitonin level", "sepsis marker"],
@@ -217,9 +295,9 @@ export const ARTICLES_BATCH8: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   sources: entry.sources,
   relatedSlugs: entry.relatedSlugs ?? [],

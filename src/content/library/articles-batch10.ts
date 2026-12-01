@@ -6,6 +6,14 @@ import { CONTENT_AUTHOR } from "../types";
  * These describe common service pathways; local policies and legal requirements vary.
  */
 type CareEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
   summary: string; keyPoints: string[]; sections: { heading: string; body: string }[];
   sources: ContentSource[]; relatedSlugs: string[];
@@ -14,6 +22,13 @@ type CareEntry = {
 const entries: CareEntry[] = [
   {
     slug: "preparing-for-hospital-admission",
+    image: "/images/library/articles/preparing-for-hospital-admission.png",
+    imageAlt: "Illustration about preparing for a hospital admission: A general guide to understanding an admission notice, confirming where to go and communicating practical needs before a planned hospital stay.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/preparing-for-hospital-admission.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Preparing for a Hospital Admission",
     titleBn: "হাসপাতালে ভর্তি হওয়ার প্রস্তুতি",
     aliases: ["hospital admission", "going into hospital", "inpatient admission"],
@@ -36,6 +51,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "understanding-pre-admission-assessment",
+    image: "/images/library/articles/understanding-pre-admission-assessment.png",
+    imageAlt: "Illustration about understanding a pre-admission assessment: An explanation of why a hospital may arrange a conversation or assessment before a planned admission or procedure.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-pre-admission-assessment.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding a Pre-admission Assessment",
     titleBn: "ভর্তির আগে স্বাস্থ্য মূল্যায়ন",
     aliases: ["pre-admission assessment", "preoperative assessment", "preadmission clinic"],
@@ -58,6 +80,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "understanding-an-inpatient-hospital-stay",
+    image: "/images/library/articles/understanding-an-inpatient-hospital-stay.png",
+    imageAlt: "Illustration about understanding an inpatient hospital stay: A patient-friendly overview of what an inpatient stay involves and how people can communicate with the ward team.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-an-inpatient-hospital-stay.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding an Inpatient Hospital Stay",
     titleBn: "হাসপাতালে ভর্তি থেকে চিকিৎসা নেওয়া",
     aliases: ["inpatient care", "hospital ward stay", "staying in hospital"],
@@ -80,6 +109,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "understanding-hospital-discharge",
+    image: "/images/library/articles/understanding-hospital-discharge.png",
+    imageAlt: "Illustration about understanding hospital discharge: An overview of the planning and communication that may take place when someone is ready to leave hospital or transfer to another care setting.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-hospital-discharge.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Hospital Discharge",
     titleBn: "হাসপাতাল থেকে ছাড়পত্র বোঝা",
     aliases: ["hospital discharge", "leaving hospital", "discharge process"],
@@ -105,6 +141,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "planning-post-hospital-care-and-support",
+    image: "/images/library/articles/planning-post-hospital-care-and-support.png",
+    imageAlt: "Illustration about planning care and support after hospital: An introduction to the care plan, support arrangements and communication that may be needed after a hospital stay.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/planning-post-hospital-care-and-support.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Planning Care and Support After Hospital",
     titleBn: "হাসপাতাল থেকে ফেরার পর যত্নের পরিকল্পনা",
     aliases: ["post-discharge care plan", "after hospital support", "community care handover"],
@@ -130,6 +173,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "preparing-for-a-doctor-appointment",
+    image: "/images/library/articles/preparing-for-a-doctor-appointment.png",
+    imageAlt: "Illustration about preparing for a doctor appointment: A simple guide to organising questions and relevant information before a healthcare appointment.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/preparing-for-a-doctor-appointment.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Preparing for a Doctor Appointment",
     titleBn: "ডাক্তারের অ্যাপয়েন্টমেন্টের প্রস্তুতি",
     aliases: ["doctor visit preparation", "clinic appointment preparation", "medical appointment checklist"],
@@ -152,6 +202,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "keeping-an-updated-medicine-list",
+    image: "/images/library/articles/keeping-an-updated-medicine-list.png",
+    imageAlt: "Illustration about keeping an updated medicine list: A guide to keeping an accurate record of medicines and sharing it with healthcare professionals during care transitions.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/keeping-an-updated-medicine-list.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Keeping an Updated Medicine List",
     titleBn: "ওষুধের হালনাগাদ তালিকা রাখা",
     aliases: ["medicine list", "medication record", "medicine reconciliation", "current medicines"],
@@ -174,6 +231,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "understanding-informed-treatment-consent",
+    image: "/images/library/articles/understanding-informed-treatment-consent.png",
+    imageAlt: "Illustration about understanding informed consent for treatment: A general explanation of how healthcare professionals discuss a proposed examination, test or treatment before asking for permission.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-informed-treatment-consent.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Informed Consent for Treatment",
     titleBn: "চিকিৎসার জন্য informed consent বোঝা",
     aliases: ["informed consent", "consent form", "permission for treatment"],
@@ -196,6 +260,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "preparing-for-a-video-consultation",
+    image: "/images/library/articles/preparing-for-a-video-consultation.png",
+    imageAlt: "Illustration about preparing for a video consultation: A guide to what a remote video appointment may involve and how to plan for communication and privacy.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/preparing-for-a-video-consultation.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Preparing for a Video Consultation",
     titleBn: "ভিডিও কনসালটেশনের প্রস্তুতি",
     aliases: ["telehealth appointment", "video doctor visit", "remote consultation"],
@@ -218,6 +289,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "managing-follow-up-appointments",
+    image: "/images/library/articles/managing-follow-up-appointments.png",
+    imageAlt: "Illustration about managing follow-up appointments: An overview of why a care team may arrange another appointment and how to keep track of the next steps.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/managing-follow-up-appointments.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Managing Follow-up Appointments",
     titleBn: "ফলো-আপ অ্যাপয়েন্টমেন্ট পরিচালনা",
     aliases: ["follow up visit", "review appointment", "clinic follow-up"],
@@ -249,9 +327,9 @@ export const ARTICLES_BATCH10: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   emergencyNote: null
 }));

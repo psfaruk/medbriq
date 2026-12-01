@@ -14,6 +14,13 @@ import { CONTENT_AUTHOR } from "../types";
 export const ARTICLES_BATCH2: Article[] = [
   {
     slug: "menstrual-health-basics",
+    image: "/images/library/articles/menstrual-health-basics.png",
+    imageAlt: "Illustration about menstrual health basics: understanding your cycle: A plain-language guide to normal cycles, hygiene during periods, managing mild cramps, and the signs that deserve a check-up.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/menstrual-health-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Menstrual Health Basics: Understanding Your Cycle",
     titleBn: "মাসিক স্বাস্থ্যের মূল কথা",
     summary:
@@ -60,9 +67,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -86,6 +93,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "routine-health-checks-for-men",
+    image: "/images/library/articles/routine-health-checks-for-men.png",
+    imageAlt: "Illustration about routine health checks for men: why prevention matters: Many conditions that affect men — high blood pressure, diabetes, heart disease — develop silently.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/routine-health-checks-for-men.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Routine Health Checks for Men: Why Prevention Matters",
     titleBn: "পুরুষের নিয়মিত স্বাস্থ্য পরীক্ষা: কেন ও কীভাবে",
     summary:
@@ -131,9 +145,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -157,6 +171,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "fall-prevention-at-home",
+    image: "/images/library/articles/fall-prevention-at-home.png",
+    imageAlt: "Illustration about fall prevention at home: a practical guide for older adults: Falls are a leading cause of injury in older adults — but most of them can be prevented with simple changes at home, the right footwear, and a few…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/fall-prevention-at-home.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Fall Prevention at Home: A Practical Guide for Older Adults",
     titleBn: "বাড়িতে পতন প্রতিরোধ: প্রবীণদের জন্য ব্যবহারিক নির্দেশনা",
     summary:
@@ -203,9 +224,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -224,6 +245,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "managing-medications-safely",
+    image: "/images/library/articles/managing-medications-safely.png",
+    imageAlt: "Illustration about managing medicines safely: a guide for older adults and families: Taking several medicines each day is part of life for many older adults.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/managing-medications-safely.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Managing Medicines Safely: A Guide for Older Adults and Families",
     titleBn: "ঔষধ নিরাপদে ব্যবহারের নির্দেশনা: প্রবীণদের ও পরিবারের জন্য",
     summary:
@@ -270,9 +298,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -291,6 +319,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "blood-pressure-screening",
+    image: "/images/library/articles/blood-pressure-screening.png",
+    imageAlt: "Illustration about blood pressure screening: a simple check that protects you: High blood pressure usually causes no symptoms at all — the only way to know your numbers is to have them measured.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/blood-pressure-screening.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Blood Pressure Screening: A Simple Check That Protects You",
     titleBn: "রক্তচাপ পরীক্ষা: সহজ এক ধাপে দেহের সুরক্ষা",
     summary:
@@ -332,9 +367,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -353,6 +388,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "diabetes-screening-basics",
+    image: "/images/library/articles/diabetes-screening-basics.png",
+    imageAlt: "Illustration about diabetes screening: why and when to get checked: Type 2 diabetes often develops silently, with no symptoms for years.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/diabetes-screening-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Diabetes Screening: Why and When to Get Checked",
     titleBn: "ডায়াবেটিস পরীক্ষা: কেন ও কখন করানো উচিত",
     summary:
@@ -394,9 +436,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -415,6 +457,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "understanding-type-2-diabetes",
+    image: "/images/library/articles/understanding-type-2-diabetes.png",
+    imageAlt: "Illustration about understanding type 2 diabetes: A plain-language explanation of what type 2 diabetes is, how it differs from type 1, why long-term control matters, and how it is managed day to day.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-type-2-diabetes.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Type 2 Diabetes",
     titleBn: "টাইপ ২ ডায়াবেটিস: সহজ ভাষায় ধারণা",
     summary:
@@ -461,9 +510,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -482,6 +531,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "understanding-high-blood-pressure",
+    image: "/images/library/articles/understanding-high-blood-pressure.png",
+    imageAlt: "Illustration about understanding high blood pressure: High blood pressure usually causes no symptoms while it quietly strains the heart, kidneys, brain and eyes.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-high-blood-pressure.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding High Blood Pressure",
     titleBn: "উচ্চ রক্তচাপ: নীরব কিন্তু নিয়ন্ত্রণযোগ্য",
     summary:
@@ -528,9 +584,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -555,6 +611,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "first-aid-for-minor-burns",
+    image: "/images/library/articles/first-aid-for-minor-burns.png",
+    imageAlt: "Illustration about first aid for minor burns: What to do in the first minutes after a minor burn — cooling, covering, and what to avoid — plus how to recognise the burns that are not minor at all.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/first-aid-for-minor-burns.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "First Aid for Minor Burns",
     titleBn: "হালকা পোড়ার প্রাথমিক চিকিৎসা",
     summary:
@@ -601,9 +664,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -623,6 +686,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "first-aid-for-cuts-and-bleeding",
+    image: "/images/library/articles/first-aid-for-cuts-and-bleeding.png",
+    imageAlt: "Illustration about first aid for cuts and bleeding: Most cuts stop bleeding with firm pressure and a little patience.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/first-aid-for-cuts-and-bleeding.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "First Aid for Cuts and Bleeding",
     titleBn: "কাটা ঘা ও রক্তপাতের প্রাথমিক চিকিৎসা",
     summary:
@@ -664,9 +734,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -690,6 +760,13 @@ export const ARTICLES_BATCH2: Article[] = [
   },
   {
     slug: "understanding-cbc-report",
+    image: "/images/library/articles/understanding-cbc-report.png",
+    imageAlt: "Illustration about understanding your cbc report: The complete blood count is the world's most common blood test.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/understanding-cbc-report.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Your CBC Report",
     titleBn: "সিবিসি রিপোর্ট বোঝা: সম্পূর্ণ রক্ত পরীক্ষার ব্যাখ্যা",
     summary:
@@ -736,9 +813,9 @@ export const ARTICLES_BATCH2: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {

@@ -3,6 +3,14 @@ import { CONTENT_AUTHOR } from "../types";
 
 /** Additional laboratory and cardiac-test explainers; draft pending clinical review. */
 type TestEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
   bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
@@ -12,6 +20,13 @@ type TestEntry = {
 const entries: TestEntry[] = [
   {
     slug: "liver-function-tests",
+    image: "/images/library/articles/liver-function-tests.png",
+    imageAlt: "Illustration about liver function tests (lfts): An introduction to the group of blood measurements commonly called liver function tests.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/liver-function-tests.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Liver Function Tests (LFTs)", titleBn: "লিভার ফাংশন টেস্ট (LFT)",
     aliases: ["LFT", "liver panel", "liver profile", "hepatic function panel"],
     aliasesBn: ["এলএফটি", "লিভার প্রোফাইল", "যকৃতের পরীক্ষা"],
@@ -28,6 +43,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "c-reactive-protein-crp-test",
+    image: "/images/library/articles/c-reactive-protein-crp-test.png",
+    imageAlt: "Illustration about c-reactive protein (crp) test: A guide to the CRP blood test, which measures a protein that can rise when inflammation is present.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/c-reactive-protein-crp-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "C-Reactive Protein (CRP) Test", titleBn: "সি-রিঅ্যাকটিভ প্রোটিন (CRP) পরীক্ষা",
     aliases: ["CRP", "C-reactive protein", "serum CRP"],
     aliasesBn: ["সিআরপি", "সি রিঅ্যাকটিভ প্রোটিন"],
@@ -44,6 +66,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "erythrocyte-sedimentation-rate-esr",
+    image: "/images/library/articles/erythrocyte-sedimentation-rate-esr.png",
+    imageAlt: "Illustration about erythrocyte sedimentation rate (esr): An overview of ESR, a blood test that can provide information about inflammation but cannot identify its cause.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/erythrocyte-sedimentation-rate-esr.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Erythrocyte Sedimentation Rate (ESR)", titleBn: "ইরিথ্রোসাইট সেডিমেন্টেশন রেট (ESR)",
     aliases: ["ESR", "sed rate", "sedimentation rate"],
     aliasesBn: ["ইএসআর", "সেডিমেন্টেশন রেট"],
@@ -60,6 +89,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "electrolyte-panel",
+    image: "/images/library/articles/electrolyte-panel.png",
+    imageAlt: "Illustration about electrolyte panel: A patient-friendly explanation of blood tests that measure minerals involved in fluid balance and normal body function.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/electrolyte-panel.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Electrolyte Panel", titleBn: "ইলেক্ট্রোলাইট প্যানেল",
     aliases: ["serum electrolytes", "electrolyte blood test", "Na K Cl", "lytes"],
     aliasesBn: ["ইলেক্ট্রোলাইট পরীক্ষা", "সোডিয়াম পটাশিয়াম পরীক্ষা"],
@@ -76,6 +112,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "thyroid-function-tests",
+    image: "/images/library/articles/thyroid-function-tests.png",
+    imageAlt: "Illustration about thyroid function tests: An introduction to common blood tests used to assess thyroid hormone signalling and thyroid function.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/thyroid-function-tests.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Thyroid Function Tests", titleBn: "থাইরয়েড ফাংশন পরীক্ষা",
     aliases: ["thyroid panel", "TSH", "T3", "T4", "thyroid blood test"],
     aliasesBn: ["থাইরয়েড পরীক্ষা", "টিএসএইচ", "টি৩", "টি৪"],
@@ -92,6 +135,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "urinalysis-urine-test",
+    image: "/images/library/articles/urinalysis-urine-test.png",
+    imageAlt: "Illustration about urinalysis (urine test): A guide to urinalysis, which checks the appearance and contents of a urine sample.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/urinalysis-urine-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Urinalysis (Urine Test)", titleBn: "ইউরিনালাইসিস বা প্রস্রাব পরীক্ষা",
     aliases: ["urinalysis", "UA", "urine analysis", "routine urine examination", "R/E"],
     aliasesBn: ["ইউরিন আরই", "প্রস্রাবের পরীক্ষা", "ইউএ"],
@@ -108,6 +158,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "fecal-occult-blood-test",
+    image: "/images/library/articles/fecal-occult-blood-test.png",
+    imageAlt: "Illustration about fecal occult blood test (fobt / fit): An overview of stool tests that look for small amounts of blood that may not be visible.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/fecal-occult-blood-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Fecal Occult Blood Test (FOBT / FIT)", titleBn: "মলের গোপন রক্ত পরীক্ষা (FOBT / FIT)",
     aliases: ["FOBT", "FIT", "stool occult blood", "fecal immunochemical test", "gFOBT"],
     aliasesBn: ["মলের রক্ত পরীক্ষা", "ফিট টেস্ট", "এফওবিটি"],
@@ -124,6 +181,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "electrocardiogram-ecg-test",
+    image: "/images/library/articles/electrocardiogram-ecg-test.png",
+    imageAlt: "Illustration about electrocardiogram (ecg / ekg): An introduction to ECG, a test that records the electrical activity and rhythm of the heart.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/electrocardiogram-ecg-test.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Electrocardiogram (ECG / EKG)", titleBn: "ইলেক্ট্রোকার্ডিওগ্রাম (ECG / EKG)",
     aliases: ["ECG", "EKG", "electrocardiogram", "heart electrical test"],
     aliasesBn: ["ইসিজি", "ইলেক্ট্রোকার্ডিওগ্রাম"],
@@ -140,6 +204,13 @@ const entries: TestEntry[] = [
   },
   {
     slug: "echocardiogram-heart-ultrasound",
+    image: "/images/library/articles/echocardiogram-heart-ultrasound.png",
+    imageAlt: "Illustration about echocardiogram (heart ultrasound): A patient-friendly overview of echocardiography, an ultrasound examination that creates moving images of the heart.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/echocardiogram-heart-ultrasound.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Echocardiogram (Heart Ultrasound)", titleBn: "ইকোকার্ডিওগ্রাম বা হার্টের আল্ট্রাসাউন্ড",
     aliases: ["echocardiogram", "echo test", "heart ultrasound", "cardiac ultrasound", "TTE"],
     aliasesBn: ["ইকো", "হার্টের ইকো", "কার্ডিয়াক আল্ট্রাসাউন্ড"],
@@ -172,9 +243,9 @@ export const ARTICLES_BATCH6: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   sources: entry.sources,
   relatedSlugs: entry.relatedSlugs ?? [],

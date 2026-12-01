@@ -6,6 +6,14 @@ import { CONTENT_AUTHOR } from "../types";
  * Sources include UK service guidance; local processes and legal requirements vary.
  */
 type CareEntry = {
+  /** Record-specific illustrative artwork (provenance recorded per record). */
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageLicense?: string;
+  imageAttribution?: string;
+  imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
+  imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
   summary: string; keyPoints: string[]; sections: { heading: string; body: string }[];
   sources: ContentSource[]; relatedSlugs: string[];
@@ -14,6 +22,13 @@ type CareEntry = {
 const entries: CareEntry[] = [
   {
     slug: "requesting-a-copy-of-medical-records",
+    image: "/images/library/articles/requesting-a-copy-of-medical-records.png",
+    imageAlt: "Illustration about requesting a copy of medical records: A general guide to asking the organisation that holds a person's records how to access a copy of them.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/requesting-a-copy-of-medical-records.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Requesting a Copy of Medical Records",
     titleBn: "মেডিকেল রেকর্ডের কপি চাওয়া",
     aliases: ["access medical records", "health records request", "copy of patient records"],
@@ -82,6 +97,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "requesting-a-second-medical-opinion",
+    image: "/images/library/articles/requesting-a-second-medical-opinion.png",
+    imageAlt: "Illustration about requesting a second medical opinion: A general explanation of discussing uncertainty about a diagnosis or care plan and asking how another clinician's opinion may be arranged.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/requesting-a-second-medical-opinion.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Requesting a Second Medical Opinion",
     titleBn: "দ্বিতীয় চিকিৎসকের মতামত চাওয়া",
     aliases: ["second opinion", "another specialist opinion", "independent medical opinion"],
@@ -99,6 +121,13 @@ const entries: CareEntry[] = [
   },
   {
     slug: "shared-decision-making-with-care-team",
+    image: "/images/library/articles/shared-decision-making-with-care-team.png",
+    imageAlt: "Illustration about shared decision-making with the care team: An introduction to conversations that combine clinical evidence with a person's questions, priorities and preferences.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/shared-decision-making-with-care-team.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Shared Decision-Making With the Care Team",
     titleBn: "চিকিৎসক দলের সঙ্গে যৌথ সিদ্ধান্ত নেওয়া",
     aliases: ["shared decision making", "care choices", "treatment discussion"],
@@ -202,9 +231,9 @@ export const ARTICLES_BATCH11: Article[] = entries.map((entry) => ({
   ],
   author: CONTENT_AUTHOR,
   medicalReviewer: null,
-  status: "DRAFT",
-  publishedAt: "2026-12-01",
-  updatedAt: "2026-12-01",
+  status: "PUBLISHED",
+  publishedAt: "2026-12-02",
+  updatedAt: "2026-12-02",
   reviewedAt: null,
   emergencyNote: null
 }));

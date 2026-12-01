@@ -19,6 +19,13 @@ import { CONTENT_AUTHOR } from "../types";
 export const ARTICLES_BATCH1: Article[] = [
   {
     slug: "safe-drinking-water",
+    image: "/images/library/articles/safe-drinking-water.png",
+    imageAlt: "Illustration about safe drinking water at home: simple habits that protect your family: In Bangladesh, unsafe drinking water is a common cause of illness.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/safe-drinking-water.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Safe Drinking Water at Home: Simple Habits That Protect Your Family",
     titleBn: "নিরাপদ খাবার পানি: বাড়িতে করণীয়",
     summary:
@@ -63,9 +70,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -84,6 +91,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "sun-and-heat-safety",
+    image: "/images/library/articles/sun-and-heat-safety.png",
+    imageAlt: "Illustration about sun and heat safety: staying well through the hot months: Bangladesh summers bring long stretches of heat and humidity.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/sun-and-heat-safety.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Sun and Heat Safety: Staying Well Through the Hot Months",
     titleBn: "রোদ ও গরমে সুরক্ষা: গরম মৌসুমে সুস্থ থাকুন",
     summary:
@@ -130,9 +144,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -151,6 +165,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "balanced-diet-basics",
+    image: "/images/library/articles/balanced-diet-basics.png",
+    imageAlt: "Illustration about balanced diet basics: building a healthy everyday plate: A balanced plate does not need expensive foods.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/balanced-diet-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Balanced Diet Basics: Building a Healthy Everyday Plate",
     titleBn: "সুষম খাদ্য: দৈনন্দিন পাতে কী থাকা উচিত",
     summary:
@@ -196,9 +217,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -217,6 +238,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "salt-and-sugar-awareness",
+    image: "/images/library/articles/salt-and-sugar-awareness.png",
+    imageAlt: "Illustration about salt and sugar: how much is too much?: WHO advises adults to stay under 5 grams of salt a day and to keep free sugars below 10% of daily energy.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/salt-and-sugar-awareness.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Salt and Sugar: How Much Is Too Much?",
     titleBn: "লবণ ও চিনি: কতটুকু খাওয়া ঠিক?",
     summary:
@@ -262,9 +290,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -288,6 +316,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "physical-activity-guidelines",
+    image: "/images/library/articles/physical-activity-guidelines.png",
+    imageAlt: "Illustration about physical activity guidelines: how much movement your body needs: WHO's 2020 guidelines set clear targets: 150-300 minutes of moderate activity a week for adults, an hour a day for children, and balance work for…",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/physical-activity-guidelines.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Physical Activity Guidelines: How Much Movement Your Body Needs",
     titleBn: "শরীরচর্চার নির্দেশিকা: কতটুকু সক্রিয় থাকা দরকার",
     summary:
@@ -333,9 +368,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -354,6 +389,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "sleep-hygiene-basics",
+    image: "/images/library/articles/sleep-hygiene-basics.png",
+    imageAlt: "Illustration about sleep hygiene basics: everyday habits for better rest: Most adults need 7-9 hours of sleep.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/sleep-hygiene-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Sleep Hygiene Basics: Everyday Habits for Better Rest",
     titleBn: "ঘুমের স্বাস্থ্যকর অভ্যাস: ভালো বিশ্রামের সহজ উপায়",
     summary:
@@ -400,9 +442,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -421,6 +463,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "managing-everyday-stress",
+    image: "/images/library/articles/managing-everyday-stress.png",
+    imageAlt: "Illustration about managing everyday stress: practical habits that help: Everyday stress is normal, and a handful of habits — routine, movement, connection and paced breathing — keep it manageable.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/managing-everyday-stress.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Managing Everyday Stress: Practical Habits That Help",
     titleBn: "দৈনন্দিন মানসিক চাপ সামলানোর ব্যবহারিক উপায়",
     summary:
@@ -466,9 +515,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -487,6 +536,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "when-to-seek-mental-health-support",
+    image: "/images/library/articles/when-to-seek-mental-health-support.png",
+    imageAlt: "Illustration about when to seek mental health support: knowing the signs: Mental health is health.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/when-to-seek-mental-health-support.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "When to Seek Mental Health Support: Knowing the Signs",
     titleBn: "কখন মানসিক স্বাস্থ্য সহায়তা নেওয়া উচিত",
     summary:
@@ -531,9 +587,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -553,6 +609,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "childhood-vaccination-basics",
+    image: "/images/library/articles/childhood-vaccination-basics.png",
+    imageAlt: "Illustration about childhood vaccination basics: protecting children and communities: Vaccines train your child's immune system against serious diseases before they strike.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/childhood-vaccination-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Childhood Vaccination Basics: Protecting Children and Communities",
     titleBn: "শিশুদের টিকা: প্রত্যেক অভিভাবকের জানা উচিত",
     summary:
@@ -598,9 +661,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -619,6 +682,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "child-fever-basics",
+    image: "/images/library/articles/child-fever-basics.png",
+    imageAlt: "Illustration about child fever basics: home care and warning signs: Fever is common in children and usually settles at home with fluids, light clothing and rest.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/child-fever-basics.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Child Fever Basics: Home Care and Warning Signs",
     titleBn: "শিশুর জ্বর: বাড়িতে যত্ন ও কখন ডাক্তার দেখানো জরুরি",
     summary:
@@ -659,9 +729,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -681,6 +751,13 @@ export const ARTICLES_BATCH1: Article[] = [
   },
   {
     slug: "antenatal-checkups-explained",
+    image: "/images/library/articles/antenatal-checkups-explained.png",
+    imageAlt: "Illustration about antenatal check-ups explained: why every visit counts: Regular antenatal check-ups protect mother and baby by catching problems early.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/articles/antenatal-checkups-explained.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Antenatal Check-ups Explained: Why Every Visit Counts",
     titleBn: "প্রসবপূর্ব স্বাস্থ্যপরীক্ষা: কেন প্রতিটি সাক্ষাত গুরুত্বপূর্ণ",
     summary:
@@ -726,9 +803,9 @@ export const ARTICLES_BATCH1: Article[] = [
     ],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {

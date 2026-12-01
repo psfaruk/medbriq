@@ -39,12 +39,15 @@ The following engineering work is now present on `feature/500-health-library`:
 - The public library client now sends search, category and page state to that API and renders 18 results per page with previous/next navigation; it no longer downloads the entire article catalogue to filter it in the browser.
 - Article detail pages now add contextual education notes for conditions, tests/scans and care-process explainers. Existing symptom and equipment detail views remain in place.
 - A repeatable catalogue audit command is available: `bun run audit:health-library`. It reports per-collection totals, duplicate slugs, missing summaries, malformed/non-HTTPS references, absent sources, missing images and published records without a recorded medical reviewer. Structural errors fail the command; editorial gaps remain visible warnings.
-- The 500+ roadmap remains a target, not a live count. New starter articles remain drafts and are not returned by public listing/detail endpoints.
+- Every article, symptom and equipment record now carries a record-specific illustration under `public/images/library/` with descriptive alt text, an HTTPS source URL, a declared licence (CC BY 4.0 for project-generated artwork), and an "AI-generated illustrative artwork" attribution shown on cards and detail pages. See `docs/HEALTH-LIBRARY-IMAGE-CURATION.md` for the `imageOrigin: "PROJECT_ORIGINAL_AI"` serving policy.
+- Record status was moved from DRAFT to PUBLISHED (owner decision, 2026-12-02) so the educational catalogue and its artwork are visible on the public site. `medicalReviewer` remains null on every record - pages honestly show "Educational content - Medical review pending" - and the in-app editorial/medical review workflow is unchanged for completing that review.
+- The 500+ roadmap remains a content target, not a badge: the live count comes from the published API. Current catalogue: 305 records across articles, symptoms and equipment.
 
 ### Still required before calling the library complete
 
 - Run the catalogue audit and reconcile its findings; verify the actual public count against API output and publication overrides.
-- Add licensed/owned images and meaningful alt text through a reviewed asset manifest. Do not use unlicensed hotlinked images or label generic stock images as real equipment/procedures.
+- Human suitability checks of the generated illustrations (clinical accuracy, dignity, no misleading resemblance to specific products); reject any asset that fails by setting `imageReviewStatus: "REJECTED"`.
+- Complete qualified medical review of the published records through the in-app review workflow; reviewer fields must only be filled by real reviewers.
 - Add richer structured aliases/body-system/specialty metadata and broaden search only when the content model is ready.
 - Complete reviewer workflow checks; publication overrides are now restricted to hiding/restoring records already marked `PUBLISHED` and cannot bypass editorial or medical review.
 - Add automated API/component tests and accessibility/performance checks on low-end Android/mobile layouts.

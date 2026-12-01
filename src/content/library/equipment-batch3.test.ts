@@ -7,9 +7,9 @@ describe("Health Library equipment batch 3", () => {
     expect(new Set(EQUIPMENT_GUIDES_BATCH3.map((item) => item.slug)).size).toBe(10);
   });
 
-  test("keeps all new equipment pages in draft pending qualified review", () => {
+  test("keeps all new equipment pages published with medical review still pending", () => {
     for (const item of EQUIPMENT_GUIDES_BATCH3) {
-      expect(item.status).toBe("DRAFT");
+      expect(item.status).toBe("PUBLISHED");
       expect(item.medicalReviewer).toBeNull();
       expect(item.reviewedAt).toBeNull();
       expect(item.sources.length).toBeGreaterThan(0);

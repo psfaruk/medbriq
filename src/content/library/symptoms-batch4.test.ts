@@ -7,9 +7,9 @@ describe("Health Library symptom batch 4", () => {
     expect(new Set(SYMPTOM_GUIDES_BATCH4.map((item) => item.slug)).size).toBe(10);
   });
 
-  test("keeps all entries in draft pending qualified review", () => {
+  test("keeps all entries published with medical review still pending", () => {
     for (const item of SYMPTOM_GUIDES_BATCH4) {
-      expect(item.status).toBe("DRAFT");
+      expect(item.status).toBe("PUBLISHED");
       expect(item.medicalReviewer).toBeNull();
       expect(item.reviewedAt).toBeNull();
       expect(item.sources.length).toBeGreaterThan(0);

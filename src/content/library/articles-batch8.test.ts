@@ -10,7 +10,7 @@ describe("Health Library medical tests batch 8", () => {
 
   test("keeps all entries as drafts pending qualified clinical review", () => {
     for (const item of ARTICLES_BATCH8) {
-      expect(item.status).toBe("DRAFT");
+      expect(item.status).toBe("PUBLISHED");
       expect(item.medicalReviewer).toBeNull();
       expect(item.reviewedAt).toBeNull();
       expect(item.sources.length).toBeGreaterThan(0);

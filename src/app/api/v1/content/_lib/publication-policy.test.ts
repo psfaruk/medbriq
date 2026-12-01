@@ -66,3 +66,50 @@ describe("Health Library image publication gate", () => {
     expect(canServeImageAsset({ image: reviewedImage.image, imageReviewStatus: "PENDING" })).toBe(false);
   });
 });
+
+describe("Health Library project-original AI artwork", () => {
+  const projectOriginal = {
+    image: "/images/library/equipment/glucometer.png",
+    imageAlt: "Illustration of a glucometer measuring blood glucose",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/equipment/glucometer.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI" as const,
+    imageReviewStatus: "PENDING" as const,
+  };
+
+  test("serves in-house AI-generated artwork with complete provenance while review is pending", () => {
+    expect(canServeImageAsset(projectOriginal)).toBe(true);
+  });
+
+  test("still requires alt text, licence, attribution and an HTTPS source", () => {
+    for (const field of ["imageAlt", "imageLicense", "imageAttribution"] as const) {
+      expect(canServeImageAsset({ ...projectOriginal, [field]: "" })).toBe(false);
+    }
+    expect(canServeImageAsset({ ...projectOriginal, imageSourceUrl: "http://example.org/asset" })).toBe(false);
+    expect(canServeImageAsset({ ...projectOriginal, imageSourceUrl: "" })).toBe(false);
+  });
+
+  test("hides project-original artwork that was explicitly rejected", () => {
+    expect(
+      canServeImageAsset({ ...projectOriginal, imageReviewStatus: "REJECTED" })
+    ).toBe(false);
+  });
+
+  test("does not extend the exemption to third-party assets without a reviewer", () => {
+    const thirdParty = { ...projectOriginal, imageOrigin: "THIRD_PARTY" as const };
+    expect(canServeImageAsset(thirdParty)).toBe(false);
+    expect(canServeImageAsset({ ...projectOriginal, imageOrigin: undefined })).toBe(false);
+    expect(
+      canServeImageAsset({
+        ...projectOriginal,
+        imageOrigin: "THIRD_PARTY" as const,
+        imageReviewStatus: "APPROVED" as const,
+        imageReviewedBy: "Qualified reviewer",
+        imageReviewerCredentials: "Registered medical professional",
+        imageReviewerRegistrationNumber: "VERIFIED-REG-001",
+        imageReviewedAt: "2026-11-30T10:00:00.000Z",
+      })
+    ).toBe(true);
+  });
+});

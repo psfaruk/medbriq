@@ -13,13 +13,19 @@ import { CONTENT_AUTHOR } from "../types";
 export const SYMPTOM_GUIDES: SymptomGuide[] = [
   {
     slug: "fever",
+    image: "/images/library/symptoms/fever.png",
+    imageAlt: "Illustration representing understanding fever: Fever means the body temperature is higher than normal (typically 38°C / 100.4°F or above when measured properly).",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/fever.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     aliases: ["pyrexia","high temperature"],
     aliasesBn: ["জ্বর","গা গরম","তাপমাত্রা বেড়ে যাওয়া"],
     bodySystems: ["general","infectious"],
     title: "Understanding Fever",
     titleBn: "জ্বর কী এবং কখন চিন্তা করা দরকার",
     category: "General Symptoms",
-    image: "/images/library/symptoms/fever.png",
     summary:
       "Fever is a rise in body temperature, usually a sign that the body is responding to an infection. Most fevers settle on their own — but certain signs mean urgent medical care is needed.",
     whatItMeans:
@@ -51,9 +57,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Pediatrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -70,13 +76,19 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "headache",
+    image: "/images/library/symptoms/headache.png",
+    imageAlt: "Illustration representing understanding headache: A headache is pain in any part of the head.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/headache.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     aliases: ["cephalalgia","head pain"],
     aliasesBn: ["মাথাব্যথা","মাথা ধরা"],
     bodySystems: ["nervous"],
     title: "Understanding Headache",
     titleBn: "মাথাব্যথা কী এবং কখন চিন্তা করা দরকার",
     category: "General Symptoms",
-    image: "/images/library/symptoms/headache.png",
     summary:
       "Headache is one of the most common health complaints. Most headaches are not dangerous — but a sudden severe headache, or headache with certain other signs, needs urgent care.",
     whatItMeans:
@@ -107,9 +119,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Neurology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -126,13 +138,19 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "cough",
+    image: "/images/library/symptoms/cough.png",
+    imageAlt: "Illustration representing understanding cough: Coughing is the body's way of clearing irritants, mucus or germs from the airways.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/cough.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     aliases: ["tussis","persistent cough"],
     aliasesBn: ["কাশি","খুকখুক কাশি"],
     bodySystems: ["respiratory"],
     title: "Understanding Cough",
     titleBn: "কাশি কী এবং কখন চিন্তা করা দরকার",
     category: "Respiratory and Heart Symptoms",
-    image: "/images/library/symptoms/cough.png",
     summary:
       "Cough is a natural reflex that clears the airways. Most coughs come with common viral infections and settle within two to three weeks — persistent or worsening cough deserves assessment.",
     whatItMeans:
@@ -163,9 +181,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Respiratory Medicine"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -182,13 +200,19 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "chest-discomfort",
+    image: "/images/library/symptoms/chest-discomfort.png",
+    imageAlt: "Illustration representing understanding chest discomfort: Chest discomfort includes pain, pressure, tightness or burning anywhere in the chest.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/chest-discomfort.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     aliases: ["chest pain","chest tightness"],
     aliasesBn: ["বুকে ব্যথা","বুকে চাপ","বুক ধড়ফড়"],
     bodySystems: ["cardiovascular","respiratory"],
     title: "Understanding Chest Discomfort",
     titleBn: "বুকে অস্বস্তি কী এবং কখন জরুরি সাহায্য নেওয়া দরকার",
     category: "Respiratory and Heart Symptoms",
-    image: "/images/library/symptoms/chest-discomfort.png",
     summary:
       "Chest discomfort has many causes, from muscle strain to reflux — but certain features must be treated as a possible heart emergency until proven otherwise. When in doubt, call 999.",
     whatItMeans:
@@ -217,9 +241,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Cardiology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -236,10 +260,16 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "abdominal-pain",
+    image: "/images/library/symptoms/abdominal-pain.png",
+    imageAlt: "Illustration representing understanding abdominal pain: The abdomen contains many organs — stomach, intestines, liver, gallbladder, kidneys, bladder and, in women, the reproductive organs.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/abdominal-pain.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Abdominal Pain",
     titleBn: "পেটে ব্যথা কী এবং কখন চিন্তা করা দরকার",
     category: "Digestive Symptoms",
-    image: "/images/library/symptoms/abdominal-pain.png",
     summary:
       "Abdominal pain ranges from harmless cramping to surgical emergencies. Location, duration and accompanying signs matter more than intensity alone.",
     whatItMeans:
@@ -271,9 +301,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Gastroenterology", "Medicine & Diabetology", "Gynecology & Obstetrics"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -290,10 +320,16 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "high-blood-pressure",
+    image: "/images/library/symptoms/high-blood-pressure.png",
+    imageAlt: "Illustration representing understanding high blood pressure: Blood pressure is the force of blood against artery walls.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/high-blood-pressure.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding High Blood Pressure",
     titleBn: "উচ্চ রক্তচাপ কী এবং কী করা উচিত",
     category: "General Symptoms",
-    image: "/images/library/symptoms/high-blood-pressure.png",
     summary:
       "High blood pressure usually causes no symptoms — that is exactly why regular measurement matters. Find out what the numbers mean and when readings need urgent attention.",
     whatItMeans:
@@ -318,9 +354,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Cardiology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -337,10 +373,16 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "diabetes-education",
+    image: "/images/library/symptoms/diabetes-education.png",
+    imageAlt: "Illustration representing understanding diabetes-related symptoms: Diabetes means glucose (sugar) builds up in the blood.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/diabetes-education.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Diabetes-Related Symptoms",
     titleBn: "ডায়াবেটিস সম্পর্কিত লক্ষণগুলো কী",
     category: "General Symptoms",
-    image: "/images/library/symptoms/diabetes-education.png",
     summary:
       "Frequent urination, excess thirst, unexplained weight change and persistent fatigue can be features of diabetes. This guide explains what they mean — and why a simple test settles it.",
     whatItMeans:
@@ -367,9 +409,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Medicine & Diabetology", "Endocrinology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -386,10 +428,16 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "skin-problems",
+    image: "/images/library/symptoms/skin-problems.png",
+    imageAlt: "Illustration representing understanding common skin problems: The skin reflects both local problems (infections, allergies, irritation) and general health.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/skin-problems.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Common Skin Problems",
     titleBn: "সাধারণ ত্বকের সমস্যা",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/skin-problems.png",
     summary:
       "Rashes, itching, patches and pimples are common reasons to see a doctor. Most are manageable once identified — and some signs mean the skin issue is part of something that needs prompt care.",
     whatItMeans:
@@ -420,9 +468,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Dermatology & Venereology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -439,10 +487,16 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
   },
   {
     slug: "joint-pain",
+    image: "/images/library/symptoms/joint-pain.png",
+    imageAlt: "Illustration representing understanding joint pain: Joint pain can affect one joint or many.",
+    imageSourceUrl: "https://github.com/psfaruk/medbriq/blob/main/public/images/library/symptoms/joint-pain.png",
+    imageLicense: "CC BY 4.0",
+    imageAttribution: "MedBriq Health Library — AI-generated illustrative artwork",
+    imageOrigin: "PROJECT_ORIGINAL_AI",
+    imageReviewStatus: "PENDING",
     title: "Understanding Joint Pain",
     titleBn: "জয়েন্ট ব্যথা কী এবং কী করা উচিত",
     category: "Other Important Symptoms",
-    image: "/images/library/symptoms/joint-pain.png",
     summary:
       "Joint pain becomes more common with age and has many causes, from overuse to arthritis. Persistent joint pain deserves assessment — early management protects movement.",
     whatItMeans:
@@ -471,9 +525,9 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     relevantSpecialties: ["Orthopedics", "Rheumatology", "Medicine & Diabetology"],
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
-    status: "DRAFT",
-    publishedAt: "2026-11-20",
-    updatedAt: "2026-11-20",
+    status: "PUBLISHED",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [
       {
@@ -502,8 +556,8 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     author: CONTENT_AUTHOR,
     medicalReviewer: null,
     status: "MEDICAL_REVIEW",
-    publishedAt: "2026-11-21",
-    updatedAt: "2026-11-21",
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
     reviewedAt: null,
     sources: [],
   },
