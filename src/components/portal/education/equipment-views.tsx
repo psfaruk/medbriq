@@ -274,11 +274,14 @@ Educational visual — not a product endorsement
               </span>
             </div>
           )}
-          {guide.image && (guide.imageAttribution || guide.imageLicense) && (
-            <p className="-mt-3 mb-5 text-[11px] text-muted-foreground">
+          {guide.image && (guide.imageAttribution || guide.imageLicense || guide.imageSourceUrl?.startsWith("https://")) && (
+            <p className="-mt-3 mb-5 flex flex-wrap gap-x-2 text-[11px] text-muted-foreground">
               {guide.imageAttribution && <>Image: {guide.imageAttribution}</>}
               {guide.imageAttribution && guide.imageLicense && " · "}
               {guide.imageLicense && <>License: {guide.imageLicense}</>}
+              {guide.imageSourceUrl?.startsWith("https://") && (
+                <a href={guide.imageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source</a>
+              )}
             </p>
           )}
           <div className="flex items-center gap-4">
