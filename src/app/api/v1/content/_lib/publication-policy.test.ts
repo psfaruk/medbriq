@@ -28,7 +28,8 @@ describe("Health Library image publication gate", () => {
     imageAttribution: "Example creator",
     imageReviewStatus: "APPROVED" as const,
     imageReviewedBy: "Qualified reviewer",
-    imageReviewerCredentials: "Verified professional registration",
+    imageReviewerCredentials: "Registered medical professional",
+    imageReviewerRegistrationNumber: "VERIFIED-REG-001",
     imageReviewedAt: "2026-11-30T10:00:00.000Z",
   };
 
@@ -49,6 +50,7 @@ describe("Health Library image publication gate", () => {
       "imageAttribution",
       "imageReviewedBy",
       "imageReviewerCredentials",
+      "imageReviewerRegistrationNumber",
       "imageReviewedAt",
     ] as const) {
       expect(canServeImageAsset({ ...reviewedImage, [field]: "" })).toBe(false);
