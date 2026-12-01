@@ -25,6 +25,7 @@ export type PublicImageReviewInput = {
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   imageReviewedBy?: string | null;
   imageReviewerCredentials?: string | null;
+  imageReviewerRegistrationNumber?: string | null;
   imageReviewedAt?: string | null;
 };
 
@@ -36,7 +37,7 @@ export function canServeImageAsset(input: PublicImageReviewInput): boolean {
   if (!input.image?.trim()) return false;
   if (!input.imageAlt?.trim() || !input.imageLicense?.trim() || !input.imageAttribution?.trim()) return false;
   if (input.imageReviewStatus !== "APPROVED") return false;
-  if (!input.imageReviewedBy?.trim() || !input.imageReviewerCredentials?.trim()) return false;
+  if (!input.imageReviewedBy?.trim() || !input.imageReviewerCredentials?.trim() || !input.imageReviewerRegistrationNumber?.trim()) return false;
   if (!input.imageReviewedAt || !Number.isFinite(Date.parse(input.imageReviewedAt))) return false;
   try {
     const source = new URL(input.imageSourceUrl ?? "");
