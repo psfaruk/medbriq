@@ -1,0 +1,218 @@
+import type { Article, ContentSource } from "../types";
+import { CONTENT_AUTHOR } from "../types";
+
+/** Batch 9: metabolic, electrolyte, pancreatic and blood-gas test explainers. */
+type TestEntry = {
+  slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
+  bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
+  whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
+  limitations: string; sources: ContentSource[]; relatedSlugs?: string[];
+};
+
+const entries: TestEntry[] = [
+  {
+    slug: "basic-metabolic-panel-bmp",
+    title: "Basic Metabolic Panel (BMP)",
+    titleBn: "বেসিক মেটাবলিক প্যানেল (BMP)",
+    aliases: ["BMP", "chemistry panel", "chem 7", "basic chemistry screen"],
+    aliasesBn: ["বিএমপি পরীক্ষা", "বেসিক কেমিস্ট্রি প্যানেল"],
+    bodySystems: ["metabolic", "renal"],
+    specialties: ["Medicine & Diabetology", "Nephrology"],
+    summary: "A group of blood measurements that provides information about fluid balance, metabolism and kidney-related chemistry.",
+    keyPoints: ["A BMP is a group of measurements, not one single substance.", "It commonly includes glucose, electrolytes, calcium, BUN and creatinine.", "The panel may be used for general assessment or monitoring.", "An abnormal result usually needs interpretation with other findings."],
+    whatItMeasures: "A basic metabolic panel commonly measures eight substances: glucose, calcium, sodium, potassium, chloride, carbon dioxide (often reported as bicarbonate), blood urea nitrogen and creatinine. Together, these provide information about several aspects of the body's chemistry.",
+    whyOrdered: "A clinician may request a BMP during a general assessment, when reviewing kidney function or fluid and electrolyte balance, or when monitoring selected health conditions and treatments.",
+    whatToExpect: "A healthcare professional collects a blood sample, usually from a vein. The laboratory measures the selected substances and reports them as a panel.",
+    preparation: "Some BMP requests may require fasting, while others may not. Follow the exact instructions from the clinician or laboratory and do not change medicines unless advised by the treating team.",
+    limitations: "A BMP does not diagnose a specific condition by itself. Results can be affected by hydration, medicines, recent illness and other factors; additional tests may be needed.",
+    sources: [{ title: "Basic Metabolic Panel (BMP)", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/basic-metabolic-panel-bmp/" }],
+    relatedSlugs: ["comprehensive-metabolic-panel-cmp", "serum-creatinine-and-egfr-test", "electrolyte-panel"]
+  },
+  {
+    slug: "comprehensive-metabolic-panel-cmp",
+    title: "Comprehensive Metabolic Panel (CMP)",
+    titleBn: "কমপ্রিহেনসিভ মেটাবলিক প্যানেল (CMP)",
+    aliases: ["CMP", "comprehensive chemistry panel", "metabolic blood panel"],
+    aliasesBn: ["সিএমপি পরীক্ষা", "কমপ্রিহেনসিভ কেমিস্ট্রি প্যানেল"],
+    bodySystems: ["metabolic", "renal", "liver"],
+    specialties: ["Medicine & Diabetology", "Nephrology", "Gastroenterology & Hepatology"],
+    summary: "A group of blood tests that provides information about glucose, electrolytes, proteins and selected liver- and kidney-related measurements.",
+    keyPoints: ["A CMP combines several blood measurements.", "It includes the core measurements found in a BMP plus additional proteins and liver enzymes.", "The panel can support general assessment and monitoring.", "The combined pattern is interpreted by a healthcare professional."],
+    whatItMeasures: "A CMP commonly measures 14 substances, including glucose, electrolytes, calcium, BUN, creatinine, albumin, total protein, bilirubin and selected liver enzymes. The exact report and laboratory method may vary.",
+    whyOrdered: "A clinician may request a CMP as part of a general health assessment or to review several aspects of body chemistry, including kidney and liver-related measurements.",
+    whatToExpect: "A healthcare professional collects a blood sample. The laboratory measures the requested components and reports them together.",
+    preparation: "Fasting may be requested depending on the clinical order and local laboratory process. Follow the instructions provided for the exact test.",
+    limitations: "A CMP provides broad information but cannot identify the cause of every abnormal result. An unusual value may need repeat testing or a more specific investigation.",
+    sources: [{ title: "Comprehensive Metabolic Panel (CMP)", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/comprehensive-metabolic-panel-cmp/" }],
+    relatedSlugs: ["basic-metabolic-panel-bmp", "liver-function-tests", "serum-creatinine-and-egfr-test"]
+  },
+  {
+    slug: "bun-blood-urea-nitrogen-test",
+    title: "Blood Urea Nitrogen (BUN) Test",
+    titleBn: "ব্লাড ইউরিয়া নাইট্রোজেন (BUN) পরীক্ষা",
+    aliases: ["BUN", "urea nitrogen test", "serum BUN", "BUN creatinine ratio"],
+    aliasesBn: ["বিইউএন পরীক্ষা", "রক্তের ইউরিয়া পরীক্ষা"],
+    bodySystems: ["renal", "metabolic"],
+    specialties: ["Nephrology", "Medicine & Diabetology"],
+    summary: "A blood test that measures urea nitrogen, a waste product carried in the blood and removed by the kidneys.",
+    keyPoints: ["BUN measures urea nitrogen in blood.", "It is often considered with creatinine and estimated kidney filtration.", "Hydration, diet, medicines and other factors can affect the result.", "BUN alone does not diagnose kidney disease."],
+    whatItMeasures: "The test measures the amount of urea nitrogen in blood. Urea is produced when the body breaks down protein and is normally removed from the bloodstream by the kidneys.",
+    whyOrdered: "A clinician may request BUN as part of a kidney assessment, a metabolic panel or monitoring of selected conditions.",
+    whatToExpect: "A healthcare professional collects a blood sample from a vein. The laboratory measures urea nitrogen and reports the result.",
+    preparation: "BUN alone often requires no special preparation, but a combined panel may have other instructions. Follow the testing service's directions.",
+    limitations: "BUN can be affected by hydration, protein intake, medicines, age and other health conditions. It is usually interpreted with creatinine, estimated filtration and clinical context.",
+    sources: [{ title: "BUN (Blood Urea Nitrogen)", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/" }],
+    relatedSlugs: ["serum-creatinine-and-egfr-test", "basic-metabolic-panel-bmp"]
+  },
+  {
+    slug: "calcium-blood-test",
+    title: "Calcium Blood Test",
+    titleBn: "রক্তের ক্যালসিয়াম পরীক্ষা",
+    aliases: ["serum calcium", "total calcium", "ionized calcium"],
+    aliasesBn: ["সিরাম ক্যালসিয়াম", "আয়নাইজড ক্যালসিয়াম"],
+    bodySystems: ["metabolic", "bone"],
+    specialties: ["Medicine & Diabetology", "Endocrinology", "Nephrology"],
+    summary: "A blood test that measures calcium, a mineral needed for normal nerve, muscle and other body functions.",
+    keyPoints: ["The test may measure total or ionized calcium.", "Blood calcium is only a small part of the body's total calcium.", "Albumin and other factors can affect total calcium measurements.", "Results need to be interpreted with the reason for testing and other findings."],
+    whatItMeasures: "A calcium blood test measures the amount of calcium in blood. Depending on the order, it may measure total calcium or ionized (free) calcium.",
+    whyOrdered: "A clinician may request calcium testing as part of a general or metabolic panel, or when assessing selected bone, kidney, parathyroid or other health concerns.",
+    whatToExpect: "A healthcare professional collects a blood sample. The laboratory measures the selected form of calcium.",
+    preparation: "Preparation depends on whether calcium is part of a larger panel and which form is being measured. Follow the instructions provided by the laboratory.",
+    limitations: "Total calcium can be influenced by blood proteins such as albumin. A single result does not identify the cause of an abnormal level; related tests may be needed.",
+    sources: [{ title: "Calcium Blood Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/calcium-blood-test/" }],
+    relatedSlugs: ["basic-metabolic-panel-bmp", "magnesium-blood-test"]
+  },
+  {
+    slug: "magnesium-blood-test",
+    title: "Magnesium Blood Test",
+    titleBn: "রক্তের ম্যাগনেসিয়াম পরীক্ষা",
+    aliases: ["serum magnesium", "Mg blood test", "magnesium level"],
+    aliasesBn: ["সিরাম ম্যাগনেসিয়াম", "ম্যাগনেসিয়াম লেভেল"],
+    bodySystems: ["metabolic", "renal"],
+    specialties: ["Medicine & Diabetology", "Nephrology"],
+    summary: "A blood test that measures magnesium, an electrolyte involved in normal muscle, nerve and heart function.",
+    keyPoints: ["Magnesium is an electrolyte.", "The blood level represents only a small part of the body's magnesium stores.", "Kidney and intestinal function can affect magnesium levels.", "A normal blood result does not always reflect total body stores."],
+    whatItMeasures: "The test measures magnesium in blood. Magnesium is an electrolyte that supports normal muscle and nerve activity and contributes to many body processes.",
+    whyOrdered: "A clinician may request the test when assessing possible electrolyte imbalance, selected digestive or kidney concerns, or monitoring a condition or treatment that can affect magnesium.",
+    whatToExpect: "A healthcare professional collects a blood sample, usually from a vein. The laboratory measures the magnesium concentration.",
+    preparation: "A magnesium test alone often requires no special preparation. If other tests are ordered at the same time, follow the combined instructions.",
+    limitations: "Only a small amount of the body's magnesium is present in blood. The result may not fully represent stored magnesium, and it should be interpreted with other tests and clinical information.",
+    sources: [{ title: "Magnesium Blood Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/magnesium-blood-test/" }],
+    relatedSlugs: ["electrolyte-panel", "calcium-blood-test", "basic-metabolic-panel-bmp"]
+  },
+  {
+    slug: "uric-acid-test",
+    title: "Uric Acid Test",
+    titleBn: "ইউরিক অ্যাসিড পরীক্ষা",
+    aliases: ["serum urate", "uric acid blood test", "UA test"],
+    aliasesBn: ["সিরাম ইউরেট", "ইউরিক অ্যাসিড রক্ত পরীক্ষা"],
+    bodySystems: ["renal", "metabolic", "musculoskeletal"],
+    specialties: ["Rheumatology", "Nephrology", "Medicine & Diabetology"],
+    summary: "A blood or urine test that measures uric acid, a waste product processed by the kidneys.",
+    keyPoints: ["Uric acid can be measured in blood or urine.", "The test may be used in selected gout or kidney-stone assessments.", "Not everyone with a raised level has gout or another illness.", "Results are interpreted with symptoms and sometimes other tests."],
+    whatItMeasures: "The test measures uric acid in blood or urine. Uric acid forms when the body breaks down purines and is normally filtered and removed through the kidneys.",
+    whyOrdered: "A clinician may request testing when assessing possible gout, selected kidney-stone concerns or monitoring certain medical treatments.",
+    whatToExpect: "The test may use a blood sample or, for some clinical questions, a timed urine collection. The testing service explains the required sample.",
+    preparation: "Some medicines and supplements can affect uric acid levels. Tell the clinician about everything you take and follow the laboratory's instructions; do not stop medicines on your own.",
+    limitations: "A raised uric acid level does not prove gout, and some people with gout may not have a raised level at the time of testing. Joint-fluid analysis or other tests may be needed.",
+    sources: [{ title: "Uric Acid Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/uric-acid-test/" }],
+    relatedSlugs: ["serum-creatinine-and-egfr-test", "bun-blood-urea-nitrogen-test"]
+  },
+  {
+    slug: "lipase-blood-test",
+    title: "Lipase Blood Test",
+    titleBn: "লিপেজ রক্ত পরীক্ষা",
+    aliases: ["serum lipase", "LPS", "pancreatic lipase"],
+    aliasesBn: ["সিরাম লিপেজ", "প্যানক্রিয়াটিক লিপেজ"],
+    bodySystems: ["digestive", "pancreas"],
+    specialties: ["Gastroenterology & Hepatology", "Medicine & Diabetology"],
+    summary: "A blood test that measures lipase, an enzyme involved in digestion and commonly assessed in selected pancreatic concerns.",
+    keyPoints: ["Lipase is an enzyme made mainly by the pancreas.", "The test measures lipase in blood.", "It may be requested when a pancreatic condition is being assessed.", "Other conditions and medicines can also affect the result."],
+    whatItMeasures: "The test measures lipase in blood. Lipase is an enzyme that helps digest fats and is produced mainly by the pancreas.",
+    whyOrdered: "A clinician may request lipase testing when assessing possible pancreatic inflammation or another pancreatic concern. It may be considered with symptoms, examination and other investigations.",
+    whatToExpect: "A healthcare professional collects a blood sample from a vein. The laboratory measures the lipase level.",
+    preparation: "Some tests may require fasting. Follow the instructions given by the clinician or laboratory and tell them about medicines and supplements.",
+    limitations: "A raised lipase level can occur for reasons other than pancreatitis, including some kidney, gallbladder and intestinal conditions. The result is not a diagnosis by itself.",
+    sources: [{ title: "Lipase Tests", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/lipase-tests/" }],
+    relatedSlugs: ["amylase-blood-test", "liver-function-tests"]
+  },
+  {
+    slug: "amylase-blood-test",
+    title: "Amylase Test",
+    titleBn: "অ্যামাইলেজ পরীক্ষা",
+    aliases: ["serum amylase", "urine amylase", "Amy test"],
+    aliasesBn: ["সিরাম অ্যামাইলেজ", "ইউরিন অ্যামাইলেজ"],
+    bodySystems: ["digestive", "pancreas"],
+    specialties: ["Gastroenterology & Hepatology", "Medicine & Diabetology"],
+    summary: "A blood or urine test that measures amylase, an enzyme that helps digest carbohydrates.",
+    keyPoints: ["Amylase is made mainly by the pancreas and salivary glands.", "The test may use blood or urine.", "It can support assessment of selected pancreatic or salivary-gland concerns.", "Lipase may be requested as an additional test."],
+    whatItMeasures: "The test measures amylase in blood or urine. Amylase is an enzyme that helps break down carbohydrates and is produced mainly by the pancreas and salivary glands.",
+    whyOrdered: "A clinician may request amylase when assessing selected pancreatic or salivary-gland concerns or monitoring a known condition.",
+    whatToExpect: "The test uses a blood or urine sample, depending on the clinical question. The laboratory measures amylase using its validated method.",
+    preparation: "Preparation can vary. Follow the laboratory's instructions and tell the clinician about medicines and supplements; do not stop any medicine without advice.",
+    limitations: "Amylase can be affected by conditions outside the pancreas, including salivary-gland and kidney concerns. It is not specific enough to diagnose a condition on its own.",
+    sources: [{ title: "Amylase Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/amylase-test/" }],
+    relatedSlugs: ["lipase-blood-test", "liver-function-tests"]
+  },
+  {
+    slug: "lactate-blood-test",
+    title: "Lactate Blood Test",
+    titleBn: "ল্যাকটেট রক্ত পরীক্ষা",
+    aliases: ["lactic acid test", "L-lactate", "plasma lactate"],
+    aliasesBn: ["ল্যাকটিক অ্যাসিড পরীক্ষা", "এল-ল্যাকটেট"],
+    bodySystems: ["metabolic", "cardiovascular"],
+    specialties: ["Emergency Medicine", "Critical Care", "Medicine & Diabetology"],
+    summary: "A blood test that measures lactate, a substance produced during normal energy processes and in some illness states.",
+    keyPoints: ["Lactate can be measured in blood and sometimes other fluids.", "Levels can rise for many different reasons.", "The test may be used in selected urgent or hospital assessments.", "It cannot identify the cause of a raised result by itself."],
+    whatItMeasures: "The test measures lactate in blood, and in selected situations cerebrospinal fluid. Lactate is produced during normal energy metabolism and may increase in several clinical circumstances.",
+    whyOrdered: "A clinician may request lactate when assessing certain serious illnesses, changes in circulation or oxygen delivery, or selected infections and metabolic concerns.",
+    whatToExpect: "A trained healthcare professional collects a blood sample from a vein or, when clinically indicated, an artery. The sample may need prompt laboratory processing.",
+    preparation: "Preparation depends on the clinical situation. The clinician may provide instructions about recent exercise or fasting. Do not delay urgent care to prepare for a test.",
+    limitations: "A raised lactate result does not identify its cause and can be affected by exercise, medicines, sample collection and many medical conditions. It must be interpreted with other clinical findings.",
+    sources: [{ title: "Lactate Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/lactate-test/" }],
+    relatedSlugs: ["arterial-blood-gas-abg-test", "procalcitonin-blood-test"]
+  },
+  {
+    slug: "arterial-blood-gas-abg-test",
+    title: "Arterial Blood Gas (ABG) Test",
+    titleBn: "আর্টেরিয়াল ব্লাড গ্যাস (ABG) পরীক্ষা",
+    aliases: ["ABG", "arterial gas", "blood gas analysis", "PaO2", "PaCO2"],
+    aliasesBn: ["এবিজি পরীক্ষা", "রক্তের গ্যাস পরীক্ষা"],
+    bodySystems: ["respiratory", "metabolic"],
+    specialties: ["Pulmonology", "Critical Care", "Emergency Medicine"],
+    summary: "A test using arterial blood to assess oxygen, carbon dioxide and acid-base balance.",
+    keyPoints: ["ABG uses blood from an artery rather than a routine vein sample.", "It measures oxygen, carbon dioxide and acid-base information.", "It is used in selected clinical settings.", "The results reflect several body systems and need professional interpretation."],
+    whatItMeasures: "An ABG test measures oxygen and carbon dioxide in arterial blood and usually includes pH and bicarbonate information. It helps clinicians assess gas exchange and acid-base balance.",
+    whyOrdered: "A clinician may request ABG when assessing selected breathing, circulation or metabolic concerns, often in an urgent or hospital setting.",
+    whatToExpect: "A trained healthcare professional collects a small blood sample from an artery. The procedure and aftercare are explained by the clinical team.",
+    preparation: "Tell the healthcare team about oxygen support, medicines and relevant health conditions. Follow the instructions given for the specific clinical situation.",
+    limitations: "ABG results are affected by oxygen support, breathing status, timing and sample handling. They do not diagnose the cause of a problem by themselves and must be interpreted with the person's condition.",
+    sources: [{ title: "Arterial Blood Gas (ABG) Test", publisher: "MedlinePlus, U.S. National Library of Medicine", url: "https://medlineplus.gov/lab-tests/arterial-blood-gas-abg-test/" }],
+    relatedSlugs: ["spirometry-breathing-test", "pulse-oximeter", "lactate-blood-test"]
+  }
+];
+
+export const ARTICLES_BATCH9: Article[] = entries.map((entry) => ({
+  ...entry,
+  category: "medical-tests",
+  sections: [
+    { heading: "What is this test?", body: entry.whatItMeasures },
+    { heading: "Why might it be requested?", body: entry.whyOrdered },
+    { heading: "What happens during the test?", body: entry.whatToExpect },
+    { heading: "Preparation", body: entry.preparation },
+    { heading: "Understanding the limitations", body: entry.limitations }
+  ],
+  whenToSeekHelp: [
+    "Ask the clinician who requested the test or the laboratory team to explain its purpose, timing and preparation.",
+    "Discuss results with a qualified healthcare professional; do not use one test result to diagnose yourself or change treatment."
+  ],
+  author: CONTENT_AUTHOR,
+  medicalReviewer: null,
+  status: "DRAFT",
+  publishedAt: "2026-12-01",
+  updatedAt: "2026-12-01",
+  reviewedAt: null,
+  sources: entry.sources,
+  relatedSlugs: entry.relatedSlugs ?? [],
+  emergencyNote: null
+}));
