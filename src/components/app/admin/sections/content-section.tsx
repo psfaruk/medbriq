@@ -98,6 +98,9 @@ export default function ContentSection() {
   const [data, setData] = useState<ContentResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [historyKey, setHistoryKey] = useState<string | null>(null);
+  const [historyData, setHistoryData] = useState<Record<string, { workflowHistory: Array<{ from: string; to: string; action: string; actorName: string; at: string; note?: string }>; auditLogs: Array<{ action: string; actorName: string | null; createdAt: string; meta: string | null }> }>>({});
+  const [historyBusy, setHistoryBusy] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -129,6 +132,27 @@ export default function ContentSection() {
       toast({ title: "Workflow update failed", description: e instanceof Error ? e.message : "Please try again.", variant: "destructive" });
     } finally {
       setBusyKey(null);
+    }
+  }
+
+  async function toggleHistory(item: AdminContentItem) {
+    if (historyKey === item.key) {
+      setHistoryKey(null);
+      return;
+    }
+    setHistoryKey(item.key);
+    if (historyData[item.key]) return;
+    setHistoryBusy(item.key);
+    try {
+      const result = await apiGet<{ workflowHistory: Array<{ from: string; to: string; action: string; actorName: string; at: string; note?: string }>; auditLogs: Array<{ action: string; actorName: string | null; createdAt: string; meta: string | null }> }>(
+        `/api/v1/admin/content/${encodeURIComponent(item.key)}/history`
+      );
+      setHistoryData((current) => ({ ...current, [item.key]: result }));
+    } catch (reason) {
+      toast({ title: "Could not load history", description: reason instanceof Error ? reason.message : "Please try again.", variant: "destructive" });
+      setHistoryKey(null);
+    } finally {
+      setHistoryBusy(null);
     }
   }
 
@@ -326,6 +350,9 @@ export default function ContentSection() {
                             {item.status === "EDITOR_REVIEW" && (
                               <Button size="sm" variant="outline" disabled={busyKey === item.key} onClick={() => advanceWorkflow(item, "request_medical_review")}>Request medical review</Button>
                             )}
+                            <Button size="sm" variant="ghost" disabled={historyBusy === item.key} onClick={() => toggleHistory(item)}>
+                              {historyBusy === item.key ? "Loading…" : historyKey === item.key ? "Hide history" : "History"}
+                            </Button>
                           <Button
                             size="sm"
                             variant={item.served ? "outline" : "default"}
@@ -337,6 +364,16 @@ export default function ContentSection() {
                             )}
                             {item.served ? "Unpublish" : item.modulePublished ? "Publish" : "Review required"}
                           </Button>
+                          {historyKey === item.key && historyData[item.key] ? (
+                            <div className="mt-2 max-w-[360px] space-y-1 rounded-lg bg-muted/50 p-2 text-left text-[11px]">
+                              {historyData[item.key].workflowHistory.length ? historyData[item.key].workflowHistory.map((entry, index) => (
+                                <p key={`${entry.at}-${index}`}><strong>{entry.from} → {entry.to}</strong> · {entry.actorName} · {new Date(entry.at).toLocaleString()}{entry.note ? ` · ${entry.note}` : ""}</p>
+                              )) : <p className="text-muted-foreground">No editorial transitions recorded.</p>}
+                              {historyData[item.key].auditLogs.map((entry, index) => (
+                                <p key={`${entry.createdAt}-${index}`} className="text-muted-foreground">{entry.action} · {entry.actorName ?? "System"} · {new Date(entry.createdAt).toLocaleString()}</p>
+                              ))}
+                            </div>
+                          ) : null}
                           </div>
                         </TableCell>
                       </TableRow>
@@ -412,6 +449,9 @@ export default function ContentSection() {
                       {item.status === "EDITOR_REVIEW" && (
                         <Button size="sm" variant="outline" disabled={busyKey === item.key} onClick={() => advanceWorkflow(item, "request_medical_review")}>Request medical review</Button>
                       )}
+                      <Button size="sm" variant="ghost" disabled={historyBusy === item.key} onClick={() => toggleHistory(item)}>
+                        {historyBusy === item.key ? "Loading…" : historyKey === item.key ? "Hide history" : "History"}
+                      </Button>
                       <Button
                         size="sm"
                         variant={item.served ? "outline" : "default"}
@@ -425,6 +465,16 @@ export default function ContentSection() {
                         {item.served ? "Unpublish" : item.modulePublished ? "Publish" : "Review required"}
                       </Button>
                     </div>
+                    {historyKey === item.key && historyData[item.key] ? (
+                      <div className="mt-3 space-y-1 rounded-lg bg-muted/50 p-3 text-[11px]">
+                        {historyData[item.key].workflowHistory.length ? historyData[item.key].workflowHistory.map((entry, index) => (
+                          <p key={`${entry.at}-${index}`}><strong>{entry.from} → {entry.to}</strong> · {entry.actorName} · {new Date(entry.at).toLocaleString()}{entry.note ? ` · ${entry.note}` : ""}</p>
+                        )) : <p className="text-muted-foreground">No editorial transitions recorded.</p>}
+                        {historyData[item.key].auditLogs.map((entry, index) => (
+                          <p key={`${entry.createdAt}-${index}`} className="text-muted-foreground">{entry.action} · {entry.actorName ?? "System"} · {new Date(entry.createdAt).toLocaleString()}</p>
+                        ))}
+                      </div>
+                    ) : null}
                   </li>
                 );
               })}
