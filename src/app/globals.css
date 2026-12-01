@@ -294,3 +294,31 @@
     animation: none;
   }
 }
+
+
+/* Premium public-home motion: slow and restrained; reduced-motion is respected. */
+.hero-glow {
+  animation: hero-glow-drift 9s ease-in-out infinite alternate;
+}
+.hero-float {
+  animation: hero-float 6s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+@keyframes hero-glow-drift {
+  0% { opacity: .7; transform: scale(.98) translate3d(0, 0, 0); }
+  100% { opacity: 1; transform: scale(1.04) translate3d(0, -5px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow,
+  .hero-float {
+    animation: none !important;
+  }
+  .card-lift,
+  .card-lift:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}
