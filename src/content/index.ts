@@ -3,6 +3,7 @@ import { ARTICLES_BATCH1 } from "./library/articles-batch1";
 import { ARTICLES_BATCH2 } from "./library/articles-batch2";
 import { ARTICLES_BATCH3 } from "./library/articles-batch3";
 import { ARTICLES_BATCH4 } from "./library/articles-batch4";
+import { ARTICLES_BATCH5 } from "./library/articles-batch5";
 import { SYMPTOM_GUIDES as SYMPTOM_GUIDES_CORE } from "./library/symptoms";
 import { SYMPTOM_GUIDES_BATCH2 } from "./library/symptoms-batch2";
 import { EQUIPMENT_GUIDES as EQUIPMENT_GUIDES_CORE } from "./library/equipment";
@@ -32,7 +33,14 @@ import {
  */
 
 /** All library articles (core + editorial batches), single flat list. */
-const ARTICLES = [...ARTICLES_CORE, ...ARTICLES_BATCH1, ...ARTICLES_BATCH2, ...ARTICLES_BATCH3, ...ARTICLES_BATCH4];
+const ARTICLES = [
+  ...ARTICLES_CORE,
+  ...ARTICLES_BATCH1,
+  ...ARTICLES_BATCH2,
+  ...ARTICLES_BATCH3,
+  ...ARTICLES_BATCH4,
+  ...ARTICLES_BATCH5,
+];
 
 /** All published-eligible symptom guides (batches merged, samples kept out of listing). */
 const SYMPTOM_GUIDES = [...SYMPTOM_GUIDES_CORE, ...SYMPTOM_GUIDES_BATCH2];
