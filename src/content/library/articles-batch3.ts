@@ -122,7 +122,7 @@ export const ARTICLES_BATCH3: Article[] = [
     sources: [
       { title: "Magnetic Resonance Imaging (MRI)", publisher: "RadiologyInfo.org, American College of Radiology and Radiological Society of North America", url: "https://www.radiologyinfo.org/en/info/mri" }
     ],
-    relatedSlugs: ["medical-imaging"],
+    relatedSlugs: ["ultrasound-scan"],
     emergencyNote: null
   },
   {
