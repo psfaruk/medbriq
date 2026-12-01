@@ -40,11 +40,49 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const category = request.nextUrl.searchParams.get("category");
+    const params = request.nextUrl.searchParams;
+    const category = params.get("category");
+    const query = (params.get("q") ?? "").trim().toLocaleLowerCase();
+    const pageParam = params.get("page");
+    const limitParam = params.get("limit");
     const items = await publicArticles();
-    const filtered = category
-      ? items.filter((a) => a.category === category)
-      : items;
+    const filtered = items.filter((item) => {
+      if (category && item.category !== category) return false;
+      if (!query) return true;
+      return [item.title, item.titleBn ?? "", item.summary, item.category]
+        .some((value) => value.toLocaleLowerCase().includes(query));
+    });
+
+    // Backward-compatible: no page parameter keeps the legacy complete list.
+    // New clients can request bounded pages for large catalogues.
+    if (pageParam !== null || limitParam !== null) {
+      const requestedPage = Number.parseInt(pageParam ?? "1", 10);
+      const requestedLimit = Number.parseInt(limitParam ?? "24", 10);
+      const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1;
+      const limit = Number.isFinite(requestedLimit)
+        ? Math.min(60, Math.max(1, requestedLimit))
+        : 24;
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / limit));
+      const start = (page - 1) * limit;
+      return ok(
+        {
+          items: filtered.slice(start, start + limit),
+          categories: ARTICLE_CATEGORIES,
+          pagination: {
+            page,
+            limit,
+            total,
+            totalPages,
+            hasNextPage: page < totalPages,
+            hasPreviousPage: page > 1 && total > 0,
+          },
+          disclaimer: MEDICAL_DISCLAIMER,
+        },
+        { headers: publicCacheHeaders(120) }
+      );
+    }
+
     return ok(
       {
         items: filtered,
