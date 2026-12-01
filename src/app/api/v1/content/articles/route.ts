@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import { publicCacheHeaders } from "@/lib/cache";
+import { articlePageWindow } from "../_lib/pagination";
 import { ARTICLE_CATEGORIES, MEDICAL_DISCLAIMER } from "@/content";
 import {
   publicArticle,
@@ -56,30 +57,12 @@ export async function GET(request: NextRequest) {
     // Backward-compatible: no page parameter keeps the legacy complete list.
     // New clients can request bounded pages for large catalogues.
     if (pageParam !== null || limitParam !== null) {
-      const requestedPage = Number.parseInt(pageParam ?? "1", 10);
-      const requestedLimit = Number.parseInt(limitParam ?? "24", 10);
-      const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1;
-      const limit = Number.isFinite(requestedLimit)
-        ? Math.min(60, Math.max(1, requestedLimit))
-        : 24;
-      const total = filtered.length;
-      const totalPages = Math.max(1, Math.ceil(total / limit));
-      // Keep page metadata and offsets consistent when a client requests a
-      // page beyond the final result page (including an empty catalogue).
-      const normalizedPage = Math.min(page, totalPages);
-      const start = (normalizedPage - 1) * limit;
+      const window = articlePageWindow(pageParam, limitParam, filtered.length);
       return ok(
         {
-          items: filtered.slice(start, start + limit),
+          items: filtered.slice(window.start, window.end),
           categories: ARTICLE_CATEGORIES,
-          pagination: {
-            page: normalizedPage,
-            limit,
-            total,
-            totalPages,
-            hasNextPage: normalizedPage < totalPages,
-            hasPreviousPage: normalizedPage > 1 && total > 0,
-          },
+          pagination: window.pagination,
           disclaimer: MEDICAL_DISCLAIMER,
         },
         { headers: publicCacheHeaders(120) }
