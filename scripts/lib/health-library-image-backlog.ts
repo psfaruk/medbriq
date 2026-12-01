@@ -27,6 +27,7 @@ export type ImageBacklogEntry = {
   sourceStatus: "recorded" | "missing" | "invalid" | "not_applicable";
   licenseStatus: "recorded" | "missing" | "not_applicable";
   attributionStatus: "recorded" | "missing" | "not_applicable";
+  curationStatus: "asset_needed" | "metadata_needed" | "complete";
   sourceUrl: string | null;
   license: string | null;
   attribution: string | null;
@@ -63,6 +64,11 @@ export function buildImageBacklogEntry(
     sourceStatus: !hasImage ? "not_applicable" : !sourceUrl ? "missing" : validHttpsSource ? "recorded" : "invalid",
     licenseStatus: !hasImage ? "not_applicable" : recorded(entry.imageLicense) ? "recorded" : "missing",
     attributionStatus: !hasImage ? "not_applicable" : recorded(entry.imageAttribution) ? "recorded" : "missing",
+    curationStatus: !hasImage || inspectImageAsset(entry.image, publicRoot, fileExists) !== "present"
+      ? "asset_needed"
+      : (!recorded(entry.imageAlt) || !validHttpsSource || !recorded(entry.imageLicense) || !recorded(entry.imageAttribution))
+        ? "metadata_needed"
+        : "complete",
     sourceUrl: sourceUrl || null,
     license: entry.imageLicense?.trim() || null,
     attribution: entry.imageAttribution?.trim() || null,
@@ -72,6 +78,9 @@ export function buildImageBacklogEntry(
 export function summarizeImageBacklog(entries: ImageBacklogEntry[]) {
   return {
     totalRecords: entries.length,
+    recordsNeedingCuration: entries.filter((entry) => entry.curationStatus !== "complete").length,
+    assetsNeeded: entries.filter((entry) => entry.curationStatus === "asset_needed").length,
+    metadataIncomplete: entries.filter((entry) => entry.curationStatus === "metadata_needed").length,
     presentAssets: entries.filter((entry) => entry.assetState === "present").length,
     missingImageMetadata: entries.filter((entry) => entry.assetState === "missing_metadata").length,
     invalidPaths: entries.filter((entry) => entry.assetState === "invalid_path").length,
@@ -96,4 +105,21 @@ export function summarizeImageBacklogByCollection(entries: ImageBacklogEntry[]) 
       .sort(([left], [right]) => left.localeCompare(right))
       .map(([collection, items]) => [collection, summarizeImageBacklog(items)]),
   );
+}
+
+/** CSV is deliberately explicit: recorded metadata is not proof of verification. */
+export function imageBacklogToCsv(entries: ImageBacklogEntry[]): string {
+  const columns: (keyof ImageBacklogEntry)[] = [
+    "collection", "slug", "label", "labelBn", "curationStatus", "assetState",
+    "imagePath", "expectedPath", "altTextStatus", "sourceStatus", "sourceUrl",
+    "licenseStatus", "license", "attributionStatus", "attribution",
+  ];
+  const escape = (value: unknown) => {
+    const text = value == null ? "" : String(value);
+    return /[",\\r\\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  return [
+    columns.join(","),
+    ...entries.map((entry) => columns.map((column) => escape(entry[column])).join(",")),
+  ].join("\\n") + "\\n";
 }
