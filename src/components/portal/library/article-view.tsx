@@ -97,6 +97,31 @@ export default function ArticleView({ slug }: { slug: string }) {
             {article.summary}
           </p>
 
+          {article.category === "medical-tests" && (
+            <aside role="note" className="mt-5 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm leading-relaxed text-sky-950">
+              <strong className="block">About tests and scan results</strong>
+              A test result is one part of a clinical assessment. The professional
+              who requested the test should explain what the result means in context
+              and whether any follow-up is needed.
+            </aside>
+          )}
+          {article.category === "care-processes" && (
+            <aside role="note" className="mt-5 rounded-xl border border-[#13A89E]/30 bg-[#13A89E]/5 p-4 text-sm leading-relaxed text-foreground">
+              <strong className="block">Your care, your questions</strong>
+              You can ask the care team about the purpose of each step, who is
+              responsible, what choices are available, and how follow-up will work.
+              Local services and processes may differ.
+            </aside>
+          )}
+          {article.category === "medical-conditions" && (
+            <aside role="note" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+              <strong className="block">Educational information only</strong>
+              This overview cannot determine whether you have this condition.
+              A qualified healthcare professional considers individual history,
+              examination and appropriate investigations.
+            </aside>
+          )}
+
           {/* Meta row — honest review status */}
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-border py-3 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
