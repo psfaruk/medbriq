@@ -595,6 +595,11 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
         {article.summary}
       </p>
+      {article.imageAttribution && (
+        <p className="mt-1 text-[10px] text-muted-foreground">
+          Image: {article.imageAttribution}
+        </p>
+      )}
       <p className="mt-auto pt-3 text-xs font-medium text-muted-foreground">
         {t("portal.library.readTime", { minutes: article.readMinutes })}
       </p>
