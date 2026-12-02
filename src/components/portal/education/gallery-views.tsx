@@ -132,7 +132,7 @@ function CategoryChips({
 // ── Children's health gallery ─────────────────────────────────────────
 
 export function ChildrensHealthView() {
-  const { t } = useT();
+  const { t, lang } = useT();
   useTrackPageView("childrens-health");
   const [category, setCategory] = useState<string | null>(null);
   const { data, loading, error, reload } = usePortalData<GalleriesResponse>(
@@ -164,25 +164,30 @@ export function ChildrensHealthView() {
       <Breadcrumbs
         items={[
           { label: t("portal.library.title"), view: { name: "library" } },
-          { label: "Children's Health" },
+          { label: t("portal.gallery.childrensTitle") },
         ]}
       />
       <header className="mb-5">
         <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-          Children&apos;s Health <span className="text-[#0f8f87]">শিশুদের স্বাস্থ্য</span>
+          {lang === "bn" ? (
+            <>
+              {t("portal.gallery.childrensTitle")}{" "}
+              <span className="text-[#0f8f87]">Children&apos;s Health</span>
+            </>
+          ) : (
+            <>
+              Children&apos;s Health <span className="text-[#0f8f87]">{t("portal.gallery.childrensTitle")}</span>
+            </>
+          )}
         </h1>
         <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Age-by-age visuals and care moments — from newborn (0–28 days) to
-          adolescence (13–17 years) — with honest, plain-language context for
-          parents and families.
+          {t("portal.gallery.childrensSub")}
         </p>
       </header>
 
       <div className="mb-6 space-y-3">
         <EducationNotice>
-          These images and captions are general health education. They never
-          replace assessment of a real child by a qualified doctor. Any baby
-          under 3 months with fever needs hospital care immediately.
+          {t("portal.gallery.childrensNotice")}
         </EducationNotice>
         {data && <AiNotice text={data.aiIllustrationNotice} />}
       </div>
@@ -196,7 +201,7 @@ export function ChildrensHealthView() {
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
       {data && data.children.length === 0 && (
-        <EmptyState icon={<Baby className="h-6 w-6" />} title="No gallery items published yet." />
+        <EmptyState icon={<Baby className="h-6 w-6" />} title={t("portal.gallery.empty")} />
       )}
       {data && data.children.length > 0 && (
         <>
@@ -224,7 +229,7 @@ export function ChildrensHealthView() {
 // ── Family & community healthcare gallery ─────────────────────────────
 
 export function FamilyHealthView({ community }: { community?: boolean }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   useTrackPageView(community ? "community-health" : "family-health");
   const [category, setCategory] = useState<string | null>(community ? "Community health" : null);
   const { data, loading, error, reload } = usePortalData<GalleriesResponse>(
@@ -253,32 +258,43 @@ export function FamilyHealthView({ community }: { community?: boolean }) {
       <Breadcrumbs
         items={[
           { label: t("portal.library.title"), view: { name: "library" } },
-          { label: community ? "Community Health" : "Family Healthcare" },
+          { label: community ? t("portal.gallery.communityTitle") : t("portal.gallery.familyTitle") },
         ]}
       />
       <header className="mb-5">
         <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
           {community ? (
+            lang === "bn" ? (
+              <>
+                {t("portal.gallery.communityTitle")}{" "}
+                <span className="text-[#0f8f87]">Community Health</span>
+              </>
+            ) : (
+              <>
+                Community Health <span className="text-[#0f8f87]">{t("portal.gallery.communityTitle")}</span>
+              </>
+            )
+          ) : lang === "bn" ? (
             <>
-              Community Health <span className="text-[#0f8f87]">কমিউনিটি স্বাস্থ্যসেবা</span>
+              {t("portal.gallery.familyTitle")}{" "}
+              <span className="text-[#0f8f87]">Family Healthcare</span>
             </>
           ) : (
             <>
-              Family Healthcare <span className="text-[#0f8f87]">পরিবারের স্বাস্থ্যশিক্ষা</span>
+              Family Healthcare <span className="text-[#0f8f87]">{t("portal.gallery.familyTitle")}</span>
             </>
           )}
         </h1>
         <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground sm:text-base">
           {community
-            ? "Rural clinics, outreach visits, health camps and mobile services — how care reaches communities across Bangladesh."
-            : "Family, community and accessible-care education: respectful visuals with honest captions — because good care is everyone's right, regardless of income."}
+            ? t("portal.gallery.communitySub")
+            : t("portal.gallery.familySub")}
         </p>
       </header>
 
       <div className="mb-6 space-y-3">
         <EducationNotice>
-          These visuals support general health education. They show respectful,
-          dignified care — never pity, and never real patients.
+          {t("portal.gallery.familyNotice")}
         </EducationNotice>
         {data && <AiNotice text={data.aiIllustrationNotice} />}
       </div>
@@ -292,7 +308,7 @@ export function FamilyHealthView({ community }: { community?: boolean }) {
       )}
       {error && !data && <ErrorState message={error} onRetry={reload} />}
       {data && data.family.length === 0 && (
-        <EmptyState icon={<Users className="h-6 w-6" />} title="No gallery items published yet." />
+        <EmptyState icon={<Users className="h-6 w-6" />} title={t("portal.gallery.empty")} />
       )}
       {data && data.family.length > 0 && (
         <>

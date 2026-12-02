@@ -45,7 +45,7 @@ export default function DoctorDirectoryView({
 }: {
   initial?: Extract<PortalView, { name: "doctors" }>;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   useTrackPageView("doctors");
   const setPortalView = useAppStore((s) => s.setPortalView);
   const preloaded = getPreloadedBoot();
@@ -199,7 +199,7 @@ export default function DoctorDirectoryView({
           {/* Division → District cascade (nationwide: all 8 divisions) */}
           <div>
             <Label htmlFor="doctor-division" className="sr-only">
-              Division
+              {t("geo.division")}
             </Label>
             <Select
               value={division}
@@ -213,10 +213,12 @@ export default function DoctorDirectoryView({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All divisions</SelectItem>
+                <SelectItem value="all">{t("geo.allDivisions")}</SelectItem>
                 {divisions.map((d) => (
                   <SelectItem key={d.name} value={d.name}>
-                    {d.name} Division
+                    {t("geo.divisionSuffix", {
+                      name: lang === "bn" && d.nameBn ? d.nameBn : d.name,
+                    })}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -225,7 +227,7 @@ export default function DoctorDirectoryView({
 
           <div>
             <Label htmlFor="doctor-district" className="sr-only">
-              District
+              {t("geo.district")}
             </Label>
             <Select
               value={district}
@@ -240,11 +242,13 @@ export default function DoctorDirectoryView({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">
-                  {division === "all" ? "All districts" : "All districts in division"}
+                  {division === "all"
+                    ? t("geo.allDistricts")
+                    : t("geo.allDistrictsInDivision")}
                 </SelectItem>
                 {districtOptions.map((d) => (
                   <SelectItem key={d.name} value={d.name}>
-                    {d.name}
+                    {lang === "bn" && d.nameBn ? d.nameBn : d.name}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -341,18 +345,20 @@ export default function DoctorDirectoryView({
           icon={<Search className="h-6 w-6" />}
           title={
             locationFiltered
-              ? "No verified listings match this location yet"
-              : "No doctors match your filters"
+              ? t("portal.doctor.noResultsLocation")
+              : t("search.noResults")
           }
           hint={
             locationFiltered
-              ? `We only show real, registered listings — and there are currently none matching ${[
-                  district !== "all" ? district : "",
-                  division !== "all" ? `${division} Division` : "",
-                ]
-                  .filter(Boolean)
-                  .join(", ")}. Try a broader search, or request a new listing.`
-              : "Try clearing the filters or searching a different name, specialty or location."
+              ? t("portal.doctor.noResultsLocationHint", {
+                  place: [
+                    district !== "all" ? district : "",
+                    division !== "all" ? `${division} ${t("geo.division")}` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(", "),
+                })
+              : t("search.noResultsHint")
           }
           action={
             <div className="flex flex-wrap justify-center gap-2">
@@ -365,7 +371,7 @@ export default function DoctorDirectoryView({
                     setPage(1);
                   }}
                 >
-                  Search all of {division} Division
+                  {t("geo.searchAllDivision", { name: division })}
                 </Button>
               )}
               {locationFiltered && (

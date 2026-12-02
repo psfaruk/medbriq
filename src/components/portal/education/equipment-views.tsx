@@ -32,6 +32,7 @@ type ListResponse = {
     name: string;
     nameBn: string | null;
     summary: string;
+    summaryBn?: string | null;
     icon: string;
     category: string | null;
     image: string | null;
@@ -190,7 +191,7 @@ export function EquipmentHomeView() {
                     {lang === "bn" && e.nameBn ? e.nameBn : e.name}
                   </span>
                   <span className="line-clamp-2 block text-xs leading-relaxed text-muted-foreground">
-                    {e.summary}
+                    {lang === "bn" && e.summaryBn ? e.summaryBn : e.summary}
                   </span>
                   {e.imageAttribution && (
                     <span className="mt-1 text-[10px] text-muted-foreground">
@@ -302,7 +303,7 @@ Educational visual — AI-generated illustration, not a product endorsement
               </div>
             </div>
           </div>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{guide.summary}</p>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">{lang === "bn" && guide.summaryBn ? guide.summaryBn : guide.summary}</p>
 
           <div className="mt-5">
             <EducationNotice />

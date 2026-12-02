@@ -6,7 +6,8 @@ import { CONTENT_AUTHOR, type EquipmentGuide } from "../types";
  * product recommendations or clinical decision rules. Medical review pending.
  */
 type Seed = {
-  slug: string; name: string; nameBn: string; summary: string; category:
+  slug: string; name: string; nameBn: string; summary: string;
+  summaryBn?: string | null; category:
     | "Monitoring and Basic Equipment"
     | "Diagnostic and Imaging Equipment"
     | "Treatment and Life-Support Equipment";
@@ -44,6 +45,7 @@ const seeds: Seed[] = [
     name: "Peak Flow Meter",
     nameBn: "পিক ফ্লো মিটার",
     summary: "A small handheld respiratory device that measures how quickly air can be breathed out of the lungs.",
+    summaryBn: "হাতের তালুতে ধরার মতো ছোট যন্ত্র, যা মাপে ফুসফুস থেকে কত দ্রুত বাতাস বের করা যায়।",
     category: "Monitoring and Basic Equipment",
     aliases: ["peak expiratory flow meter", "PEF meter", "peak flow machine"],
     aliasesBn: ["পিক এক্সপিরেটরি ফ্লো মিটার", "শ্বাসের গতি মাপার যন্ত্র"],
@@ -73,6 +75,7 @@ const seeds: Seed[] = [
     name: "Electrocardiogram (ECG) Machine",
     nameBn: "ইসিজি মেশিন",
     summary: "A diagnostic machine that records the heart's electrical activity through sensors placed on the skin.",
+    summaryBn: "চামড়ায় লাগানো সেন্সরের মাধ্যমে হৃদপিণ্ডের বিদ্যুৎ-কার্যকলাপ রেকর্ড করা রোগনির্ণয়ের যন্ত্র।",
     category: "Diagnostic and Imaging Equipment",
     aliases: ["EKG machine", "electrocardiograph", "ECG recorder"],
     aliasesBn: ["ইকেজি মেশিন", "ইলেক্ট্রোকার্ডিওগ্রাফ"],
@@ -102,6 +105,7 @@ const seeds: Seed[] = [
     name: "Ultrasound Scanner",
     nameBn: "আল্ট্রাসাউন্ড মেশিন",
     summary: "An imaging system that uses sound waves to create pictures of organs, tissues and, in some examinations, blood flow.",
+    summaryBn: "শব্দতরঙ্গের সাহায্যে অঙ্গ-প্রত্যঙ্গ ও টিস্যুর ছবি তৈরি করা ইমেজিং ব্যবস্থা — কিছু পরীক্ষায় রক্তপ্রবাহও দেখা যায়।",
     category: "Diagnostic and Imaging Equipment",
     aliases: ["sonography machine", "sonogram machine", "ultrasonography scanner"],
     aliasesBn: ["আল্ট্রাসনোগ্রাম মেশিন", "সনোগ্রাফি মেশিন"],
@@ -128,6 +132,7 @@ const seeds: Seed[] = [
     name: "Mammography System",
     nameBn: "ম্যামোগ্রাফি মেশিন",
     summary: "A specialised X-ray imaging system designed to create images of breast tissue.",
+    summaryBn: "স্তন (ব্রেস্ট) টিস্যুর ছবি তোলার জন্যই তৈরি বিশেষ ধরনের এক্স-রে ইমেজিং ব্যবস্থা।",
     category: "Diagnostic and Imaging Equipment",
     aliases: ["mammography machine", "mammogram unit", "digital mammography system"],
     aliasesBn: ["ম্যামোগ্রাম মেশিন", "স্তনের এক্স-রে যন্ত্র"],
@@ -157,6 +162,7 @@ const seeds: Seed[] = [
     name: "Otoscope",
     nameBn: "অটোস্কোপ",
     summary: "A handheld examination instrument that uses light and magnification to help a clinician view the outer ear canal and eardrum.",
+    summaryBn: "হাতে ধরে ব্যবহারযোগ্য পরীক্ষার যন্ত্র, যা আলো ও বড় করে দেখার সুবিধায় ডাক্তারকে কানের নালি ও কানের পর্দা পরীক্ষা করতে সাহায্য করে।",
     category: "Diagnostic and Imaging Equipment",
     aliases: ["auriscope", "ear examination scope", "video otoscope"],
     aliasesBn: ["কানের পরীক্ষা করার যন্ত্র", "অরিকোস্কোপ"],
@@ -186,6 +192,7 @@ const seeds: Seed[] = [
     name: "Medical X-ray Machine",
     nameBn: "মেডিকেল এক্স-রে মেশিন",
     summary: "An imaging device that uses X-rays to create pictures of selected internal structures, especially bones and the chest.",
+    summaryBn: "এক্স-রে ব্যবহার করে শরীরের ভেতরের নির্দিষ্ট কিছু অংশের ছবি তোলা যন্ত্র — বিশেষ করে হাড় ও বুকের ছবি তোলায় ব্যবহৃত।",
     category: "Diagnostic and Imaging Equipment",
     aliases: ["radiography machine", "X-ray unit", "radiographic system"],
     aliasesBn: ["এক্সরে যন্ত্র", "রেডিওগ্রাফি মেশিন"],
@@ -212,6 +219,7 @@ const seeds: Seed[] = [
     name: "Mechanical Ventilator",
     nameBn: "মেকানিক্যাল ভেন্টিলেটর",
     summary: "A life-support device that supports or takes over breathing for people who cannot breathe adequately on their own.",
+    summaryBn: "নিজে নিজে যথেষ্ট শ্বাস নিতে না পারা মানুষের শ্বাস-প্রশ্বাসে সহায়তা করে বা পুরোপুরি নিজে নেওয়া জীবনরক্ষাকারী যন্ত্র।",
     category: "Treatment and Life-Support Equipment",
     aliases: ["ventilator", "breathing support machine", "mechanical breathing support"],
     aliasesBn: ["ভেন্টিলেটর মেশিন", "শ্বাস-প্রশ্বাস সহায়ক যন্ত্র"],
@@ -238,6 +246,7 @@ const seeds: Seed[] = [
     name: "Hemodialysis Machine",
     nameBn: "হেমোডায়ালাইসিস মেশিন",
     summary: "A specialised treatment system that moves blood through a filter to remove selected waste products and excess fluid when kidney function is severely reduced.",
+    summaryBn: "কিডনির কার্যক্ষমতা মারাত্মকভাবে কমে গেলে রক্ত ফিল্টারের মধ্য দিয়ে পাঠিয়ে নির্দিষ্ট বর্জ্য ও অতিরিক্ত তরল দূর করা বিশেষ চিকিৎসা-ব্যবস্থা।",
     category: "Treatment and Life-Support Equipment",
     aliases: ["dialysis machine", "haemodialysis system", "renal dialysis equipment"],
     aliasesBn: ["ডায়ালাইসিস মেশিন", "কিডনি ডায়ালাইসিস যন্ত্র"],
@@ -267,6 +276,7 @@ const seeds: Seed[] = [
     name: "Clinical Defibrillator",
     nameBn: "ক্লিনিক্যাল ডিফিব্রিলেটর",
     summary: "A medical device used by trained responders to deliver a controlled electrical shock for certain life-threatening heart rhythms.",
+    summaryBn: "প্রশিক্ষিত চিকিৎসাকর্মীদের ব্যবহারের যন্ত্র, যা কিছু প্রাণঘাতী হৃদছন্দের ক্ষেত্রে নিয়ন্ত্রিত বৈদ্যুতিক শক দেওয়ার জন্য ব্যবহৃত হয়।",
     category: "Treatment and Life-Support Equipment",
     aliases: ["defibrillator", "cardiac defibrillator", "AED"],
     aliasesBn: ["ডিফিব্রিলেটর", "হার্ট শক মেশিন"],
@@ -293,6 +303,7 @@ const seeds: Seed[] = [
     name: "Nebulizer",
     nameBn: "নেবুলাইজার",
     summary: "A device that converts a prescribed liquid medicine into a mist for inhalation in selected respiratory-care situations.",
+    summaryBn: "ডাক্তারের পরামর্শে দেওয়া তরল ওষুধ কুয়াশায় পরিণত করে শ্বাসের সঙ্গে নেওয়ার যন্ত্র — নির্দিষ্ট কিছু শ্বাসকষ্টজনিত চিকিৎসায় ব্যবহৃত।",
     category: "Treatment and Life-Support Equipment",
     aliases: ["nebuliser", "nebulization device", "medicine mist machine"],
     aliasesBn: ["নেবুলাইজার মেশিন", "ওষুধের বাষ্প দেওয়ার যন্ত্র"],

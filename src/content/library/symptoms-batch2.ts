@@ -33,6 +33,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "মাথা ঘোরা কী এবং কখন চিন্তা করা দরকার",
     summary:
       "Dizziness — feeling faint, off-balance or that things are spinning — has many everyday causes, but some need prompt medical attention.",
+    summaryBn: "মাথা ঘোরা মানে মাথা হালকা লাগা, ভারসাম্য নষ্ট হওয়া বা চারপাশ ঘুরছে এমন অনুভূতি — এর অনেক সাধারণ কারণ থাকলেও কিছু ক্ষেত্রে দ্রুত চিকিৎসা দরকার হয়।",
     category: "General Symptoms",
     whatItMeans:
       "Dizziness is a disturbed sense of balance or space. It may feel like light-headedness, unsteadiness, or a spinning sensation (vertigo). It arises from the balance organs of the inner ear, blood pressure changes, blood sugar dips, dehydration, medicines, or less commonly from the brain itself.",
@@ -78,6 +79,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "দীর্ঘস্থায়ী ক্লান্তি কী এবং কী করা উচিত",
     summary:
       "Everyone gets tired, but fatigue that lasts weeks despite rest has causes worth exploring with a doctor — from common deficiencies to thyroid, sleep and mental-health conditions.",
+    summaryBn: "সবাই ক্লান্ত হয়, কিন্তু বিশ্রাম নিয়েও কয়েক সপ্তাহ ধরে ক্লান্তি কাটছে না সেটা নিয়ে ডাক্তারের সাথে কারণ খুঁজে দেখা জরুরি — পুষ্টির ঘাটতি থেকে শুরু করে থাইরয়েড, ঘুম ও মানসিক স্বাস্থ্যের সমস্যা পর্যন্ত কারণ হতে পারে।",
     category: "General Symptoms",
     whatItMeans:
       "Fatigue is tiredness that is not relieved by normal rest and that interferes with daily life. It is a symptom, not a disease itself — the body signalling that something is out of balance, physically or mentally.",
@@ -122,6 +124,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "শারীরিক দুর্বলতা কী এবং কী করা উচিত",
     summary:
       "Weakness means reduced strength — a limb or the whole body not doing what it should. One-sided or sudden weakness is an emergency; general weakness usually has treatable causes.",
+    summaryBn: "দুর্বলতা মানে শক্তি কমে যাওয়া — হাত-পা বা পুরো শরীর যা করা উচিত তা করতে না পারা। শরীরের এক পাশে বা হঠাৎ দুর্বলতা দেখা দিলে তা জরুরি অবস্থা; আর সাধারণ দুর্বলতার কারণ প্রায়ই চিকিৎসাযোগ্য হয়।",
     category: "General Symptoms",
     whatItMeans:
       "True weakness is a loss of muscle strength — difficulty lifting, gripping, walking or standing that you did not have before. It is different from tiredness, which improves with rest. Weakness can come from muscles, nerves, the brain, blood, or general illness.",
@@ -166,6 +169,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "অকারণে ওজন কমে যাওয়া কী এবং কী করা উচিত",
     summary:
       "Losing weight without trying sounds like good luck to some — but losing 5% or more of body weight over 6–12 months without dieting deserves a medical check.",
+    summaryBn: "চেষ্টা না করেই ওজন কমে যাওয়া অনেকের কাছে ভালো ভাগ্য মনে হয় — কিন্তু ডায়েট না করেও ৬–১২ মাসে শরীরের ওজনের ৫% বা তার বেশি কমে গেলে ডাক্তার দেখিয়ে পরীক্ষা করানো উচিত।",
     category: "General Symptoms",
     whatItMeans:
       "Unexplained weight loss means a noticeable drop in weight without changes in diet or activity. It happens when the body burns more than it takes in — because of illness, poor absorption, increased metabolism, or reduced appetite.",
@@ -209,6 +213,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "ক্ষুধামন্দা কী এবং কী করা উচিত",
     summary:
       "Not feeling hungry for a few days usually passes. Appetite loss that lasts longer — especially with weight loss — deserves a check-up.",
+    summaryBn: "কয়েক দিন খিদে না থাকা সাধারণত কেটে যায়। কিন্তু দীর্ঘদিন ধরে ক্ষুধামন্দা থাকলে — বিশেষত ওজন কমার সাথে — ডাক্তার দেখানো উচিত।",
     category: "General Symptoms",
     whatItMeans:
       "Appetite loss (anorexia) is reduced desire to eat. Short episodes come with fever, stress or stomach upsets. Persistent loss of appetite affects nutrition and energy and can signal an underlying condition.",
@@ -252,6 +257,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "ঘুমের সমস্যা কী এবং কী করা উচিত",
     summary:
       "Trouble falling asleep, staying asleep, or waking unrefreshed is very common. Most cases improve with simple habits; some signal conditions like sleep apnoea or depression.",
+    summaryBn: "ঘুমাতে যেতে সমস্যা, ঘুম ভেঙে যাওয়া, বা ঘুমিয়ে উঠেও সতেজ না লাগা — খুবই সাধারণ সমস্যা। সাধারণ অভ্যাস বদলে বেশির ভাগ ক্ষেত্রে উন্নতি হয়; তবে কিছু ক্ষেত্রে এটি স্লিপ অ্যাপনিয়া বা বিষণ্নতার মতো সমস্যার লক্ষণ হতে পারে।",
     category: "General Symptoms",
     whatItMeans:
       "Sleep problems include difficulty falling asleep, frequent waking, early waking, or poor-quality sleep that leaves you tired. Adults generally need 7–9 hours; children need more.",
@@ -295,6 +301,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "পানিশূন্যতার লক্ষণ ও করণীয়",
     summary:
       "The body loses water through heat, fever, vomiting and diarrhoea. Recognising dehydration early — and knowing the danger signs — matters especially for babies, children and the elderly.",
+    summaryBn: "গরম, জ্বর, বমি ও পাতলা পায়খানায় শরীর পানি হারায়। পানিশূন্যতা (ডিহাইড্রেশন) শিগগির ধরা পড়া এবং বিপদের লক্ষণ চেনা জরুরি — বিশেষ করে শিশু ও বয়স্ক মানুষের জন্য।",
     category: "General Symptoms",
     whatItMeans:
       "Dehydration happens when the body loses more fluid than it takes in. Early signs are thirst, dry mouth and dark urine. As it worsens: dizziness, weakness, reduced urination, sunken eyes and, in babies, a sunken fontanelle and no tears when crying.",
@@ -337,6 +344,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "শরীর ফুলে যাওয়া কী এবং কী করা উচিত",
     summary:
       "Puffiness of the feet, legs, face or abdomen can come from standing too long — or from kidney, heart or liver conditions. New or one-sided swelling needs checking.",
+    summaryBn: "পা, পায়ের গোড়া, মুখ বা পেট ফুলে যাওয়ার কারণ দীর্ঘ সময় দাঁড়িয়ে থাকাও হতে পারে — আবার কিডনি, হৃদযন্ত্র বা লিভারের সমস্যাও হতে পারে। নতুন বা শরীরের এক পাশে ফোলা দেখা দিলে পরীক্ষা করানো জরুরি।",
     category: "General Symptoms",
     whatItMeans:
       "Swelling (oedema) is fluid collecting in the body's tissues. It is normal after long standing or in late pregnancy, but it can also signal that the kidneys, heart or liver are struggling, or that a vein or lymphatic channel is blocked.",
@@ -381,6 +389,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "শ্বাসকষ্ট কী এবং কখন জরুরি সাহায্য দরকার",
     summary:
       "Breathlessness — feeling unable to get enough air — ranges from harmless fitness limits to emergency conditions. Sudden or severe breathlessness is always an emergency.",
+    summaryBn: "দম নিতে কষ্ট — এর কারণ নিরীহ শারীরিক সক্ষমতার সীমা থেকে শুরু করে জরুরি অবস্থা পর্যন্ত হতে পারে। হঠাৎ বা তীব্রভাবে দম বন্ধ হয়ে গেলে সেটি সবসময়ই জরুরি অবস্থা।",
     category: "Respiratory and Heart Symptoms",
     whatItMeans:
       "Shortness of breath (dyspnoea) is the sensation of working hard to breathe or not getting enough air. It may appear with exertion, at rest, lying flat, or suddenly. Causes span the lungs, heart, blood and metabolism.",
@@ -427,6 +436,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "বুক ধড়ফড় করা কী এবং কী করা উচিত",
     summary:
       "A racing, thumping or fluttering heartbeat is often stress, caffeine or tiredness — but palpitations with fainting or chest pain need urgent attention.",
+    summaryBn: "হৃদস্পন্দন দ্রুত চলা, মোচড় দেওয়া বা কেঁপে ওঠার অনুভূতির কারণ প্রায়ই মানসিক চাপ, ক্যাফেইন বা ক্লান্তি — তবে হৃদস্পন্দনের সাথে অজ্ঞান হয়ে যাওয়া বা বুকে ব্যথা হলে দ্রুত চিকিৎসা নেওয়া জরুরি।",
     category: "Respiratory and Heart Symptoms",
     whatItMeans:
       "Palpitations are an awareness of your own heartbeat — fast, forceful, skipping or fluttering. They often occur with anxiety, but can also come from rhythm disturbances, thyroid overactivity, anaemia, fever or dehydration.",
@@ -470,6 +480,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "শ্বাসের সাথে শব্দ (হুইজিং) কী এবং কী করা উচিত",
     summary:
       "A whistling sound while breathing out usually points to narrowed airways — most often asthma. Wheeze that is severe, sudden or worsening needs prompt medical care.",
+    summaryBn: "নিঃশ্বাস ফেলার সময় শিসের মতো শব্দ হওয়া মানে সাধারণত শ্বাসনালি সরু হয়ে যাওয়া — বেশির ভাগ ক্ষেত্রে হাঁপানি (অ্যাজমা)। শিস শব্দ তীব্র হলে, হঠাৎ শুরু হলে বা ক্রমে বাড়লে দ্রুত চিকিৎসা নেওয়া জরুরি।",
     category: "Respiratory and Heart Symptoms",
     whatItMeans:
       "Wheezing is a high-pitched whistling sound, usually when breathing out, produced by air squeezing through narrowed airways. It is a classic sign of asthma but also occurs in chest infections and COPD.",
@@ -513,6 +524,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "গলা ব্যথা কী এবং কখন চিন্তা করা দরকার",
     summary:
       "Most sore throats are viral and settle within a week. Throat pain lasting longer — or with high fever, drooling or breathing difficulty — needs medical review.",
+    summaryBn: "বেশির ভাগ গলা ব্যথা ভাইরাসজনিত এবং এক সপ্তাহের মধ্যে সেরে যায়। এর চেয়ে দীর্ঘ সময় গলা ব্যথা থাকলে — বা সাথে অনেক জ্বর, নিঃশ্বাসের সাথে লালা পড়া বা দম নিতে কষ্ট হলে — ডাক্তার দেখানো দরকার।",
     category: "Respiratory and Heart Symptoms",
     whatItMeans:
       "A sore throat is pain, scratchiness or difficulty swallowing. It is usually part of a viral cold. Bacterial infection (such as strep throat), dry air, pollution, smoking and acid reflux also cause throat pain.",
@@ -556,6 +568,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "বমি বমি ভাব ও বমি কী এবং কী করা উচিত",
     summary:
       "Vomiting usually settles within a day. The main risks are dehydration and missing serious causes. Certain warning signs mean going to hospital rather than waiting.",
+    summaryBn: "বমি সাধারণত এক দিনের মধ্যে থেমে যায়। মূল ঝুঁকি হলো পানিশূন্যতা এবং গুরুতর কোনো কারণ অজানা থেকে যাওয়া। নির্দিষ্ট কিছু বিপদের লক্ষণ দেখা দিলে অপেক্ষা না করে হাসপাতালে যাওয়া উচিত।",
     category: "Digestive Symptoms",
     whatItMeans:
       "Nausea is the feeling of needing to vomit; vomiting is the forceful emptying of the stomach. Common triggers are gut infections, food poisoning, migraines, pregnancy and medicines.",
@@ -601,6 +614,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "ডায়রিয়া কী এবং কী করা উচিত",
     summary:
       "Loose, watery stools most often come from contaminated food or water and settle in a few days. The key treatment is fluids; the key danger — especially for children — is dehydration.",
+    summaryBn: "পাতলা ও পানিভাত পায়খানার সাধারণত কারণ দূষিত খাবার বা পানি, আর কয়েক দিনেই তা সেরে যায়। মূল চিকিৎসা হলো তরল জাতীয় খাবার ও পানি; মূল বিপদ হলো পানিশূন্যতা — বিশেষ করে শিশুদের জন্য।",
     category: "Digestive Symptoms",
     whatItMeans:
       "Diarrhea means passing loose or watery stools, usually three or more times a day. Most cases are infections that the body clears in 1–3 days. Persistent diarrhea (over 2 weeks) has other causes and needs review.",
@@ -644,6 +658,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "কোষ্ঠকাঠিন্য কী এবং কী করা উচিত",
     summary:
       "Going less often, hard stools or straining is usually about fibre, fluids and routine. A sudden change in bowel habit — especially over age 50 — deserves a doctor's review.",
+    summaryBn: "পায়খানা কম হওয়া, শক্ত পায়খানা হওয়া বা চাপ দিয়ে করতে হওয়া — সাধারণত এটা আঁশজাতীয় খাবার, পানি ও দৈনন্দিন অভ্যাসের ব্যাপার। পায়খানার ধারা হঠাৎ বদলে গেলে — বিশেষত বয়স ৫০-এর ওপরে হলে — ডাক্তার দেখানো উচিত।",
     category: "Digestive Symptoms",
     whatItMeans:
       "Constipation means infrequent bowel movements or difficult passage of hard stool — for many people, fewer than three times a week. Diet, fluid intake, activity, medicines and ignoring the urge all contribute.",
@@ -688,6 +703,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "বুক জ্বালাপোড়া কী এবং কী করা উচিত",
     summary:
       "A burning feeling behind the breastbone after meals or lying down is usually acid reflux. Lifestyle changes help most cases — but some symptoms need a doctor's review.",
+    summaryBn: "খাওয়ার পর বা শুয়ে পড়লে বুকের হাড়ের পেছনে জ্বালাপোড়ার অনুভূতি সাধারণত অ্যাসিড রিফ্লাক্স। জীবনযাত্রায় পরিবর্তন আনলে বেশির ভাগ ক্ষেত্রে উপকার মেলে — তবে কিছু লক্ষণে ডাক্তার দেখানো দরকার।",
     category: "Digestive Symptoms",
     whatItMeans:
       "Heartburn is a burning discomfort rising from the upper stomach toward the chest, sometimes with a sour taste in the mouth. It happens when stomach acid moves up into the food pipe.",
@@ -731,6 +747,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "চুলকানি কী এবং কী করা উচিত",
     summary:
       "Itchy skin is often dryness, allergy or insects — but widespread, persistent or night-worsening itch can signal liver, kidney, thyroid or blood conditions.",
+    summaryBn: "চুলকানির সাধারণ কারণ ত্বক শুকিয়ে যাওয়া, অ্যালার্জি বা পোকামাকড় — কিন্তু শরীরের বিস্তৃত, দীর্ঘস্থায়ী বা রাতে বেড়ে যাওয়া চুলকানি লিভার, কিডনি, থাইরয়েড বা রক্তের সমস্যার লক্ষণ হতে পারে।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Itching (pruritus) is the urge to scratch. The skin, nerves or the whole body can drive it. Scratching brings short relief but worsens the itch cycle and can break the skin.",
@@ -773,6 +790,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "পিঠ ব্যথা কী এবং কী করা উচিত",
     summary:
       "Most back pain is muscular and improves in days to weeks with movement and simple care. Certain signs — weakness, numbness or pain after injury — need prompt attention.",
+    summaryBn: "বেশির ভাগ কোমর বা পিঠের ব্যথা পেশিজনিত এবং চলাফেরা ও সাধারণ যত্নে কয়েক দিন থেকে কয়েক সপ্তাহে ভালো হয়ে যায়। তবে দুর্বলতা, অসাড়তা বা আঘাতের পরে শুরু হওয়া ব্যথা — এমন নির্দিষ্ট লক্ষণ দেখা দিলে দ্রুত চিকিৎসা দরকার।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Back pain ranges from a muscle ache after lifting to disc, joint or nerve-related pain. 'Non-specific' back pain — most cases — comes from muscles and joints and improves without special tests.",
@@ -817,6 +835,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "ঝাপসা দেখা কী এবং কী করা উচিত",
     summary:
       "Blurry vision may simply mean you need glasses — or it may signal diabetes, eye pressure, or a neurological problem. Sudden loss of vision is an emergency.",
+    summaryBn: "দৃষ্টি ঝাপসা হওয়ার সহজ কারণ হতে পারে চশমার দরকার হওয়া — অথবা এটি ডায়াবেটিস, চোখের চাপ বা স্নায়ুজনিত সমস্যার লক্ষণও হতে পারে। হঠাৎ দেখতে না পাওয়া মানে জরুরি অবস্থা।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Blurred vision is a loss of sharpness — edges look fuzzy or details are hard to make out. It can affect one or both eyes, come on gradually or suddenly, and can originate in the eye itself, in uncontrolled blood sugar, or rarely in the brain.",
@@ -862,6 +881,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "শ্রবণশক্তির সমস্যা কী এবং কী করা উচিত",
     summary:
       "Muffled hearing, ringing or ear blockage is often wax or infection. Sudden hearing loss, however, is a medical emergency needing treatment within days.",
+    summaryBn: "কান বন্ধ লাগা, কানে ভনভন শব্দ বা কান ভারী লাগার কারণ প্রায়ই কানের ময়লা বা সংক্রমণ। তবে হঠাৎ শ্রবণশক্তি কমে গেলে সেটি জরুরি চিকিৎসা দরকার এমন অবস্থা — কয়েক দিনের মধ্যেই চিকিৎসা শুরু করা জরুরি।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Hearing problems include reduced hearing, muffled sound, ringing (tinnitus) or a blocked-ear feeling. Causes range from ear wax and infections to noise damage and age-related nerve loss.",
@@ -906,6 +926,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "প্রস্রাবে জ্বালাপোড়া কী এবং কী করা উচিত",
     summary:
       "Burning or pain while passing urine most often means a urinary infection — simple to treat, but risky in pregnancy and men, and certain signs need urgent care.",
+    summaryBn: "প্রস্রাবের সময় জ্বালা বা ব্যথা বেশির ভাগ ক্ষেত্রে প্রস্রাবের সংক্রমণ বোঝায় — চিকিৎসা সহজ, কিন্তু গর্ভাবস্থায় ও পুরুষদের ক্ষেত্রে ঝুঁকি বেশি; আর নির্দিষ্ট কিছু লক্ষণ দেখা দিলে জরুরি চিকিৎসা নেওয়া দরকার।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Painful urination (dysuria) is burning, stinging or discomfort while passing urine, usually in the tube that carries urine out. It is most commonly caused by bacterial infection of the bladder or urethra.",
@@ -951,6 +972,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "অস্বাভাবিক রক্তক্ষরণ কী এবং কী করা উচিত",
     summary:
       "Bleeding that is heavy, does not stop, or appears without injury always needs explanation. Some cases are emergencies; all persistent cases need a doctor's review.",
+    summaryBn: "ভারী রক্তক্ষরণ, থামছে না এমন রক্তপাত বা আঘাত ছাড়াই রক্ত পড়ার কারণ সবসময় খুঁজে বের করা দরকার। কিছু ক্ষেত্রে এটি জরুরি অবস্থা; আর দীর্ঘস্থায়ী হলে সব ক্ষেত্রেই ডাক্তার দেখানো উচিত।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Unusual bleeding includes bleeding not caused by an obvious injury, bleeding that will not stop, blood in stool, urine or vomit, bruising without cause, or much heavier periods than usual. Causes range from treatable local problems to blood-clotting disorders.",
@@ -996,6 +1018,7 @@ export const SYMPTOM_GUIDES_BATCH2: SymptomGuide[] = [
     titleBn: "অসাড়তা ও ঝিনঝিন কী এবং কী করা উচিত",
     summary:
       "Pins and needles after sitting cross-legged is normal. Numbness that persists, spreads, or comes with weakness needs medical review — and sudden one-sided numbness is an emergency.",
+    summaryBn: "পা গুটিয়ে দীর্ঘ সময় বসে থাকার পর অবশ ভাব বা ঝিনঝিন করা স্বাভাবিক। কিন্তু অসাড়তা দীর্ঘ সময় থাকলে, ছড়িয়ে পড়লে বা সাথে দুর্বলতা থাকলে ডাক্তার দেখানো দরকার — আর শরীরের এক পাশে হঠাৎ অসাড়তা এলে সেটি জরুরি অবস্থা।",
     category: "Other Important Symptoms",
     whatItMeans:
       "Numbness is reduced or lost sensation; tingling is a pins-and-needles feeling. Both mean nerves are irritated, compressed, or affected by disease — anywhere from the spine and limbs to the brain.",

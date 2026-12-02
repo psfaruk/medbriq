@@ -175,6 +175,7 @@ export function ViewAllLink({ view, label }: { view: PortalView; label: string }
 // ── Breadcrumbs ───────────────────────────────────────────────────────
 
 export function Breadcrumbs({ items }: { items: { label: string; view?: PortalView }[] }) {
+  const { t } = useT();
   return (
     <nav aria-label="Breadcrumb" className="mb-5">
       <ol className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
@@ -183,7 +184,7 @@ export function Breadcrumbs({ items }: { items: { label: string; view?: PortalVi
             view={{ name: "home" }}
             className="rounded px-1 py-0.5 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
           >
-            Home
+            {t("portal.breadcrumb.home")}
           </PortalLink>
         </li>
         {items.map((item, i) => (

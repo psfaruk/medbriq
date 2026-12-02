@@ -12,7 +12,7 @@ type TestEntry = {
   imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
-  bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
+  bodySystems: string[]; specialties: string[]; summary: string; summaryBn?: string | null; keyPoints: string[]; keyPointsBn?: string[] | null;
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
   limitations: string; sources: ContentSource[]; relatedSlugs?: string[];
 };
@@ -34,6 +34,7 @@ const entries: TestEntry[] = [
     bodySystems: ["metabolic", "renal"],
     specialties: ["Medicine & Diabetology", "Nephrology"],
     summary: "A group of blood measurements that provides information about fluid balance, metabolism and kidney-related chemistry.",
+    summaryBn: "রক্তের কয়েকটি পরিমাপের সমষ্টি, যা শরীরের পানির ভারসাম্য, বিপাকক্রিয়া ও কিডনি-সংক্রান্ত রাসায়নিক অবস্থার তথ্য দেয়।",
     keyPoints: ["A BMP is a group of measurements, not one single substance.", "It commonly includes glucose, electrolytes, calcium, BUN and creatinine.", "The panel may be used for general assessment or monitoring.", "An abnormal result usually needs interpretation with other findings."],
     whatItMeasures: "A basic metabolic panel commonly measures eight substances: glucose, calcium, sodium, potassium, chloride, carbon dioxide (often reported as bicarbonate), blood urea nitrogen and creatinine. Together, these provide information about several aspects of the body's chemistry.",
     whyOrdered: "A clinician may request a BMP during a general assessment, when reviewing kidney function or fluid and electrolyte balance, or when monitoring selected health conditions and treatments.",
@@ -59,6 +60,7 @@ const entries: TestEntry[] = [
     bodySystems: ["metabolic", "renal", "liver"],
     specialties: ["Medicine & Diabetology", "Nephrology", "Gastroenterology & Hepatology"],
     summary: "A group of blood tests that provides information about glucose, electrolytes, proteins and selected liver- and kidney-related measurements.",
+    summaryBn: "রক্তপরীক্ষার একটি সমষ্টি, যা গ্লুকোজ, ইলেকট্রোলাইট, প্রোটিন এবং লিভার ও কিডনি-সংক্রান্ত কিছু পরিমাপের তথ্য দেয়।",
     keyPoints: ["A CMP combines several blood measurements.", "It includes the core measurements found in a BMP plus additional proteins and liver enzymes.", "The panel can support general assessment and monitoring.", "The combined pattern is interpreted by a healthcare professional."],
     whatItMeasures: "A CMP commonly measures 14 substances, including glucose, electrolytes, calcium, BUN, creatinine, albumin, total protein, bilirubin and selected liver enzymes. The exact report and laboratory method may vary.",
     whyOrdered: "A clinician may request a CMP as part of a general health assessment or to review several aspects of body chemistry, including kidney and liver-related measurements.",
@@ -84,6 +86,7 @@ const entries: TestEntry[] = [
     bodySystems: ["renal", "metabolic"],
     specialties: ["Nephrology", "Medicine & Diabetology"],
     summary: "A blood test that measures urea nitrogen, a waste product carried in the blood and removed by the kidneys.",
+    summaryBn: "একটি রক্তপরীক্ষা, যা ইউরিয়া নাইট্রোজেনের মাত্রা মাপে — রক্তে বহন করা এই বর্জ্য পদার্থ কিডনি শরীর থেকে বের করে দেয়।",
     keyPoints: ["BUN measures urea nitrogen in blood.", "It is often considered with creatinine and estimated kidney filtration.", "Hydration, diet, medicines and other factors can affect the result.", "BUN alone does not diagnose kidney disease."],
     whatItMeasures: "The test measures the amount of urea nitrogen in blood. Urea is produced when the body breaks down protein and is normally removed from the bloodstream by the kidneys.",
     whyOrdered: "A clinician may request BUN as part of a kidney assessment, a metabolic panel or monitoring of selected conditions.",
@@ -109,6 +112,7 @@ const entries: TestEntry[] = [
     bodySystems: ["metabolic", "bone"],
     specialties: ["Medicine & Diabetology", "Endocrinology", "Nephrology"],
     summary: "A blood test that measures calcium, a mineral needed for normal nerve, muscle and other body functions.",
+    summaryBn: "একটি রক্তপরীক্ষা, যা ক্যালসিয়ামের মাত্রা মাপে — স্নায়ু, পেশি ও শরীরের অন্যান্য স্বাভাবিক কাজের জন্য দরকারি একটি খনিজ।",
     keyPoints: ["The test may measure total or ionized calcium.", "Blood calcium is only a small part of the body's total calcium.", "Albumin and other factors can affect total calcium measurements.", "Results need to be interpreted with the reason for testing and other findings."],
     whatItMeasures: "A calcium blood test measures the amount of calcium in blood. Depending on the order, it may measure total calcium or ionized (free) calcium.",
     whyOrdered: "A clinician may request calcium testing as part of a general or metabolic panel, or when assessing selected bone, kidney, parathyroid or other health concerns.",
@@ -134,6 +138,7 @@ const entries: TestEntry[] = [
     bodySystems: ["metabolic", "renal"],
     specialties: ["Medicine & Diabetology", "Nephrology"],
     summary: "A blood test that measures magnesium, an electrolyte involved in normal muscle, nerve and heart function.",
+    summaryBn: "একটি রক্তপরীক্ষা, যা ম্যাগনেসিয়ামের মাত্রা মাপে — পেশি, স্নায়ু ও হৃদপিণ্ডের স্বাভাবিক কাজের সঙ্গে জড়িত একটি ইলেকট্রোলাইট।",
     keyPoints: ["Magnesium is an electrolyte.", "The blood level represents only a small part of the body's magnesium stores.", "Kidney and intestinal function can affect magnesium levels.", "A normal blood result does not always reflect total body stores."],
     whatItMeasures: "The test measures magnesium in blood. Magnesium is an electrolyte that supports normal muscle and nerve activity and contributes to many body processes.",
     whyOrdered: "A clinician may request the test when assessing possible electrolyte imbalance, selected digestive or kidney concerns, or monitoring a condition or treatment that can affect magnesium.",
@@ -159,6 +164,7 @@ const entries: TestEntry[] = [
     bodySystems: ["renal", "metabolic", "musculoskeletal"],
     specialties: ["Rheumatology", "Nephrology", "Medicine & Diabetology"],
     summary: "A blood or urine test that measures uric acid, a waste product processed by the kidneys.",
+    summaryBn: "রক্ত বা প্রস্রাব পরীক্ষা, যা ইউরিক অ্যাসিডের মাত্রা মাপে — কিডনি এই বর্জ্য পদার্থ প্রক্রিয়া করে বের করে দেয়।",
     keyPoints: ["Uric acid can be measured in blood or urine.", "The test may be used in selected gout or kidney-stone assessments.", "Not everyone with a raised level has gout or another illness.", "Results are interpreted with symptoms and sometimes other tests."],
     whatItMeasures: "The test measures uric acid in blood or urine. Uric acid forms when the body breaks down purines and is normally filtered and removed through the kidneys.",
     whyOrdered: "A clinician may request testing when assessing possible gout, selected kidney-stone concerns or monitoring certain medical treatments.",
@@ -184,6 +190,7 @@ const entries: TestEntry[] = [
     bodySystems: ["digestive", "pancreas"],
     specialties: ["Gastroenterology & Hepatology", "Medicine & Diabetology"],
     summary: "A blood test that measures lipase, an enzyme involved in digestion and commonly assessed in selected pancreatic concerns.",
+    summaryBn: "একটি রক্তপরীক্ষা, যা লাইপেজের মাত্রা মাপে — হজমে সহায়ক এই এনজাইমটি অগ্ন্যাশয়-সংক্রান্ত নির্দিষ্ট কিছু সমস্যা যাচাইয়ে দেখা হয়।",
     keyPoints: ["Lipase is an enzyme made mainly by the pancreas.", "The test measures lipase in blood.", "It may be requested when a pancreatic condition is being assessed.", "Other conditions and medicines can also affect the result."],
     whatItMeasures: "The test measures lipase in blood. Lipase is an enzyme that helps digest fats and is produced mainly by the pancreas.",
     whyOrdered: "A clinician may request lipase testing when assessing possible pancreatic inflammation or another pancreatic concern. It may be considered with symptoms, examination and other investigations.",
@@ -209,6 +216,7 @@ const entries: TestEntry[] = [
     bodySystems: ["digestive", "pancreas"],
     specialties: ["Gastroenterology & Hepatology", "Medicine & Diabetology"],
     summary: "A blood or urine test that measures amylase, an enzyme that helps digest carbohydrates.",
+    summaryBn: "রক্ত বা প্রস্রাব পরীক্ষা, যা অ্যামাইলেজের মাত্রা মাপে — কার্বোহাইড্রেট হজমে সহায়ক একটি এনজাইম।",
     keyPoints: ["Amylase is made mainly by the pancreas and salivary glands.", "The test may use blood or urine.", "It can support assessment of selected pancreatic or salivary-gland concerns.", "Lipase may be requested as an additional test."],
     whatItMeasures: "The test measures amylase in blood or urine. Amylase is an enzyme that helps break down carbohydrates and is produced mainly by the pancreas and salivary glands.",
     whyOrdered: "A clinician may request amylase when assessing selected pancreatic or salivary-gland concerns or monitoring a known condition.",
@@ -234,6 +242,7 @@ const entries: TestEntry[] = [
     bodySystems: ["metabolic", "cardiovascular"],
     specialties: ["Emergency Medicine", "Critical Care", "Medicine & Diabetology"],
     summary: "A blood test that measures lactate, a substance produced during normal energy processes and in some illness states.",
+    summaryBn: "একটি রক্তপরীক্ষা, যা ল্যাকটেটের মাত্রা মাপে — শরীরের স্বাভাবিক শক্তি-উৎপাদন প্রক্রিয়ায় এবং কিছু অসুস্থ অবস্থায় তৈরি হয় এমন একটি উপাদান।",
     keyPoints: ["Lactate can be measured in blood and sometimes other fluids.", "Levels can rise for many different reasons.", "The test may be used in selected urgent or hospital assessments.", "It cannot identify the cause of a raised result by itself."],
     whatItMeasures: "The test measures lactate in blood, and in selected situations cerebrospinal fluid. Lactate is produced during normal energy metabolism and may increase in several clinical circumstances.",
     whyOrdered: "A clinician may request lactate when assessing certain serious illnesses, changes in circulation or oxygen delivery, or selected infections and metabolic concerns.",
@@ -259,6 +268,7 @@ const entries: TestEntry[] = [
     bodySystems: ["respiratory", "metabolic"],
     specialties: ["Pulmonology", "Critical Care", "Emergency Medicine"],
     summary: "A test using arterial blood to assess oxygen, carbon dioxide and acid-base balance.",
+    summaryBn: "ধমনীর (আর্টারি) রক্ত দিয়ে করা একটি পরীক্ষা, যা অক্সিজেন, কার্বন ডাই-অক্সাইড ও অ্যাসিড-বেস ভারসাম্য যাচাই করে।",
     keyPoints: ["ABG uses blood from an artery rather than a routine vein sample.", "It measures oxygen, carbon dioxide and acid-base information.", "It is used in selected clinical settings.", "The results reflect several body systems and need professional interpretation."],
     whatItMeasures: "An ABG test measures oxygen and carbon dioxide in arterial blood and usually includes pH and bicarbonate information. It helps clinicians assess gas exchange and acid-base balance.",
     whyOrdered: "A clinician may request ABG when assessing selected breathing, circulation or metabolic concerns, often in an urgent or hospital setting.",

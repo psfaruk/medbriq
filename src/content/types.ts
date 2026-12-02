@@ -117,6 +117,9 @@ export type Article = {
   title: string;
   titleBn: string | null;
   summary: string;
+  /** Bengali translation of the summary (machine-translated, review pending).
+   *  Rendered only when the UI language is bn; falls back to `summary`. */
+  summaryBn?: string | null;
   /** Optional record-specific local illustration; falls back to category artwork when absent. */
   image?: string | null;
   /** Descriptive alternative text for a record-specific illustration. */
@@ -144,6 +147,8 @@ export type Article = {
   specialties?: string[];
   /** 3-6 takeaway bullets shown in a highlighted box. */
   keyPoints: string[];
+  /** Bengali key-point bullets (same length as keyPoints when present). */
+  keyPointsBn?: string[] | null;
   sections: ArticleSection[];
   /** Signs that professional assessment may be appropriate (non-alarming). */
   whenToSeekHelp: string[];
@@ -165,6 +170,8 @@ export type SymptomGuide = {
   title: string;
   titleBn: string | null;
   summary: string;
+  /** Bengali translation of the summary (machine-translated, review pending). */
+  summaryBn?: string | null;
   /** Broad educational grouping shown as filter chips (optional). */
   category?: SymptomCategory;
   /** Search synonyms and navigation facets; descriptive, not diagnostic. */
@@ -210,6 +217,8 @@ export type EquipmentGuide = {
   name: string;
   nameBn: string | null;
   summary: string;
+  /** Bengali translation of the summary (machine-translated, review pending). */
+  summaryBn?: string | null;
   /** Broad educational grouping shown as filter chips (optional). */
   category?: EquipmentCategory;
   /** Search synonyms and navigation facets; descriptive, not diagnostic. */

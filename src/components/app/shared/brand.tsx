@@ -1,5 +1,8 @@
 "use client";
 
+import { useAppStore } from "@/lib/app-state";
+import { translate } from "@/lib/i18n";
+
 /**
  * Find Medi Doctor brand marks — a clean medical cross + pulse motif in the
  * platform blue (#1769AA), teal accent (#13A89E).
@@ -42,13 +45,15 @@ export function BrandWordmark({
   className?: string;
   showSuffix?: boolean;
 }) {
+  // Screen-reader tagline follows the active UI language.
+  const lang = useAppStore((s) => s.lang);
   return (
     <span className={`min-w-0 truncate font-bold tracking-tight ${className}`}>
       <span className="text-secondary">Find </span>
       <span className="text-primary">Medi </span>
       <span className="text-foreground">Doctor</span>
       {showSuffix ? (
-        <span className="sr-only"> — find and book verified doctors</span>
+        <span className="sr-only"> — {translate(lang, "app.tagline")}</span>
       ) : null}
     </span>
   );

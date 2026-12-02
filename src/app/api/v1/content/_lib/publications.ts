@@ -112,6 +112,7 @@ export type ArticleSummaryDto = {
   title: string;
   titleBn: string | null;
   summary: string;
+  summaryBn: string | null;
   category: string;
   image: string | null;
   imageAlt: string | null;
@@ -133,6 +134,7 @@ export type SymptomSummaryDto = {
   title: string;
   titleBn: string | null;
   summary: string;
+  summaryBn: string | null;
   category: string | null;
   aliases: string[];
   aliasesBn: string[];
@@ -150,6 +152,7 @@ export type EquipmentSummaryDto = {
   name: string;
   nameBn: string | null;
   summary: string;
+  summaryBn: string | null;
   icon: string;
   category: string | null;
   aliases: string[];
@@ -176,6 +179,7 @@ export async function publicArticles(): Promise<ArticleSummaryDto[]> {
     title: a.title,
     titleBn: a.titleBn,
     summary: a.summary,
+    summaryBn: a.summaryBn ?? null,
     category: a.category,
     ...publicImageFields(a),
     aliases: a.aliases ?? [],
@@ -210,6 +214,7 @@ export async function publicSymptomSummaries(): Promise<SymptomSummaryDto[]> {
     title: s.title,
     titleBn: s.titleBn,
     summary: s.summary,
+    summaryBn: s.summaryBn ?? null,
     category: s.category ?? null,
     aliases: s.aliases ?? [],
     aliasesBn: s.aliasesBn ?? [],
@@ -238,6 +243,7 @@ export async function publicEquipmentSummaries(): Promise<EquipmentSummaryDto[]>
     name: e.name,
     nameBn: e.nameBn,
     summary: e.summary,
+    summaryBn: e.summaryBn ?? null,
     icon: e.icon,
     category: e.category ?? null,
     aliases: e.aliases ?? [],

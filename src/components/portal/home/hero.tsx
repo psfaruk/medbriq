@@ -53,7 +53,7 @@ type Meta = {
 };
 
 export function PortalHero() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const setPortalView = useAppStore((s) => s.setPortalView);
   useTrackPageView("home");
 
@@ -203,33 +203,33 @@ export function PortalHero() {
                 <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                   <Select value={division} onValueChange={(v) => { setDivision(v); setDistrict("all"); }}>
                     <SelectTrigger
-                      aria-label="Division"
+                      aria-label={t("geo.division")}
                       className="h-11 w-full sm:w-[184px]"
                     >
                       <MapPin className="mr-1 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All Bangladesh</SelectItem>
+                      <SelectItem value="all">{t("geo.allBangladesh")}</SelectItem>
                       {divisions.map((d) => (
                         <SelectItem key={d.name} value={d.name}>
-                          {d.name}
+                          {lang === "bn" && d.nameBn ? d.nameBn : d.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
                   <Select value={district} onValueChange={setDistrict} disabled={division === "all"}>
                     <SelectTrigger
-                      aria-label="District"
+                      aria-label={t("geo.district")}
                       className="h-11 w-full sm:w-[150px]"
                     >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All districts</SelectItem>
+                      <SelectItem value="all">{t("geo.allDistricts")}</SelectItem>
                       {districtOptions.map((d) => (
                         <SelectItem key={d.name} value={d.name}>
-                          {d.name}
+                          {lang === "bn" && d.nameBn ? d.nameBn : d.name}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -252,7 +252,7 @@ export function PortalHero() {
                   className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-border bg-white shadow-lg"
                 >
                   {suggestions!.doctors.length > 0 && (
-                    <SuggestionGroup label="Doctors">
+                    <SuggestionGroup label={t("portal.suggest.doctors")}>
                       {suggestions!.doctors.map((d) => (
                         <SuggestionRow
                           key={d.slug}
@@ -268,7 +268,7 @@ export function PortalHero() {
                     </SuggestionGroup>
                   )}
                   {suggestions!.hospitals.length > 0 && (
-                    <SuggestionGroup label="Hospitals">
+                    <SuggestionGroup label={t("portal.suggest.hospitals")}>
                       {suggestions!.hospitals.map((h) => (
                         <SuggestionRow
                           key={h.slug}
@@ -283,7 +283,7 @@ export function PortalHero() {
                     </SuggestionGroup>
                   )}
                   {suggestions!.specialties.length > 0 && (
-                    <SuggestionGroup label="Specialties">
+                    <SuggestionGroup label={t("portal.suggest.specialties")}>
                       {suggestions!.specialties.map((s) => (
                         <SuggestionRow
                           key={s.slug}
@@ -317,7 +317,7 @@ export function PortalHero() {
           </div>
 
           {/* Real platform stats */}
-          <dl className="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-border/80 pt-6" aria-label="Platform statistics">
+          <dl className="mt-9 grid max-w-xl grid-cols-3 gap-4 border-t border-border/80 pt-6" aria-label={t("portal.hero.statsLabel")}>
             <Stat
               value={stats ? String(stats.verifiedDoctors) : "—"}
               label={t("portal.hero.statVerified")}

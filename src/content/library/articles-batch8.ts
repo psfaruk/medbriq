@@ -12,7 +12,7 @@ type TestEntry = {
   imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
-  bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
+  bodySystems: string[]; specialties: string[]; summary: string; summaryBn?: string | null; keyPoints: string[]; keyPointsBn?: string[] | null;
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
   limitations: string; sources: ContentSource[]; relatedSlugs?: string[];
 };
@@ -34,6 +34,7 @@ const entries: TestEntry[] = [
     bodySystems: ["bone", "metabolic"],
     specialties: ["Medicine & Diabetology", "Endocrinology"],
     summary: "An overview of a blood test that measures a form of vitamin D commonly used to assess vitamin D status.",
+    summaryBn: "ভিটামিন ডি-র অবস্থা জানতে সাধারণত যে রূপটি মাপা হয় — সেই রক্ত পরীক্ষার পরিচিতি।",
     keyPoints: ["Most routine vitamin D testing measures 25-hydroxyvitamin D.", "The test may be requested for selected bone or health concerns.", "Routine testing is not recommended for everyone.", "Results need interpretation with health history and other findings."],
     whatItMeasures: "Most vitamin D blood tests measure 25-hydroxyvitamin D (25(OH)D), a form that reflects vitamin D from different sources. A different test measures active vitamin D and is used for selected clinical questions.",
     whyOrdered: "A clinician may request the test when a bone or other health condition could be related to low vitamin D, or when a specific medical question requires it. It is not a universal screening test for everyone.",
@@ -59,6 +60,7 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "nervous-system", "metabolic"],
     specialties: ["Medicine & Diabetology", "Haematology", "Neurology"],
     summary: "A guide to tests that measure one or more B vitamins in blood or urine.",
+    summaryBn: "রক্ত বা প্রস্রাবে এক বা একাধিক বি ভিটামিন মাপার পরীক্ষার নির্দেশিকা।",
     keyPoints: ["There are several different B vitamins and tests.", "B12 and folate are often assessed together for selected blood concerns.", "The sample may be blood or urine, depending on the test.", "Results and reference ranges vary by vitamin and laboratory."],
     whatItMeasures: "Vitamin B testing can measure one or more B vitamins in blood or urine. The selected test may include B12, folate or another B vitamin, depending on the clinical question.",
     whyOrdered: "A clinician may request testing when symptoms, diet, absorption concerns or other health information suggest that a vitamin level should be checked. A test may also be used as part of an assessment of selected types of anaemia.",
@@ -84,6 +86,7 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "genetic"],
     specialties: ["Haematology", "Paediatrics", "Medicine & Diabetology"],
     summary: "A blood test that measures an enzyme in red blood cells and can help identify inherited G6PD deficiency.",
+    summaryBn: "লোহিত কণিকার একটি এনজাইম মাপার রক্ত পরীক্ষা — বংশগত G6PD ঘাটতি শনাক্ত করতে সাহায্য করে।",
     keyPoints: ["G6PD is an enzyme that helps red blood cells function.", "The test measures G6PD activity in a blood sample.", "The test may be requested for selected symptoms or family-history concerns.", "Timing and clinical context can affect interpretation."],
     whatItMeasures: "The test measures glucose-6-phosphate dehydrogenase (G6PD), an enzyme that helps protect red blood cells. Low enzyme activity can be associated with an inherited G6PD deficiency.",
     whyOrdered: "A clinician may request the test when assessing possible G6PD deficiency, certain blood-related findings or a relevant family history. It may also be considered in selected newborn assessments.",
@@ -109,6 +112,7 @@ const entries: TestEntry[] = [
     bodySystems: ["digestive", "infectious"],
     specialties: ["Gastroenterology", "Medicine & Diabetology"],
     summary: "An overview of breath, stool, blood and selected tissue tests used to look for H. pylori.",
+    summaryBn: "H. pylori খোঁজার নিঃশ্বাস, মল, রক্ত ও নির্দিষ্ট কিছু টিস্যু পরীক্ষার পরিচিতি।",
     keyPoints: ["H. pylori tests use different sample types and methods.", "Breath and stool tests are commonly used.", "Some medicines can affect test results and preparation instructions.", "A blood antibody result may not distinguish current from past infection."],
     whatItMeasures: "Depending on the method, testing may detect H. pylori antigens, genetic material or antibodies, or identify the organism in a tissue sample. Breath and stool tests are commonly used for selected clinical questions.",
     whyOrdered: "A clinician may request H. pylori testing when investigating certain persistent upper-digestive symptoms or checking whether a previously identified infection has cleared.",
@@ -134,6 +138,7 @@ const entries: TestEntry[] = [
     bodySystems: ["digestive", "infectious"],
     specialties: ["Gastroenterology", "Microbiology", "Infectious Disease"],
     summary: "A laboratory examination of a stool sample for intestinal parasites and their eggs.",
+    summaryBn: "মলের নমুনায় অন্ত্রের পরজীবী ও তাদের ডিম পরীক্ষা করার একটি ল্যাব পরীক্ষা।",
     keyPoints: ["The test looks for selected intestinal parasites and eggs.", "A stool sample is examined in a laboratory.", "More than one sample may sometimes be requested.", "A negative result does not always exclude infection."],
     whatItMeasures: "The laboratory examines a stool sample, often using microscopy, to look for intestinal parasites and their eggs. The exact methods depend on the suspected organism and laboratory.",
     whyOrdered: "A clinician may request O&P testing when symptoms or exposure history raise concern about an intestinal parasite. It may be considered with other stool tests.",
@@ -159,6 +164,7 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "infectious"],
     specialties: ["Infectious Disease", "Haematology", "Medicine & Diabetology"],
     summary: "An overview of blood tests used by healthcare teams to look for malaria parasites.",
+    summaryBn: "ম্যালেরিয়ার পরজীবী খোঁজার রক্ত পরীক্ষাগুলোর পরিচিতি, যা স্বাস্থ্যসেবা দল ব্যবহার করে।",
     keyPoints: ["Malaria testing uses a blood sample.", "Microscopy and rapid diagnostic tests are common methods.", "A rapid test may not identify every detail needed for clinical care.", "A negative result may not exclude malaria in every circumstance."],
     whatItMeasures: "Malaria tests look for malaria parasites or parasite-related proteins in blood. Common methods include examining a blood film under a microscope and using a rapid diagnostic test.",
     whyOrdered: "A clinician may request malaria testing when symptoms and exposure history make malaria a possibility. The decision depends on the person's location, travel and clinical assessment.",
@@ -187,6 +193,7 @@ const entries: TestEntry[] = [
     bodySystems: ["infectious", "immune"],
     specialties: ["Infectious Disease", "Medicine & Diabetology", "Paediatrics"],
     summary: "An introduction to blood tests that detect dengue virus material or the body's antibody response.",
+    summaryBn: "ডেঙ্গু ভাইরাসের উপাদান বা শরীরের অ্যান্টিবডি সাড়া শনাক্ত করার রক্ত পরীক্ষার পরিচিতি।",
     keyPoints: ["Different dengue tests are useful at different stages of illness.", "Molecular and NS1 antigen tests may be used early.", "Antibody tests become more useful later in the illness.", "A negative early test does not always rule out dengue."],
     whatItMeasures: "Dengue testing may look for viral genetic material using a molecular test, the NS1 antigen, or antibodies such as IgM. The selected test depends partly on the time since symptoms began.",
     whyOrdered: "A clinician may request dengue testing when symptoms and local exposure make dengue a possibility. Test selection and timing are based on clinical assessment and local guidance.",
@@ -215,6 +222,7 @@ const entries: TestEntry[] = [
     bodySystems: ["respiratory", "infectious", "immune"],
     specialties: ["Pulmonology", "Infectious Disease", "Medicine & Diabetology"],
     summary: "An overview of blood and skin tests used to identify TB infection and why further assessment may be needed.",
+    summaryBn: "টিবি সংক্রমণ শনাক্ত করার রক্ত ও চামড়ার পরীক্ষার পরিচিতি — আর কেন আরও মূল্যায়ন দরকার হতে পারে।",
     keyPoints: ["TB infection screening can use a blood test or a skin test.", "A positive screening test does not by itself distinguish inactive infection from active TB disease.", "Further assessment may include imaging or sputum tests.", "BCG vaccination can affect interpretation of a skin test."],
     whatItMeasures: "TB blood tests (IGRAs) measure an immune response to TB-related proteins. A TB skin test measures the skin response to a small amount of testing material placed under the skin by a healthcare professional.",
     whyOrdered: "Testing may be considered after exposure, with selected symptoms or risk factors, or as part of a health assessment. The clinician selects the method based on age, vaccination history and local guidance.",
@@ -243,6 +251,7 @@ const entries: TestEntry[] = [
     bodySystems: ["digestive", "immune"],
     specialties: ["Gastroenterology", "Paediatrics"],
     summary: "A stool test that measures a protein associated with inflammation in the intestines.",
+    summaryBn: "অন্ত্রের প্রদাহের সঙ্গে সম্পর্কিত একটি প্রোটিন মাপার মল পরীক্ষা।",
     keyPoints: ["The test measures calprotectin in stool.", "It can help assess intestinal inflammation.", "It may help distinguish inflammatory bowel disease from non-inflammatory conditions.", "It cannot identify the exact cause of inflammation by itself."],
     whatItMeasures: "The test measures calprotectin, a protein released by certain white blood cells. Higher amounts in stool can be associated with inflammation in the intestines.",
     whyOrdered: "A clinician may request the test when assessing persistent or recurring digestive symptoms or monitoring a known inflammatory bowel condition. It may be used with other stool tests.",
@@ -268,6 +277,7 @@ const entries: TestEntry[] = [
     bodySystems: ["immune", "infectious"],
     specialties: ["Critical Care", "Infectious Disease", "Medicine & Diabetology"],
     summary: "A blood test that measures procalcitonin and may support assessment of a serious systemic infection.",
+    summaryBn: "একটি রক্তপরীক্ষা, যা প্রোক্যালসিটোনিন নামের একটি উপাদানের মাত্রা মাপে এবং শরীরব্যাপী ছড়িয়ে পড়া কোনো গুরুতর সংক্রমণ যাচাইয়ে সহায়তা করতে পারে।",
     keyPoints: ["Procalcitonin is usually present at low levels in blood.", "Levels may rise with serious bacterial infection.", "The test is mainly used in selected hospital assessments.", "It cannot identify the organism or replace clinical assessment."],
     whatItMeasures: "The test measures procalcitonin, a protein that can increase in the bloodstream during some serious bacterial infections. It is one of several pieces of information used in clinical assessment.",
     whyOrdered: "A clinician may request the test when assessing a seriously ill person for a systemic infection or monitoring a selected hospital-care pathway.",

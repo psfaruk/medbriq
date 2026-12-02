@@ -67,7 +67,7 @@ export async function GET(request: NextRequest) {
       if (category && item.category !== category) return false;
       if (!query) return true;
       return matchesSearchTerms([
-        item.title, item.titleBn ?? "", item.summary, item.category,
+        item.title, item.titleBn ?? "", item.summary, item.summaryBn ?? "", item.category,
         ...item.aliases, ...item.aliasesBn, ...item.bodySystems, ...item.specialties,
       ], query);
     });

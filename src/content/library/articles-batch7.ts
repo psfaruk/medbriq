@@ -15,7 +15,7 @@ type TestEntry = {
   imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
-  bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
+  bodySystems: string[]; specialties: string[]; summary: string; summaryBn?: string | null; keyPoints: string[]; keyPointsBn?: string[] | null;
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
   limitations: string; sources: ContentSource[]; relatedSlugs?: string[];
 };
@@ -37,11 +37,18 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "liver"],
     specialties: ["Haematology", "Medicine & Diabetology"],
     summary: "An overview of a blood test that measures clotting time and reports a standardised INR value when appropriate.",
+    summaryBn: "রক্ত জমাট বাঁধার সময় মাপার একটি পরীক্ষার পরিচিতি — প্রয়োজনে তাতে একটি প্রমিত INR মানও জানানো হয়।",
     keyPoints: [
       "PT measures how long a blood sample takes to form a clot.",
       "INR helps compare results between laboratories and methods.",
       "The test may be used for selected clotting concerns or medicine monitoring.",
       "Results must be interpreted by the clinician with the person's medical context."
+    ],
+    keyPointsBn: [
+      "PT মাপে রক্তের নমুনা জমাট বাঁধতে কত সময় নেয়।",
+      "INR বিভিন্ন ল্যাব ও পদ্ধতির ফলাফল তুলনা করতে সাহায্য করে।",
+      "নির্দিষ্ট কিছু রক্ত জমাট-সংক্রান্ত সমস্যা বা ওষুধের মাত্রা নজরে রাখতে এটি ব্যবহৃত হতে পারে।",
+      "ফলাফলের ব্যাখ্যা চিকিৎসকই দেবেন, রোগীর চিকিৎসা-প্রেক্ষাপট মিলিয়ে।",
     ],
     whatItMeasures: "Prothrombin time measures the time required for a sample of blood to clot through one part of the clotting process. An international normalized ratio (INR) standardises the result so clinicians can compare measurements made by different laboratories.",
     whyOrdered: "A clinician may request PT/INR when investigating unusual bleeding or clotting, assessing selected liver-related concerns, preparing for some procedures, or monitoring certain anticoagulant medicines. The reason and testing schedule are determined by the treating team.",
@@ -67,11 +74,18 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "cardiovascular"],
     specialties: ["Haematology", "Cardiology", "Emergency Medicine"],
     summary: "A guide to a blood test that measures a fragment produced when the body breaks down a blood clot.",
+    summaryBn: "শরীর রক্তের জমাট ভাঙলে যে খণ্ড তৈরি হয়, তা মাপার রক্ত পরীক্ষার নির্দেশিকা।",
     keyPoints: [
       "D-dimer is a fragment associated with the breakdown of blood clots.",
       "A result may help clinicians assess a possible clot in the right clinical context.",
       "A raised result is not proof of a blood clot.",
       "Other tests and clinical assessment may be needed."
+    ],
+    keyPointsBn: [
+      "ডি-ডাইমার রক্তের জমাট ভাঙার সঙ্গে সম্পর্কিত একটি খণ্ড।",
+      "সঠিক চিকিৎসা প্রেক্ষাপটে ফলাফল রক্তের জমাটের সম্ভাবনা মূল্যায়নে চিকিৎসকদের সাহায্য করতে পারে।",
+      "মান বেড়ে যাওয়াই রক্তের জমাটের প্রমাণ নয়।",
+      "অন্য পরীক্ষা ও মূল্যায়ন দরকার হতে পারে।",
     ],
     whatItMeasures: "The test measures D-dimer, a protein fragment released as the body breaks down a clot. The result is interpreted alongside symptoms, medical history and the reason for testing.",
     whyOrdered: "A clinician may request D-dimer when assessing whether certain blood-clotting conditions are likely. It is not a general screening test and is used within a clinical assessment pathway.",
@@ -97,11 +111,18 @@ const entries: TestEntry[] = [
     bodySystems: ["cardiovascular"],
     specialties: ["Cardiology", "Emergency Medicine"],
     summary: "An explanation of a blood test that measures a protein released when heart muscle cells are injured.",
+    summaryBn: "হৃদপেশির কোষ ক্ষতিগ্রস্ত হলে যে প্রোটিন রক্তে ছড়ায়, তা মাপার রক্ত পরীক্ষার ব্যাখ্যা।",
     keyPoints: [
       "Troponin is a protein found in heart muscle cells.",
       "Blood levels can rise when heart muscle is injured.",
       "Clinicians may repeat the test to understand how levels change over time.",
       "A raised result needs interpretation and does not by itself identify the cause."
+    ],
+    keyPointsBn: [
+      "ট্রোপোনিন হৃদপেশির কোষে থাকা একটি প্রোটিন।",
+      "হৃদপেশি ক্ষতিগ্রস্ত হলে রক্তে এর মাত্রা বাড়তে পারে।",
+      "মাত্রা সময়ের সঙ্গে কীভাবে বদলাচ্ছে তা বোঝার জন্য চিকিৎসকরা পরীক্ষাটি আবার করাতে পারেন।",
+      "মান বেড়ে গেলে তার ব্যাখ্যা দরকার — একা এটি কারণ শনাক্ত করে না।",
     ],
     whatItMeasures: "The test measures cardiac troponin in a blood sample. When heart muscle cells are injured, troponin can enter the bloodstream. Different laboratories use different assays and reference limits.",
     whyOrdered: "Troponin is commonly used as part of an urgent assessment when a clinician is concerned about possible heart muscle injury, including a possible heart attack. It may be measured more than once because timing matters.",
@@ -127,11 +148,18 @@ const entries: TestEntry[] = [
     bodySystems: ["cardiovascular"],
     specialties: ["Cardiology", "Medicine & Diabetology"],
     summary: "A patient-friendly introduction to blood tests that measure proteins associated with strain on the heart.",
+    summaryBn: "হৃদযন্ত্রের ওপর চাপের সঙ্গে সম্পর্কিত প্রোটিন মাপার রক্ত পরীক্ষাগুলোর সহজ পরিচিতি।",
     keyPoints: [
       "BNP and NT-proBNP are proteins measured in blood.",
       "Levels may rise when the heart is under increased strain.",
       "The tests can support assessment of possible heart failure in people with symptoms.",
       "Age, kidney function and other conditions can affect results."
+    ],
+    keyPointsBn: [
+      "BNP ও NT-proBNP হলো রক্তে মাপা প্রোটিন।",
+      "হৃদযন্ত্রের ওপর চাপ বাড়লে এর মাত্রা বাড়তে পারে।",
+      "উপসর্গ থাকা মানুষের সম্ভাব্য হার্ট ফেলিওর মূল্যায়নে পরীক্ষাগুলো সহায়ক।",
+      "বয়স, কিডনির কার্যক্ষমতা ও অন্য কিছু অবস্থা ফলাফলে প্রভাব ফেলতে পারে।",
     ],
     whatItMeasures: "The tests measure BNP or NT-proBNP, proteins released by the heart and blood vessels. The exact test selected depends on the clinical question and local laboratory practice.",
     whyOrdered: "A clinician may request one of these tests when assessing symptoms that could be related to heart failure or when monitoring a known heart condition. It is considered together with examination and other investigations.",
@@ -157,11 +185,18 @@ const entries: TestEntry[] = [
     bodySystems: ["reproductive", "endocrine"],
     specialties: ["Obstetrics & Gynaecology", "Medicine & Diabetology"],
     summary: "An overview of urine and blood tests that look for the hormone hCG.",
+    summaryBn: "hCG হরমোন খোঁজার প্রস্রাব ও রক্ত পরীক্ষার পরিচিতি।",
     keyPoints: [
       "Pregnancy tests look for human chorionic gonadotropin (hCG).",
       "Tests may use urine or blood samples.",
       "A result can depend on when the test is taken and the type of test.",
       "A healthcare professional can explain an uncertain result and appropriate next steps."
+    ],
+    keyPointsBn: [
+      "গর্ভাবস্থার পরীক্ষায় খোঁজা হয় হিউম্যান কোরিওনিক গোনাডোট্রপিন (hCG)।",
+      "পরীক্ষায় প্রস্রাব বা রক্তের নমুনা ব্যবহৃত হতে পারে।",
+      "ফলাফল নির্ভর করতে পারে পরীক্ষা কখন করা হয়েছে এবং পরীক্ষার ধরনের ওপর।",
+      "ফলাফল অনিশ্চিত হলে স্বাস্থ্যকর্মী তার ব্যাখ্যা ও পরবর্তী যথাযথ ধাপ জানিয়ে দিতে পারেন।",
     ],
     whatItMeasures: "The test detects human chorionic gonadotropin (hCG), a hormone produced during pregnancy. Urine tests usually report whether hCG is detected, while some blood tests measure its amount.",
     whyOrdered: "A test may be requested when pregnancy is possible, before selected medical care, or as part of an assessment where knowing pregnancy status matters. Quantitative blood testing may be used for specific clinical questions.",
@@ -187,11 +222,18 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "bone-marrow"],
     specialties: ["Haematology", "Medicine & Diabetology"],
     summary: "A blood test that measures young red blood cells and can help clinicians assess how the bone marrow is producing them.",
+    summaryBn: "অপরিণত লোহিত কণিকা মাপার একটি রক্ত পরীক্ষা — অস্থিমজ্জা কীভাবে এসব কণিকা তৈরি করছে তা মূল্যায়নে চিকিৎসকদের সাহায্য করে।",
     keyPoints: [
       "Reticulocytes are young red blood cells.",
       "The count provides information about red blood cell production.",
       "It may be considered with a CBC and other tests.",
       "A result is interpreted with age, health history and other blood measurements."
+    ],
+    keyPointsBn: [
+      "রেটিকুলোসাইট হলো অপরিণত লোহিত কণিকা।",
+      "এই গণনা লোহিত কণিকা উৎপাদন সম্পর্কে তথ্য দেয়।",
+      "সিবিসি ও অন্য পরীক্ষার সঙ্গে মিলিয়ে এটি দেখা হতে পারে।",
+      "ফলাফল ব্যাখ্যা করা হয় বয়স, স্বাস্থ্য-ইতিহাস ও অন্য রক্ত পরীক্ষার মানের সঙ্গে মিলিয়ে।",
     ],
     whatItMeasures: "The test measures the number or proportion of reticulocytes, which are newly made red blood cells released from the bone marrow before they fully mature.",
     whyOrdered: "A clinician may request the test when investigating certain types of anaemia, assessing bone marrow activity, or monitoring selected treatments or conditions that affect red blood cells.",
@@ -217,11 +259,18 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "metabolic"],
     specialties: ["Haematology", "Medicine & Diabetology"],
     summary: "An introduction to a group of blood tests used to assess iron in the body and how it is carried or stored.",
+    summaryBn: "শরীরে আয়রনের পরিমাণ এবং তা কীভাবে বহন বা জমা রাখা হয় — তা মূল্যায়নের রক্ত পরীক্ষার একটি সমষ্টির পরিচিতি।",
     keyPoints: [
       "Iron studies may include serum iron, transferrin, TIBC and ferritin.",
       "Different components measure different aspects of iron status.",
       "The panel selected depends on the clinical question.",
       "Results are interpreted with the blood count and other relevant information."
+    ],
+    keyPointsBn: [
+      "আয়রন স্টাডিতে থাকতে পারে সেরাম আয়রন, ট্রান্সফেরিন, TIBC ও ফেরিটিন।",
+      "ভিন্ন উপাদান আয়রনের অবস্থার ভিন্ন দিক মাপে।",
+      "কোন প্যানেল বাছা হবে, তা নির্ভর করে চিকিৎসা প্রশ্নের ওপর।",
+      "ফলাফল ব্যাখ্যা করা হয় রক্ত পরীক্ষার মান ও সংশ্লিষ্ট তথ্যের সঙ্গে মিলিয়ে।",
     ],
     whatItMeasures: "Iron studies can include serum iron, transferrin, total iron-binding capacity (TIBC) and ferritin. These measurements describe iron circulating in blood, the protein that transports it and the body's stored iron.",
     whyOrdered: "A clinician may request iron studies when assessing possible iron deficiency, selected anaemias, or conditions associated with excess iron. The specific combination of tests varies.",
@@ -247,11 +296,18 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "metabolic"],
     specialties: ["Haematology", "Medicine & Diabetology"],
     summary: "A blood test that measures ferritin, a protein associated with the body's stored iron.",
+    summaryBn: "ফেরিটিন মাপার রক্ত পরীক্ষা — এই প্রোটিন শরীরে জমা থাকা আয়রনের সঙ্গে সম্পর্কিত।",
     keyPoints: [
       "Ferritin is a protein that stores iron.",
       "The test can help assess the body's iron stores.",
       "Ferritin can also rise with inflammation or some illnesses.",
       "The result is interpreted with other tests and the clinical context."
+    ],
+    keyPointsBn: [
+      "ফেরিটিন এমন একটি প্রোটিন, যা আয়রন জমা রাখে।",
+      "পরীক্ষাটি শরীরের আয়রনের মজুত মূল্যায়নে সাহায্য করে।",
+      "প্রদাহ বা কিছু অসুখেও ফেরিটিনের মান বাড়তে পারে।",
+      "ফলাফল ব্যাখ্যা করা হয় অন্য পরীক্ষা ও চিকিৎসা-প্রেক্ষাপটের সঙ্গে মিলিয়ে।",
     ],
     whatItMeasures: "The test measures ferritin in blood. Ferritin is a protein that stores iron, so the result can provide information about the body's iron reserves.",
     whyOrdered: "A clinician may request ferritin when assessing possible iron deficiency or excess, investigating selected blood-count changes, or monitoring a known condition.",
@@ -277,11 +333,18 @@ const entries: TestEntry[] = [
     bodySystems: ["blood", "immune"],
     specialties: ["Microbiology", "Infectious Disease", "Medicine & Diabetology"],
     summary: "A laboratory test that checks a blood sample for bacteria or fungi that may be present in the bloodstream.",
+    summaryBn: "রক্তের নমুনায় ব্লাডস্ট্রিমে থাকা ব্যাকটেরিয়া বা ছত্রাক আছে কি না পরীক্ষা করার একটি ল্যাব পরীক্ষা।",
     keyPoints: [
       "Blood cultures look for certain microorganisms in a blood sample.",
       "The sample is collected by trained healthcare staff.",
       "Some organisms take time to grow, so results may not be immediate.",
       "The result is interpreted with symptoms and other clinical findings."
+    ],
+    keyPointsBn: [
+      "ব্লাড কালচারে রক্তের নমুনায় নির্দিষ্ট কিছু অণুজীব খোঁজা হয়।",
+      "নমুনা সংগ্রহ করেন প্রশিক্ষিত স্বাস্থ্যকর্মীরাই।",
+      "কিছু জীবাণু বেড়ে উঠতে সময় নেয়, তাই ফলাফল তৎক্ষণাৎ নাও আসতে পারে।",
+      "ফলাফল ব্যাখ্যা করা হয় লক্ষণ ও অন্য ফলাফলের সঙ্গে মিলিয়ে।",
     ],
     whatItMeasures: "A blood culture checks whether bacteria or fungi grow from a blood sample under laboratory conditions. The laboratory may perform additional identification or susceptibility testing when an organism is found.",
     whyOrdered: "A clinician may request blood cultures when assessing a possible bloodstream infection or certain serious infections. The decision and timing are part of the clinical assessment.",
@@ -307,11 +370,18 @@ const entries: TestEntry[] = [
     bodySystems: ["respiratory", "immune"],
     specialties: ["Pulmonology", "Microbiology", "Infectious Disease"],
     summary: "A laboratory test that examines a mucus sample from the lower airways for certain bacteria or fungi.",
+    summaryBn: "শ্বাসনালীর নিচের অংশ থেকে আসা কফের নমুনায় নির্দিষ্ট ব্যাকটেরিয়া বা ছত্রাক পরীক্ষা করার একটি ল্যাব পরীক্ষা।",
     keyPoints: [
       "Sputum is mucus brought up from the lower airways, not simply saliva.",
       "A culture may help investigate selected lung or airway infections.",
       "The laboratory may need several days or longer to report growth.",
       "The result is considered with symptoms, imaging and other tests."
+    ],
+    keyPointsBn: [
+      "কফ মানে শ্বাসনালীর গভীর থেকে উঠে আসা শ্লেষ্মা, নিছক থুতু নয়।",
+      "নির্দিষ্ট কিছু ফুসফুস বা শ্বাসনালীর সংক্রমণ খুঁজে বের করতে কালচার কাজে দিতে পারে।",
+      "জীবাণু বেড়েছে কি না জানাতে ল্যাবের কয়েক দিন বা তার বেশি সময় লাগতে পারে।",
+      "ফলাফল বিবেচনা করা হয় লক্ষণ, ইমেজিং ও অন্য পরীক্ষার সঙ্গে মিলিয়ে।",
     ],
     whatItMeasures: "The test looks for bacteria or fungi that may grow from a sputum sample collected from the lower respiratory tract. A laboratory may also perform other tests on the sample.",
     whyOrdered: "A clinician may request sputum culture when assessing selected lung or airway infections or when reviewing a known respiratory condition. It is not needed for every cough or respiratory illness.",

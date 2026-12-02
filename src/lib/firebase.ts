@@ -69,22 +69,29 @@ async function getFirebaseAuth(): Promise<Auth> {
 }
 
 /**
- * Real Google sign-in: Firebase Auth popup → ID token → server verifies it
- * with firebase-admin (see src/lib/google.ts) and mints the app session.
- * Returns the ID token, or null with a human-readable `reason` when the
- * flow cannot complete (popup dismissed, provider not enabled, domain not
- * authorized, no config).
+ * Google sign-in (client side). Two flows, tried in order:
+ *
+ *  1. PRODUCTION (default): the Firebase Auth JS SDK
+ *     (signInWithPopup + GoogleAuthProvider) when the Firebase web config is
+ *     present, and sends the resulting Firebase ID token to the server.
+ *
+ *  2. FALLBACK: Google Identity Services (GIS) One Tap when only a
+ *     GOOGLE_CLIENT_ID is known (no Firebase web config). The server already
+ *     verifies GIS JWTs (src/lib/google.ts, tokeninfo path), so a single
+ *     client-id env var is enough for working Google sign-in.
+ *
+ * `reason` is a short machine code the UI maps to a localized message:
+ * "not-configured" | "cancelled" | "not-enabled" | "unauthorized-domain" |
+ * "generic" | "".
  */
-export async function googlePopupSignIn(): Promise<{
-  idToken: string | null;
-  reason: string;
-}> {
+export async function googlePopupSignIn(opts?: {
+  googleClientId?: string | null;
+}): Promise<{ idToken: string | null; reason: string }> {
   const config = firebaseWebConfig();
   if (!config) {
-    return {
-      idToken: null,
-      reason: "Google sign-in is not configured yet — use email or phone for now.",
-    };
+    const clientId = opts?.googleClientId?.trim();
+    if (clientId) return gsiOneTapSignIn(clientId);
+    return { idToken: null, reason: "not-configured" };
   }
   try {
     const auth = await getFirebaseAuth();
@@ -104,27 +111,104 @@ export async function googlePopupSignIn(): Promise<{
       return { idToken: null, reason: "cancelled" };
     }
     if (code === "auth/configuration-not-found") {
-      return {
-        idToken: null,
-        reason:
-          "Google sign-in is not enabled yet — the platform admin must turn on Google in the Firebase console (Authentication → Sign-in method).",
-      };
+      return { idToken: null, reason: "not-enabled" };
     }
     if (
       code === "auth/unauthorized-domain" ||
       code === "auth/operation-not-allowed"
     ) {
-      return {
-        idToken: null,
-        reason:
-          "This domain is not authorized for Google sign-in yet — the platform admin must add it in the Firebase console (Authentication → Settings → Authorized domains).",
-      };
+      return { idToken: null, reason: "unauthorized-domain" };
     }
-    return {
-      idToken: null,
-      reason: "Google sign-in could not be completed. Please try again or use email.",
-    };
+    return { idToken: null, reason: "generic" };
   }
+}
+
+// ── Google Identity Services (GIS) One Tap fallback ───────────────────
+// Minimal typings for https://accounts.google.com/gsi/client.
+
+interface GsiIdApi {
+  initialize: (config: {
+    client_id: string;
+    callback: (response: { credential?: string }) => void;
+    cancel_on_tap_outside?: boolean;
+  }) => void;
+  prompt: (
+    listener?: (notification: {
+      isNotDisplayed?: () => boolean;
+      isSkippedMoment?: () => boolean;
+      isDismissedMoment?: () => boolean;
+    }) => void
+  ) => void;
+}
+
+declare global {
+  interface Window {
+    google?: { accounts?: { id?: GsiIdApi } };
+  }
+}
+
+function loadGsiScript(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (typeof window === "undefined") return reject(new Error("no-window"));
+    if (window.google?.accounts?.id) return resolve();
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src*="accounts.google.com/gsi/client"]'
+    );
+    if (existing) {
+      existing.addEventListener("load", () => resolve());
+      existing.addEventListener("error", () => reject(new Error("gsi-load-error")));
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://accounts.google.com/gsi/client";
+    script.async = true;
+    script.defer = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("gsi-load-error"));
+    document.head.appendChild(script);
+  });
+}
+
+async function gsiOneTapSignIn(clientId: string): Promise<{
+  idToken: string | null;
+  reason: string;
+}> {
+  try {
+    await loadGsiScript();
+  } catch {
+    return { idToken: null, reason: "generic" };
+  }
+  const idApi = window.google?.accounts?.id;
+  if (!idApi) return { idToken: null, reason: "generic" };
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (idToken: string | null, reason: string) => {
+      if (settled) return;
+      settled = true;
+      resolve({ idToken, reason });
+    };
+    idApi.initialize({
+      client_id: clientId,
+      cancel_on_tap_outside: false,
+      callback: (response) => {
+        finish(response.credential ?? null, response.credential ? "" : "generic");
+      },
+    });
+    idApi.prompt((notification) => {
+      // One Tap cannot be shown (rate limit / unsupported browser / no
+      // session) or the user dismissed it — treat both as a cancelled flow.
+      if (
+        notification?.isNotDisplayed?.() ||
+        notification?.isSkippedMoment?.() ||
+        notification?.isDismissedMoment?.()
+      ) {
+        finish(null, "cancelled");
+      }
+    });
+    // Safety net: never leave the caller's button spinning forever.
+    window.setTimeout(() => finish(null, "cancelled"), 120_000);
+  });
 }
 
 export interface SubscribeResult {

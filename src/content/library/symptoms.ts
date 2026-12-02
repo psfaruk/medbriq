@@ -28,6 +28,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "General Symptoms",
     summary:
       "Fever is a rise in body temperature, usually a sign that the body is responding to an infection. Most fevers settle on their own — but certain signs mean urgent medical care is needed.",
+    summaryBn: "জ্বর মানে শরীরের তাপমাত্রা বেড়ে যাওয়া — সাধারণত এটি বোঝায় শরীর কোনো সংক্রমণের বিরুদ্ধে লড়াই করছে। বেশিরভাগ জ্বরই নিজে নিজে সেরে যায় — তবে কিছু লক্ষণ দেখা দিলে জরুরি চিকিৎসা প্রয়োজন হয়।",
     whatItMeans:
       "Fever means the body temperature is higher than normal (typically 38°C / 100.4°F or above when measured properly). It is not an illness itself — it is a common response, most often to infections such as colds, flu, throat infections, or gut infections. In Bangladesh, fevers during and after the monsoon can also be caused by mosquito-borne illnesses like dengue, which is one reason unusual or persistent fever deserves attention.",
     commonCauses: [
@@ -91,6 +92,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "General Symptoms",
     summary:
       "Headache is one of the most common health complaints. Most headaches are not dangerous — but a sudden severe headache, or headache with certain other signs, needs urgent care.",
+    summaryBn: "মাথাব্যথা সবচেয়ে সাধারণ স্বাস্থ্য সমস্যাগুলোর মধ্যে একটি। বেশিরভাগ মাথাব্যথাই বিপজ্জনক নয় — তবে হঠাৎ তীব্র মাথাব্যথা বা মাথাব্যথার সঙ্গে আরও কিছু নির্দিষ্ট লক্ষণ থাকলে জরুরি চিকিৎসা প্রয়োজন।",
     whatItMeans:
       "A headache is pain in any part of the head. The vast majority are 'primary' headaches such as tension-type headache (often related to stress, posture, eye strain, dehydration or poor sleep) or migraine (typically one-sided, throbbing, sometimes with nausea or light sensitivity). Headaches can also occur with common illnesses like colds, flu and fever.",
     commonCauses: [
@@ -153,6 +155,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "Respiratory and Heart Symptoms",
     summary:
       "Cough is a natural reflex that clears the airways. Most coughs come with common viral infections and settle within two to three weeks — persistent or worsening cough deserves assessment.",
+    summaryBn: "কাশি একটি স্বাভাবিক প্রতিক্রিয়া, যা শ্বাসনালী পরিষ্কার করতে সাহায্য করে। বেশিরভাগ কাশি হয় সাধারণ ভাইরাল সংক্রমণের কারণে এবং দুই থেকে তিন সপ্তাহের মধ্যে সেরে যায় — কাশি দীর্ঘদিন চললে বা বাড়তে থাকলে পরীক্ষা করানো উচিত।",
     whatItMeans:
       "Coughing is the body's way of clearing irritants, mucus or germs from the airways. Most coughs are part of a common cold or other viral infection and improve on their own within about 2-3 weeks. Coughs lasting longer than that, or accompanied by certain warning signs, should be assessed by a doctor. In Bangladesh, air pollution, dust and tobacco smoke also make coughs more common and longer-lasting.",
     commonCauses: [
@@ -215,6 +218,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "Respiratory and Heart Symptoms",
     summary:
       "Chest discomfort has many causes, from muscle strain to reflux — but certain features must be treated as a possible heart emergency until proven otherwise. When in doubt, call 999.",
+    summaryBn: "বুকে অস্বস্তির নানা কারণ হতে পারে — পেশির টান থেকে রিফ্লাক্স পর্যন্ত। তবে কিছু বৈশিষ্ট্যকে অন্যরকম প্রমাণিত না হওয়া পর্যন্ত সম্ভাব্য হার্টের জরুরি অবস্থা হিসেবেই দেখা উচিত। সন্দেহ হলে ৯৯৯ নম্বরে ফোন করুন।",
     whatItMeans:
       "Chest discomfort includes pain, pressure, tightness or burning anywhere in the chest. It has many possible origins: the muscles and ribs, the esophagus (reflux), the airways, or the heart. Because heart problems can present in many ways — especially in people with diabetes and in older adults — new or unexplained chest discomfort should always be taken seriously.",
     commonCauses: [
@@ -272,6 +276,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "Digestive Symptoms",
     summary:
       "Abdominal pain ranges from harmless cramping to surgical emergencies. Location, duration and accompanying signs matter more than intensity alone.",
+    summaryBn: "পেটের ব্যথা হতে পারে নিরীহ খিঁচুনি থেকে শুরু করে অপারেশন প্রয়োজন এমন জরুরি অবস্থা পর্যন্ত। শুধু তীব্রতার চেয়ে ব্যথার জায়গা, স্থায়িত্ব ও সঙ্গে থাকা লক্ষণগুলো বেশি গুরুত্ব বহন করে।",
     whatItMeans:
       "The abdomen contains many organs — stomach, intestines, liver, gallbladder, kidneys, bladder and, in women, the reproductive organs. Pain can arise from any of them, so a doctor's assessment often focuses on the location, the pattern and the accompanying symptoms. Most short-lived pain relates to diet, gas or a passing viral illness; persistent or severe pain needs assessment.",
     commonCauses: [
@@ -332,6 +337,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "General Symptoms",
     summary:
       "High blood pressure usually causes no symptoms — that is exactly why regular measurement matters. Find out what the numbers mean and when readings need urgent attention.",
+    summaryBn: "উচ্চ রক্তচাপ সাধারণত কোনো লক্ষণ দেখায় না — আর ঠিক এজন্যই নিয়মিত রক্তচাপ মাপা জরুরি। রক্তচাপের সংখ্যাগুলোর অর্থ কী এবং কোন রিডিং দেখলে জরুরি ব্যবস্থা নিতে হবে, তা জেনে নিন।",
     whatItMeans:
       "Blood pressure is the force of blood against artery walls. Readings have two numbers — systolic (during heartbeats) and diastolic (between beats), written like 120/80 mmHg. Persistently high readings (generally 140/90 or above, confirmed by a professional over multiple measurements) mean the heart and vessels are working under strain. It is called the 'silent' condition because most people feel completely normal until complications develop.",
     commonCauses: [
@@ -385,6 +391,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "General Symptoms",
     summary:
       "Frequent urination, excess thirst, unexplained weight change and persistent fatigue can be features of diabetes. This guide explains what they mean — and why a simple test settles it.",
+    summaryBn: "ঘন ঘন প্রস্রাব, অতিরিক্ত পিপাসা, কারণ ছাড়া ওজনের পরিবর্তন এবং ক্রমাগত ক্লান্তি — এগুলো ডায়াবেটিসের লক্ষণ হতে পারে। এই গাইড ব্যাখ্যা করে এগুলোর অর্থ কী — এবং কেন একটি সহজ পরীক্ষাতেই বিষয়টি স্পষ্ট হয়ে যায়।",
     whatItMeans:
       "Diabetes means glucose (sugar) builds up in the blood. In type 2 diabetes — the most common form — the body becomes resistant to insulin or does not make enough of it. When glucose rises, the body tries to flush it out through urine, taking water with it. That is why the classic features occur together: passing urine often (especially at night), feeling very thirsty, losing weight without trying, and feeling unusually tired. Some people notice slow-healing wounds or repeated infections. Others have no symptoms at all for years — which is why screening matters.",
     commonCauses: [
@@ -440,6 +447,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "Other Important Symptoms",
     summary:
       "Rashes, itching, patches and pimples are common reasons to see a doctor. Most are manageable once identified — and some signs mean the skin issue is part of something that needs prompt care.",
+    summaryBn: "র‍্যাশ, চুলকানি, দাগ ও ব্রণ ডাক্তার দেখানোর সাধারণ কারণ। চিহ্নিত হলে বেশিরভাগ সমস্যাই নিয়ন্ত্রণ করা যায় — আবার কিছু লক্ষণ বোঝায় ত্বকের সমস্যাটি এমন কিছুরই অংশ, যার দ্রুত চিকিৎসা প্রয়োজন।",
     whatItMeans:
       "The skin reflects both local problems (infections, allergies, irritation) and general health. Hot, humid weather in Bangladesh makes fungal skin problems and heat rash especially common. A doctor identifies skin problems by appearance, location, spread and accompanying symptoms — many look-alike conditions need professional eyes (sometimes with simple tests) to tell apart.",
     commonCauses: [
@@ -499,6 +507,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     category: "Other Important Symptoms",
     summary:
       "Joint pain becomes more common with age and has many causes, from overuse to arthritis. Persistent joint pain deserves assessment — early management protects movement.",
+    summaryBn: "বয়স বাড়ার সঙ্গে সঙ্গে জয়েন্টের ব্যথা আরও সাধারণ হয়ে ওঠে এবং এর কারণ নানা রকম — অতিরিক্ত ব্যবহার থেকে আর্থ্রাইটিস পর্যন্ত। দীর্ঘস্থায়ী জয়েন্টের ব্যথা পরীক্ষা করিয়ে নেওয়া উচিত — আগে ব্যবস্থা নিলে নড়াচড়ার ক্ষমতা রক্ষা পায়।",
     whatItMeans:
       "Joint pain can affect one joint or many. A single painful joint often follows injury or overuse; pain in multiple joints, or morning stiffness that takes time to ease, suggests an arthritis pattern. 'Arthritis' simply means joint inflammation — there are many types, and treatment differs, so a professional assessment matters before self-managing for long.",
     commonCauses: [
@@ -548,6 +557,7 @@ export const SYMPTOM_GUIDES: SymptomGuide[] = [
     titleBn: null,
     summary:
       "Demonstrates the MEDICAL_REVIEW workflow stage in the admin content console. Never served publicly.",
+    summaryBn: "অ্যাডমিন কনটেন্ট কনসোলের MEDICAL_REVIEW ধাপটি প্রদর্শন করে। এটি কখনোই প্রকাশ্যে ব্যবহার করা হয় না।",
     whatItMeans: "",
     commonCauses: [],
     whenToSeekAssessment: [],

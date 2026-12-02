@@ -98,7 +98,7 @@ export default function ArticleView({ slug }: { slug: string }) {
             {title}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-            {article.summary}
+            {lang === "bn" && article.summaryBn ? article.summaryBn : article.summary}
           </p>
 
           {article.image && (
@@ -114,10 +114,10 @@ export default function ArticleView({ slug }: { slug: string }) {
               </div>
               {(article.imageAttribution || article.imageLicense || article.imageSourceUrl?.startsWith("https://")) && (
                 <figcaption className="flex flex-wrap gap-x-2 gap-y-1 px-3 py-2 text-[11px] text-muted-foreground">
-                  {article.imageAttribution && <span>Image: {article.imageAttribution}</span>}
-                  {article.imageLicense && <span>License: {article.imageLicense}</span>}
+                  {article.imageAttribution && <span>{t("portal.library.imageCredit", { name: article.imageAttribution })}</span>}
+                  {article.imageLicense && <span>{t("portal.library.license", { license: article.imageLicense })}</span>}
                   {article.imageSourceUrl?.startsWith("https://") && (
-                    <a href={article.imageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source</a>
+                    <a href={article.imageSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{t("portal.library.source")}</a>
                   )}
                 </figcaption>
               )}
@@ -126,26 +126,20 @@ export default function ArticleView({ slug }: { slug: string }) {
 
           {article.category === "medical-tests" && (
             <aside role="note" className="mt-5 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm leading-relaxed text-sky-950">
-              <strong className="block">About tests and scan results</strong>
-              A test result is one part of a clinical assessment. The professional
-              who requested the test should explain what the result means in context
-              and whether any follow-up is needed.
+              <strong className="block">{t("portal.library.noteTests")}</strong>
+              {t("portal.library.noteTestsBody")}
             </aside>
           )}
           {article.category === "care-processes" && (
             <aside role="note" className="mt-5 rounded-xl border border-[#13A89E]/30 bg-[#13A89E]/5 p-4 text-sm leading-relaxed text-foreground">
-              <strong className="block">Your care, your questions</strong>
-              You can ask the care team about the purpose of each step, who is
-              responsible, what choices are available, and how follow-up will work.
-              Local services and processes may differ.
+              <strong className="block">{t("portal.library.noteCare")}</strong>
+              {t("portal.library.noteCareBody")}
             </aside>
           )}
           {article.category === "medical-conditions" && (
             <aside role="note" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
-              <strong className="block">Educational information only</strong>
-              This overview cannot determine whether you have this condition.
-              A qualified healthcare professional considers individual history,
-              examination and appropriate investigations.
+              <strong className="block">{t("portal.library.educationalOnly")}</strong>
+              {t("portal.library.noteConditionsBody")}
             </aside>
           )}
 
@@ -178,7 +172,10 @@ export default function ArticleView({ slug }: { slug: string }) {
                   {t("portal.library.keyPoints")}
                 </h2>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-foreground">
-                  {article.keyPoints.map((kp, i) => (
+                  {(lang === "bn" && article.keyPointsBn?.length
+                    ? article.keyPointsBn
+                    : article.keyPoints
+                  ).map((kp, i) => (
                     <li key={i}>{kp}</li>
                   ))}
                 </ul>
@@ -195,6 +192,13 @@ export default function ArticleView({ slug }: { slug: string }) {
               </section>
             ))}
           </div>
+
+          {/* Honest notice: detailed sections still English in bn mode */}
+          {lang === "bn" && article.sections.length > 0 && (
+            <p className="mt-6 rounded-xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
+              {t("portal.library.detailTranslationPending")}
+            </p>
+          )}
 
           {/* When to seek help */}
           {article.whenToSeekHelp.length > 0 && (

@@ -25,6 +25,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "মাসিক স্বাস্থ্যের মূল কথা",
     summary:
       "A plain-language guide to normal cycles, hygiene during periods, managing mild cramps, and the signs that deserve a check-up. Periods are a normal part of health — nothing to hide.",
+    summaryBn: "স্বাভাবিক মাসিক চক্র, মাসিকের সময় পরিচ্ছন্নতা, হালকা ব্যথা সামলানো এবং কোন লক্ষণে ডাক্তার দেখানো দরকার — সহজ ভাষায় নির্দেশিকা। মাসিক স্বাস্থ্যেরই স্বাভাবিক অংশ — লুকানোর কোনো বিষয় নয়।",
     category: "womens-health",
     keyPoints: [
       "A normal cycle lasts anywhere from 21 to 35 days, with bleeding for 2 to 7 days. Some variation from month to month is common and usually normal.",
@@ -32,6 +33,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Mild cramps often ease with warmth, gentle movement and rest. A pharmacist can advise on simple pain relief if needed.",
       "A check-up is worthwhile if cycles are very irregular or stop, pain disrupts daily life, bleeding soaks a pad every hour, or bleeding occurs between periods.",
       "No girl should miss school because of her period — menstruation is normal health, and supplies and support should be normal too.",
+    ],
+    keyPointsBn: [
+      "স্বাভাবিক চক্র ২১ থেকে ৩৫ দিনের যেকোনোটি হতে পারে, আর রক্তক্ষরণ থাকে ২ থেকে ৭ দিন। মাসে মাসে কিছুটা ওঠানামা সাধারণ এবং সাধারণত স্বাভাবিক।",
+      "পরিষ্কার প্যাড বা পরিষ্কার, শুকনো কাপড় নিয়মিত বদলানো এবং সাধারণ পানি দিয়ে ধোয়া মাসিকের সময় সেই অঙ্গকে সুস্থ রাখে।",
+      "হালকা ব্যথা গরম সেঁক, হালকা নড়াচড়া ও বিশ্রামে প্রায়ই কমে যায়। দরকার হলে ফার্মাসিস্ট সহজ ব্যথানাশকের পরামর্শ দিতে পারেন।",
+      "চক্র খুব অনিয়মিত হয়ে গেলে বা বন্ধ হয়ে গেলে, ব্যথায় দৈনন্দিন কাজ ব্যাহত হলে, প্রতি ঘণ্টায় একটি প্যাড ভিজে গেলে বা মাসিকের মাঝে রক্ত দেখা দিলে ডাক্তার দেখানো ভালো।",
+      "মাসিকের কারণে কোনো মেয়ে যেন স্কুলে যেতে না পারে তা হয় না — মাসিক স্বাভাবিক স্বাস্থ্যের ব্যাপার, আর জিনিসপত্র ও সহায়তাও স্বাভাবিক হওয়া উচিত।",
     ],
     sections: [
       {
@@ -104,6 +112,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "পুরুষের নিয়মিত স্বাস্থ্য পরীক্ষা: কেন ও কীভাবে",
     summary:
       "Many conditions that affect men — high blood pressure, diabetes, heart disease — develop silently. Here is what a basic check-up usually covers, and how to decide when to book one.",
+    summaryBn: "পুরুষদের যেসব রোগ বেশি হয় — উচ্চ রক্তচাপ, ডায়াবেটিস, হৃদরোগ — সেগুলো নিঃশব্দে বাড়তে থাকে। সাধারণ একটি স্বাস্থ্য পরীক্ষায় কী কী দেখা হয় এবং কখন করানো উচিত তা কীভাবে ঠিক করবেন — জানুন।",
     category: "mens-health",
     keyPoints: [
       "High blood pressure, high blood sugar and cholesterol problems often cause no symptoms until damage is done — which is exactly why check-ups exist.",
@@ -111,6 +120,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "There is no single right age to start screening — decide the timing and the tests with a doctor, based on your age, family history and habits.",
       "Mental health is health. A check-up is a good moment to mention stress, low mood or poor sleep.",
       "Make it easy: attach the check-up to another errand, and keep a simple record of your numbers.",
+    ],
+    keyPointsBn: [
+      "উচ্চ রক্তচাপ, রক্তে বেশি চিনি ও কোলেস্টেরলের সমস্যা ক্ষতি হয়ে যাওয়া পর্যন্ত প্রায়ই কোনো লক্ষণ দেয় না — আর এ কারণেই স্বাস্থ্য পরীক্ষার দরকার।",
+      "সাধারণ স্বাস্থ্য পরীক্ষায় থাকে রক্তচাপ, ওজন এবং খাবার, তামাক, মদ, শারীরিক কার্যকলাপ ও ঘুম নিয়ে খোলামেলা কথাবার্তা।",
+      "স্ক্রিনিং শুরু করার একটি নির্দিষ্ট সঠিক বয়স নেই — আপনার বয়স, পারিবারিক ইতিহাস ও অভ্যাস মিলিয়ে ডাক্তারের সঙ্গে সময় ও পরীক্ষাগুলো ঠিক করুন।",
+      "মানসিক স্বাস্থ্যও স্বাস্থ্য। স্ট্রেস, মন খারাপ বা ঘুমের সমস্যার কথা তোলার ভালো সময় হলো এই পরীক্ষা।",
+      "সহজ করে নিন: অন্য কোনো কাজের সঙ্গে মিলিয়ে পরীক্ষাটি সেরে ফেলুন, আর নিজের মানগুলোর সহজ হিসাব রাখুন।",
     ],
     sections: [
       {
@@ -182,6 +198,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "বাড়িতে পতন প্রতিরোধ: প্রবীণদের জন্য ব্যবহারিক নির্দেশনা",
     summary:
       "Falls are a leading cause of injury in older adults — but most of them can be prevented with simple changes at home, the right footwear, and a few healthy habits.",
+    summaryBn: "বয়স্ক মানুষের আঘাতের বড় কারণ পড়ে যাওয়া — তবে ঘরে কিছু সহজ বদল, সঠিক জুতা আর কিছু সুস্থ অভ্যাসে বেশিরভাগ পড়ে যাওয়া ঠেকানো যায়।",
     category: "elderly-care",
     keyPoints: [
       "Falls in older adults often cause fractures and a lasting fear of falling — but most falls are preventable.",
@@ -189,6 +206,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Effective changes include night lights, grab rails near the toilet and bath, non-slip mats, stair handrails, and keeping everyday items within easy reach.",
       "Well-fitting non-slip footwear, regular vision checks and staying active all protect balance.",
       "If a medicine causes dizziness, ask a doctor to review it — never stop or change doses on your own.",
+    ],
+    keyPointsBn: [
+      "বয়স্কদের পড়ে গিয়ে হাড় ভাঙে আর পড়ার একটা ভয় মনে গেঁথে যায় — তবু বেশিরভাগ পড়ে যাওয়াই প্রতিরোধযোগ্য।",
+      "ঘরের মূল ঝুঁকি: কম আলো, ঢিলে কার্পেট, পিছলনো মেঝে, এলোমেলো চলার পথ ও টলমলে আসবাব।",
+      "কাজে দেয় এমন বদল: রাতের বাতি, টয়লেট ও গোসলের কাছে হাত রাখার রেল, নন-স্লিপ ম্যাট, সিঁড়ির হ্যান্ডরেল এবং দৈনন্দিন জিনিস হাতের নাগালে রাখা।",
+      "মাপসই নন-স্লিপ জুতা, নিয়মিত চোখ পরীক্ষা ও সচল থাকা — সবই ভারসাম্য রক্ষা করে।",
+      "ওষুধে মাথা ঘোরা হলে ডাক্তারকে দেখিয়ে ওষুধ পুনর্মূল্যায়ন করান — নিজে থেকে ওষুধ বন্ধ বা মাত্রা বদলাবেন না।",
     ],
     sections: [
       {
@@ -256,6 +280,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "ঔষধ নিরাপদে ব্যবহারের নির্দেশনা: প্রবীণদের ও পরিবারের জন্য",
     summary:
       "Taking several medicines each day is part of life for many older adults. A few simple habits prevent the common mistakes — doubled doses, leftover medicines and dangerous sharing.",
+    summaryBn: "অনেক বয়স্ক মানুষের দিনে কয়েকটি ওষুধ খাওয়াই নিত্যদিনের অংশ। কিছু সহজ অভ্যাসই সাধারণ ভুলগুলো ঠেকায় — দ্বিগুণ ডোজ, বাঁকা ওষুধ আর বিপজ্জনক শেয়ার।",
     category: "elderly-care",
     keyPoints: [
       "The most common medicine problems are doubling a forgotten dose, taking leftovers from an old illness, and sharing medicines — which should never happen.",
@@ -263,6 +288,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Use a single pill organizer and fixed times linked to daily habits, and read the label each time.",
       "Store medicines according to their instructions — some need the refrigerator, all need to be away from children.",
       "If a dose is missed, ask a pharmacist or doctor what to do — never simply double the next dose.",
+    ],
+    keyPointsBn: [
+      "ওষুধের সবচেয়ে সাধারণ সমস্যা হলো ভুলে যাওয়া ডোজ পরে দ্বিগুণ খাওয়া, আগের অসুখের বাঁকা ওষুধ খাওয়া আর ওষুধ শেয়ার করা — যা কখনোই করা উচিত নয়।",
+      "প্রতিটি ওষুধ, সাপ্লিমেন্ট ও ভেষজ পণ্যের একটি হালনাগাদ তালিকা রাখুন এবং প্রতিবার ডাক্তার দেখানোর সময় তা দেখান।",
+      "একটি পিল অর্গানাইজার ব্যবহার করুন, দৈনন্দিন অভ্যাসের সঙ্গে মিলিয়ে নির্দিষ্ট সময় ধরুন, আর প্রতিবার লেবেল পড়ে নিন।",
+      "নির্দেশনা অনুযায়ী ওষুধ রাখুন — কিছু ওষুধ ফ্রিজে রাখা লাগে, আর সব ওষুধই থাকা দরকার শিশুদের নাগালের বাইরে।",
+      "ডোজ মিস হলে ফার্মাসিস্ট বা ডাক্তারকে জিজ্ঞেস করুন — পরের ডোজ কখনোই দ্বিগুণ করে খাবেন না।",
     ],
     sections: [
       {
@@ -330,6 +362,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "রক্তচাপ পরীক্ষা: সহজ এক ধাপে দেহের সুরক্ষা",
     summary:
       "High blood pressure usually causes no symptoms at all — the only way to know your numbers is to have them measured. Here is what screening involves and how often it makes sense.",
+    summaryBn: "উচ্চ রক্তচাপে সাধারণত কোনো লক্ষণই থাকে না — নিজের মান জানার একমাত্র উপায় হলো মাপানো। পরীক্ষায় কী করা হয় এবং কত দিন পরপর মাপানো যুক্তিসঙ্গত — জানুন।",
     category: "preventive-health",
     keyPoints: [
       "High blood pressure typically has no symptoms until complications develop — measurement is the only way to detect it.",
@@ -337,6 +370,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "If you are healthy, checking at least every one to two years is a sensible baseline — more often with risk factors.",
       "Salt, excess weight, tobacco, inactivity and family history all raise blood pressure — and most are modifiable.",
       "Home monitors make regular checking easy — see our equipment guide for choosing and using one correctly.",
+    ],
+    keyPointsBn: [
+      "উচ্চ রক্তচাপে জটিলতা না দেখা দেওয়া পর্যন্ত সাধারণত কোনো লক্ষণ থাকে না — মাপাই একমাত্র উপায় এটি ধরার।",
+      "সুস্থ প্রাপ্তবয়স্কের সাধারণ মান প্রায় ১২০/৮০ mmHg; উচ্চ রক্তচাপ নিশ্চিত করা হয় কয়েকবারের মাপে, একবারের মাপে নয়।",
+      "সুস্থ থাকলে অন্তত এক-দুই বছর পরপর মাপানোই যুক্তিসঙ্গত নিয়ম — ঝুঁকি থাকলে আরও ঘন ঘন।",
+      "লবণ, বাড়তি ওজন, তামাক, কম নড়াচড়া ও পারিবারিক ইতিহাস — সবই রক্তচাপ বাড়ায়, আর বেশিরভাগ কারণই বদলানো সম্ভব।",
+      "ঘরে মাপার যন্ত্র থাকলে নিয়মিত মাপা সহজ — সঠিক যন্ত্র বাছাই ও ব্যবহারের জন্য আমাদের যন্ত্রপাতি নির্দেশিকাটি দেখুন।",
     ],
     sections: [
       {
@@ -399,6 +439,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "ডায়াবেটিস পরীক্ষা: কেন ও কখন করানো উচিত",
     summary:
       "Type 2 diabetes often develops silently, with no symptoms for years. A simple blood test can find it early — and early detection makes all the difference to how well it can be managed.",
+    summaryBn: "টাইপ ২ ডায়াবেটিস নিঃশব্দে বাড়তে থাকে — বছরের পর বছর কোনো লক্ষণ না দিয়ে। একটি সহজ রক্ত পরীক্ষাই তা আগে ধরে ফেলতে পারে — আর আগে ধরা পড়লে নিয়ন্ত্রণ অনেক ভালোভাবে সম্ভব।",
     category: "preventive-health",
     keyPoints: [
       "Type 2 diabetes can be present for years without symptoms — many people feel completely well while blood sugar runs high.",
@@ -406,6 +447,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Earlier screening is worth discussing with a doctor if there is a family history, extra body weight, high blood pressure, or diabetes during a past pregnancy.",
       "Screening is usually a fasting glucose test or an HbA1c test, which reflects average blood sugar over about three months.",
       "Never self-diagnose from a single reading — results are interpreted by a doctor alongside symptoms.",
+    ],
+    keyPointsBn: [
+      "টাইপ ২ ডায়াবেটিস বছরের পর বছর লক্ষণ ছাড়াই থাকতে পারে — রক্তে চিনি বেশি থাকা অবস্থাতেও অনেকে নিজেদের একেবারে সুস্থ ভাবেন।",
+      "পরীক্ষা করানো উচিত এমন লক্ষণ: ঘন ঘন প্রস্রাব, বেশি তৃষ্ণা, কারণ ছাড়া ওজন বদল, দীর্ঘ ক্লান্তি ও দেরিতে শুকনো ঘা।",
+      "পরিবারে ডায়াবেটিসের ইতিহাস, বাড়তি ওজন, উচ্চ রক্তচাপ বা আগের কোনো গর্ভাবস্থায় ডায়াবেটিস থাকলে আগেভাগে পরীক্ষার কথা ডাক্তারের সঙ্গে আলোচনা করুন।",
+      "স্ক্রিনিং সাধারণত খালি পেটের গ্লুকোজ পরীক্ষা বা এইচবিএ১সি পরীক্ষা — যা প্রায় তিন মাসের গড় রক্ত চিনির ধারণা দেয়।",
+      "একবারের ফল দেখে কখনোই নিজে নিজে রোগ নির্ণয় করবেন না — ফলাফলের ব্যাখ্যা দেন ডাক্তার, লক্ষণের সঙ্গে মিলিয়ে।",
     ],
     sections: [
       {
@@ -468,6 +516,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "টাইপ ২ ডায়াবেটিস: সহজ ভাষায় ধারণা",
     summary:
       "A plain-language explanation of what type 2 diabetes is, how it differs from type 1, why long-term control matters, and how it is managed day to day.",
+    summaryBn: "টাইপ ২ ডায়াবেটিস কী, টাইপ ১ থেকে তা কীভাবে আলাদা, কেন দীর্ঘমেয়াদি নিয়ন্ত্রণ দরকার এবং দিন দিন তা কীভাবে সামলানো হয় — সবই সহজ ভাষায়।",
     category: "medical-conditions",
     keyPoints: [
       "In type 2 diabetes, the body stops responding properly to insulin, and over time makes too little of it — so glucose builds up in the blood.",
@@ -475,6 +524,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Over years, high blood glucose can quietly affect the eyes, kidneys, nerves and heart — which is why good control matters.",
       "Management combines healthy eating, regular activity, weight loss where advised, medicines exactly as prescribed, and regular check-ups.",
       "With a steady routine, people with type 2 diabetes live full, active lives.",
+    ],
+    keyPointsBn: [
+      "টাইপ ২ ডায়াবেটিসে শরীর ইনসুলিনের প্রতি ঠিকমতো সাড়া দেওয়া কমিয়ে দেয়, আর সময়ের সঙ্গে ইনসুলিনও কম বানায় — ফলে রক্তে গ্লুকোজ জমতে থাকে।",
+      "টাইপ ১-এ শরীর প্রায় ইনসুলিনই বানায় না — এখানেই দুটির পার্থক্য; টাইপ ২ সবচেয়ে সাধারণ ধরন এবং তা সাধারণত প্রাপ্তবয়সে দেখা দেয়।",
+      "বছরের পর বছর রক্তে বেশি গ্লুকোজ চোখ, কিডনি, স্নায়ু ও হৃদযন্ত্রে নিঃশব্দে ক্ষতি করতে পারে — এ কারণেই ভালো নিয়ন্ত্রণ জরুরি।",
+      "নিয়ন্ত্রণে থাকে সুস্থ খাওয়া, নিয়মিত কার্যকলাপ, পরামর্শ থাকলে ওজন কমানো, ডাক্তারের লেখা অনুযায়ী হুবহু ওষুধ আর নিয়মিত পরীক্ষা।",
+      "নিয়মিত দিনচর্যা মেনে চললে টাইপ ২ ডায়াবেটিস নিয়েও মানুষ পূর্ণ ও সচল জীবন কাটান।",
     ],
     sections: [
       {
@@ -542,6 +598,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "উচ্চ রক্তচাপ: নীরব কিন্তু নিয়ন্ত্রণযোগ্য",
     summary:
       "High blood pressure usually causes no symptoms while it quietly strains the heart, kidneys, brain and eyes. Understanding the numbers — and the habits that move them — is the first step to staying in control.",
+    summaryBn: "উচ্চ রক্তচাপ নিঃশব্দে হৃদযন্ত্র, কিডনি, মস্তিষ্ক ও চোখে চাপ ফেলতে থাকে, অথচ নিজে কোনো লক্ষণ দেয় না। সংখ্যাগুলো — আর কোন কোন অভ্যাসে তা ওঠানামে — তা বোঝাই নিয়ন্ত্রণে থাকার প্রথম ধাপ।",
     category: "medical-conditions",
     keyPoints: [
       "Blood pressure is two numbers — systolic (as the heart beats) over diastolic (as it rests) — measured in mmHg.",
@@ -549,6 +606,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Salt, excess weight, tobacco, alcohol, inactivity, ongoing stress, family history and age all raise the risk.",
       "Management combines lifestyle changes with medicines only as prescribed, plus regular monitoring and follow-up.",
       "Very high pressure with severe headache, chest pain, breathlessness, vision change or weakness is an emergency — call 999.",
+    ],
+    keyPointsBn: [
+      "রক্তচাপ দুটি সংখ্যা — ওপরে সিস্টোলিক (হৃদযন্ত্র কোঁচকানোর সময়), নিচে ডায়াস্টোলিক (বিশ্রামের সময়) — এবং এর একক mmHg।",
+      "বেশি হলেও সাধারণত লক্ষণ থাকে না; হৃদযন্ত্র, কিডনি, মস্তিষ্ক ও চোখের ক্ষতি বছরের পর বছর নিঃশব্দে জমতে থাকে।",
+      "লবণ, বাড়তি ওজন, তামাক, মদ, কম নড়াচড়া, দীর্ঘস্থায়ী স্ট্রেস, পারিবারিক ইতিহাস ও বয়স — সবই ঝুঁকি বাড়ায়।",
+      "নিয়ন্ত্রণে থাকে জীবনযাত্রার বদলের সঙ্গে ডাক্তারের লেখা অনুযায়ী ওষুধ, আর নিয়মিত মাপা ও ফলো-আপ।",
+      "খুব বেশি রক্তচাপের সঙ্গে তীব্র মাথাব্যথা, বুকে ব্যথা, দম বন্ধ ভাব, দৃষ্টির পরিবর্তন বা দুর্বলতা জরুরি অবস্থা — ৯৯৯-এ ফোন করুন।",
     ],
     sections: [
       {
@@ -622,6 +686,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "হালকা পোড়ার প্রাথমিক চিকিৎসা",
     summary:
       "What to do in the first minutes after a minor burn — cooling, covering, and what to avoid — plus how to recognise the burns that are not minor at all.",
+    summaryBn: "হালকা পোড়ার প্রথম কয়েক মিনিটে কী করবেন — ঠান্ডা করা, ঢেকে দেওয়া, আর কী এড়িয়ে চলবেন — সঙ্গে কোন পোড়া আসলে হালকা নয়, তা চেনার উপায়।",
     category: "first-aid",
     keyPoints: [
       "Cool the burn under gently running cool water for 10 to 20 minutes — the single most useful step in burn first aid.",
@@ -629,6 +694,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Cover loosely with clean, non-fluffy cloth or cling film. Never use ice, toothpaste, oil or lotion, and never pop blisters.",
       "A pharmacist can advise on simple pain relief and suitable dressings for a minor burn.",
       "Burns larger than the person's palm, or on the face, hands, feet, genitals or joints — and all electrical and chemical burns — are not minor: seek care.",
+    ],
+    keyPointsBn: [
+      "পোড়া জায়গায় মৃদু গড়িয়ে পড়া ঠান্ডা পানি দিয়ে ১০ থেকে ২০ মিনিট ঠান্ডা করুন — পোড়ার প্রাথমিক চিকিৎসায় এটিই সবচেয়ে কার্যকর ধাপ।",
+      "ফোলা শুরু হওয়ার আগেই পোড়া জায়গার কাছের আংটি, ঘড়ি বা চুড়ি খুলে নিন।",
+      "পরিষ্কার, রোয়া-ছাড়া কাপড় বা ক্লিং ফিল্ম দিয়ে ঢিলেভাবে ঢেকে দিন। বরফ, টুথপেস্ট, তেল বা লোশন কখনোই ব্যবহার করবেন না, আর ফোসকা ফাটাবেন না।",
+      "হালকা পোড়ার ব্যথা কমানো ও উপযুক্ত ব্যান্ডেজ নিয়ে ফার্মাসিস্ট পরামর্শ দিতে পারেন।",
+      "রোগীর হাতের তালুর চেয়ে বড় পোড়া, মুখ, হাত, পা, যৌনাঙ্গ বা জয়েন্টের পোড়া — এবং সব বৈদ্যুতিক ও রাসায়নিক পোড়া — হালকা নয়: চিকিৎসা নিন।",
     ],
     sections: [
       {
@@ -697,6 +769,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "কাটা ঘা ও রক্তপাতের প্রাথমিক চিকিৎসা",
     summary:
       "Most cuts stop bleeding with firm pressure and a little patience. Here is the correct technique, how to care for the wound afterwards, and the signs that a cut needs professional care.",
+    summaryBn: "বেশিরভাগ কাটা জায়গায় জোরে চাপ দিলে আর একটু ধৈর্য নিলেই রক্ত বন্ধ হয়। সঠিক পদ্ধতি কী, পরে ক্ষতস্থানের যত্ন কীভাবে করবেন, আর কোন লক্ষণে ডাক্তার দেখাতে হবে — সবই এখানে।",
     category: "first-aid",
     keyPoints: [
       "Press firmly and continuously on the wound with a clean cloth for at least ten minutes — without lifting to peek.",
@@ -704,6 +777,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "Once bleeding has stopped, clean gently with clean water, cover, and change the dressing daily.",
       "Spurting blood, bleeding that will not stop after 10 to 15 minutes of firm pressure, deep or gaping edges, or an embedded object all mean: seek care.",
       "Never remove an embedded object — stabilise it and get help.",
+    ],
+    keyPointsBn: [
+      "পরিষ্কার কাপড় দিয়ে ক্ষতস্থানে অন্তত দশ মিনিট টানা জোরে চাপ দিন — দেখার জন্য হাত তুলবেন না।",
+      "রক্ত ভিজে গেলে ওপরে আরেকটি স্তর কাপড় বসান; হাত-পা হৃদযন্ত্রের উচ্চতার ওপরে তুলে রাখলেও উপকার মেলে।",
+      "রক্ত বন্ধ হলে পরিষ্কার পানি দিয়ে আলতো ধুয়ে ঢেকে দিন, আর প্রতিদিন ব্যান্ডেজ বদলান।",
+      "রক্ত ছিটকে বের হওয়া, ১০-১৫ মিনিট জোরে চাপ দেওয়ার পরও রক্ত না থামা, ক্ষত গভীর বা ফাঁকা হওয়া, বা ভেতরে কিছু গেঁথে যাওয়া — যেকোনো ক্ষেত্রেই ডাক্তার দেখান।",
+      "গেঁথে থাকা বস্তু কখনোই নিজে টেনে তুলবেন না — তা যেভাবে আছে আটকে রেখে সাহায্য নিন।",
     ],
     sections: [
       {
@@ -771,6 +851,7 @@ export const ARTICLES_BATCH2: Article[] = [
     titleBn: "সিবিসি রিপোর্ট বোঝা: সম্পূর্ণ রক্ত পরীক্ষার ব্যাখ্যা",
     summary:
       "The complete blood count is the world's most common blood test. Here is what it actually measures, what the three cell lines mean, and why a doctor — not the report alone — interprets it.",
+    summaryBn: "সম্পূর্ণ রক্ত পরীক্ষা (সিবিসি) পৃথিবীতে সবচেয়ে বেশি করা রক্ত পরীক্ষা। এটি আসলে কী মাপে, তিন শ্রেণির রক্তকণা কী বোঝায়, আর কেন রিপোর্টের ব্যাখ্যা দেন ডাক্তার — রিপোর্ট একা নয় — তা জানুন।",
     category: "medical-tests",
     keyPoints: [
       "A CBC (complete blood count) measures red cells, white cells, haemoglobin and platelets from a small blood sample.",
@@ -778,6 +859,13 @@ export const ARTICLES_BATCH2: Article[] = [
       "White cell counts hint at infection or inflammation, but are never a diagnosis on their own.",
       "Platelets help clotting; they commonly fall in dengue, which is why doctors repeat the test during dengue season.",
       "Borderline results are common and usually mean little alone — values are always read against the lab's own reference range, your age, sex and symptoms.",
+    ],
+    keyPointsBn: [
+      "সিবিসি (সম্পূর্ণ রক্ত পরীক্ষা) অল্প একটু রক্ত নিয়ে লোহিত কণিকা, শ্বেত কণিকা, হিমোগ্লোবিন ও প্লেটলেট মাপে।",
+      "হিমোগ্লোবিন কম থাকলে রক্তস্বল্পতার আভাস মেলে — বাংলাদেশে খুবই সাধারণ, বিশেষত নারী ও শিশুদের মধ্যে।",
+      "শ্বেত কণিকার মান সংক্রমণ বা প্রদাহের ইঙ্গিত দিতে পারে, তবে একা তা কখনোই রোগ নির্ণয় নয়।",
+      "প্লেটলেট রক্ত জমাট বাঁধাতে সাহায্য করে; ডেঙ্গুতে এর মান কমে যায় বলেই ডেঙ্গুর মৌসুমে ডাক্তাররা পরীক্ষাটি আবার করান।",
+      "সীমান্তবর্তী ফল সাধারণ এবং একা তেমন কিছুই বোঝায় না — মান সবসময় পড়া হয় ল্যাবের নিজস্ব রেফারেন্স রেঞ্জ, বয়স, লিঙ্গ ও লক্ষণ মিলিয়ে।",
     ],
     sections: [
       {

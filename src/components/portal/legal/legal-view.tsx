@@ -60,7 +60,8 @@ function formatUpdated(iso: string, lang: Lang): string {
 export default function LegalCenterView({ doc }: { doc?: string }) {
   useTrackPageView(`legal-${doc ?? "terms"}`);
   const lang = useAppStore((s) => s.lang);
-  const locale = (lang ?? "en") as LegalLocale;
+  // Legal documents exist in en/bn only — new languages read the English set.
+  const locale: LegalLocale = lang === "bn" ? "bn" : "en";
 
   const active: LegalDocSlug = isLegalDocSlug(doc ?? "")
     ? (doc as LegalDocSlug)

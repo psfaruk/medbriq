@@ -25,12 +25,19 @@ export const ARTICLES_BATCH3: Article[] = [
     title: "How Blood Pressure Readings Are Assessed",
     titleBn: "রক্তচাপের রিডিং কীভাবে মূল্যায়ন করা হয়",
     summary: "An educational overview of what blood pressure numbers represent and why clinicians consider repeat measurements and personal context.",
+    summaryBn: "রক্তচাপের সংখ্যাগুলো আসলে কী বোঝায় এবং কেন চিকিৎসকরা বারবার মাপা মান ও ব্যক্তিগত পরিস্থিতি মিলিয়ে বিবেচনা করেন — শিক্ষণীয় একটি পরিচিতি।",
     category: "medical-conditions",
     keyPoints: [
       "A blood pressure reading is usually recorded as systolic and diastolic numbers.",
       "One reading may not represent a person's usual blood pressure.",
       "Measurement technique, timing and personal circumstances can affect a reading.",
       "A qualified healthcare professional interprets readings over time and in context."
+    ],
+    keyPointsBn: [
+      "রক্তচাপ সাধারণত লেখা হয় সিস্টোলিক ও ডায়াস্টোলিক — এই দুটি সংখ্যায়।",
+      "একবার মাপা মান কারও স্বাভাবিক রক্তচাপের প্রতিনিধিত্ব নাও করতে পারে।",
+      "মাপার পদ্ধতি, সময় ও ব্যক্তিগত পরিস্থিতি মানকে প্রভাবিত করতে পারে।",
+      "সিদ্ধহস্ত স্বাস্থ্যকর্মীই সময়ের সঙ্গে সঙ্গে ও প্রেক্ষাপট মিলিয়ে মানগুলোর ব্যাখ্যা করেন।",
     ],
     sections: [
       { heading: "What the two numbers describe", body: "Blood pressure describes the force of blood against artery walls. It is commonly recorded as two numbers: systolic pressure, measured as the heart beats, and diastolic pressure, measured between beats." },
@@ -71,12 +78,19 @@ export const ARTICLES_BATCH3: Article[] = [
     title: "Electrocardiogram (ECG): What the Test Records",
     titleBn: "ইসিজি (ECG) পরীক্ষা কী তথ্য দেয়",
     summary: "An introduction to the ECG, a test that records the heart's electrical activity and is interpreted alongside a person's symptoms and clinical history.",
+    summaryBn: "ইসিজি-র পরিচিতি — এই পরীক্ষা হৃদযন্ত্রের বৈদ্যুতিক কার্যকলাপ রেকর্ড করে এবং তার ব্যাখ্যা হয় রোগীর লক্ষণ ও চিকিৎসা-ইতিহাসের পাশাপাশি।",
     category: "medical-tests",
     keyPoints: [
       "An ECG records electrical signals produced by the heart.",
       "It is a recording, not a complete picture of every aspect of heart health.",
       "A trained healthcare professional interprets the tracing in context.",
       "An ECG result should not be used alone to make a diagnosis."
+    ],
+    keyPointsBn: [
+      "ইসিজি হৃদযন্ত্রে তৈরি হওয়া বৈদ্যুতিক সংকেত রেকর্ড করে।",
+      "এটি একটি রেকর্ডিং মাত্র; হৃদযন্ত্রের স্বাস্থ্যের প্রতিটি দিকের পূর্ণ ছবি নয়।",
+      "প্রশিক্ষিত স্বাস্থ্যকর্মী প্রেক্ষাপট মিলিয়ে রেকর্ডিংটির ব্যাখ্যা করেন।",
+      "ইসিজির ফল একা ব্যবহার করে রোগ নির্ণয় করা উচিত নয়।",
     ],
     sections: [
       { heading: "What is an ECG?", body: "An electrocardiogram, often shortened to ECG or EKG, records the electrical activity of the heart over a short period. It is a commonly used investigation in clinical settings." },
@@ -117,12 +131,19 @@ export const ARTICLES_BATCH3: Article[] = [
     title: "MRI Scan: A Patient-Friendly Overview",
     titleBn: "এমআরআই (MRI) স্ক্যান সম্পর্কে ধারণা",
     summary: "Learn what magnetic resonance imaging is used to create, why a clinician may request it, and why the images need professional interpretation.",
+    summaryBn: "এমআরআই দিয়ে কী তৈরি করা হয়, চিকিৎসক কেন এটি লিখতে পারেন এবং কেন ছবিগুলোর ব্যাখ্যায় পেশাদার দরকার — জেনে নিন।",
     category: "medical-tests",
     keyPoints: [
       "MRI uses a strong magnetic field and radio waves to create detailed images.",
       "MRI does not use ionising radiation.",
       "The scan is selected for particular clinical questions; it is not required for every symptom.",
       "Patients should tell the imaging team about implants or metal fragments before the appointment."
+    ],
+    keyPointsBn: [
+      "এমআরআই শক্তিশালী চুম্বকক্ষেত্র ও রেডিও তরঙ্গ ব্যবহার করে বিস্তারিত ছবি তৈরি করে।",
+      "এমআরআই-তে আয়নিত বিকিরণ ব্যবহার হয় না।",
+      "নির্দিষ্ট চিকিৎসা প্রশ্নের জন্যই এই স্ক্যান বাছা হয়; প্রতিটি উপসর্গে এটি লাগে না।",
+      "শরীরে ইমপ্লান্ট বা ধাতব টুকরা থাকলে সাক্ষাতের আগেই ইমেজিং দলকে জানান।",
     ],
     sections: [
       { heading: "What is an MRI?", body: "Magnetic resonance imaging (MRI) is an imaging method that uses a strong magnetic field and radiofrequency energy to create detailed pictures of structures inside the body." },
@@ -162,12 +183,19 @@ export const ARTICLES_BATCH3: Article[] = [
     title: "Understanding a Hospital Referral",
     titleBn: "হাসপাতালে রেফারেল কীভাবে কাজ করে",
     summary: "A practical overview of why a healthcare professional may refer someone to another service, what information may be shared, and what questions patients can ask.",
+    summaryBn: "স্বাস্থ্যকর্মী কেন অন্য সেবায় রেফার করতে পারেন, কোন কোন তথ্য শেয়ার হতে পারে এবং রোগী কী কী জিজ্ঞেস করতে পারেন — ব্যবহারিক একটি পরিচিতি।",
     category: "care-processes",
     keyPoints: [
       "A referral connects a person with another clinician, department or service.",
       "The reason for referral and the urgency should be explained by the referring professional.",
       "Patients can ask what documents to bring and how they will hear about the appointment.",
       "A referral is part of care coordination, not a diagnosis by itself."
+    ],
+    keyPointsBn: [
+      "রেফারেল রোগীকে অন্য চিকিৎসক, বিভাগ বা সেবার সঙ্গে সংযুক্ত করে।",
+      "রেফারের কারণ ও তা কতটা জরুরি — ব্যাখ্যা করে দেওয়ার দায়িত্ব যিনি রেফার করছেন তাঁরই।",
+      "রোগী জিজ্ঞেস করতে পারেন কোন কোন কাগজ সঙ্গে নিতে হবে এবং সাক্ষাতের খবর কীভাবে পাবেন।",
+      "রেফারেল চিকিৎসার সমন্বয়ের অংশ, একা কোনো রোগ নির্ণয় নয়।",
     ],
     sections: [
       { heading: "What is a referral?", body: "A referral is a request for another healthcare professional or service to assess or support a person's care. It may be made for specialist opinion, an investigation or a service not provided at the first point of contact." },
@@ -207,12 +235,19 @@ export const ARTICLES_BATCH3: Article[] = [
     title: "What to Expect at an Outpatient Appointment",
     titleBn: "বহির্বিভাগে চিকিৎসকের অ্যাপয়েন্টমেন্টে কী হয়",
     summary: "A step-by-step, non-clinical explanation of a typical outpatient visit, from registration and discussion to follow-up arrangements.",
+    summaryBn: "বহির্বিভাগীয় সাক্ষাতে সাধারণত কী হয় — রেজিস্ট্রেশন ও আলোচনা থেকে ফলো-আপ ব্যবস্থা পর্যন্ত — ধাপে ধাপে, সহজ ভাষায় ব্যাখ্যা।",
     category: "care-processes",
     keyPoints: [
       "Outpatient appointments usually do not require an overnight hospital stay.",
       "The care team may ask about symptoms, previous reports and relevant medical history.",
       "Patients can bring a trusted support person where appropriate and permitted.",
       "Before leaving, confirm the next step and how to obtain results."
+    ],
+    keyPointsBn: [
+      "বহির্বিভাগীয় সাক্ষাতের জন্য সাধারণত হাসপাতালে রাত কাটাতে হয় না।",
+      "চিকিৎসা দল লক্ষণ, আগের রিপোর্ট ও সংশ্লিষ্ট চিকিৎসা-ইতিহাস জানতে চাইতে পারে।",
+      "উপযুক্ত ও অনুমোদিত হলে রোগী বিশ্বস্ত কাউকে সঙ্গে আনতে পারেন।",
+      "ফেরার আগে নিশ্চিত হয়ে নিন পরের ধাপ কী এবং রিপোর্ট কীভাবে পাবেন।",
     ],
     sections: [
       { heading: "Before the visit", body: "Check the appointment time and location. Keep relevant previous reports and a list of current medicines available if the clinic asks for them. Contact the clinic in advance if you need accessibility or language support." },

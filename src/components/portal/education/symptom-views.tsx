@@ -28,7 +28,7 @@ import {
   useTrackPageView,
 } from "../shared";
 
-type ListResponse = { items: { slug: string; title: string; titleBn: string | null; summary: string; category: string | null; image: string | null; imageAlt: string | null; imageAttribution: string | null }[]; total: number; searchTotal: number; categoryCounts: Record<string, number>; pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }; disclaimer: string };
+type ListResponse = { items: { slug: string; title: string; titleBn: string | null; summary: string; summaryBn?: string | null; category: string | null; image: string | null; imageAlt: string | null; imageAttribution: string | null }[]; total: number; searchTotal: number; categoryCounts: Record<string, number>; pagination?: { page: number; totalPages: number; hasNextPage: boolean; hasPreviousPage: boolean }; disclaimer: string };
 type DetailResponse = { guide: SymptomGuide; disclaimer: string };
 
 const SYMPTOM_CATEGORIES = [
@@ -177,7 +177,7 @@ export function SymptomsHomeView() {
                     {lang === "bn" && s.titleBn ? s.titleBn : s.title}
                   </h2>
                   <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                    {s.summary}
+                    {lang === "bn" && s.summaryBn ? s.summaryBn : s.summary}
                   </p>
                   {s.imageAttribution && (
                     <span className="mt-1 text-[10px] text-muted-foreground">
@@ -274,7 +274,7 @@ Educational visual — AI-generated illustration, not a diagnosis
           <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground sm:text-3xl">
             {lang === "bn" && guide.titleBn ? guide.titleBn : guide.title}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{guide.summary}</p>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">{lang === "bn" && guide.summaryBn ? guide.summaryBn : guide.summary}</p>
 
           <div className="mt-5 space-y-3">
             <EducationNotice />

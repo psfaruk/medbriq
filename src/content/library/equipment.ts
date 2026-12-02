@@ -31,6 +31,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Anyone can use a home monitor after reading the instructions; clinics use professional-grade versions.",
     summary:
       "A device that measures the pressure of blood in the arteries. Home monitoring can help track blood pressure over time when done correctly — but a single reading never makes a diagnosis.",
+    summaryBn: "ধমনীতে রক্তের চাপ মাপার একটি যন্ত্র। সঠিক নিয়মে মাপলে বাড়িতে নিয়মিত রক্তচাপ পর্যবেক্ষণ করা যায় — তবে মাত্র একবারের মাপ দিয়ে কখনোই রোগ নির্ণয় করা যায় না।",
     whatItIs:
       "A blood pressure monitor (sphygmomanometer) measures how hard your blood pushes against artery walls when the heart beats (systolic) and rests between beats (diastolic). Digital upper-arm monitors are the most common type for home use; they display two numbers, for example '120/80 mmHg'.",
     whatItMeasures:
@@ -98,6 +99,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Patients and carers after basic training from a nurse or diabetes educator.",
     summary:
       "A small device that measures blood glucose from a tiny finger-prick drop of blood. It helps people with diabetes track their levels — readings guide decisions made together with a doctor.",
+    summaryBn: "আঙুলের ডগায় ফুটিয়ে নেওয়া সামান্য এক ফোঁট রক্ত থেকে রক্তে চিনির (গ্লুকোজ) পরিমাণ মাপার ছোট একটি যন্ত্র। এটি ডায়াবেটিস রোগীদের নিজের মাত্রা জানতে সাহায্য করে — রিডিং দেখে ডাক্তারের সাথে আলোচনা করে সিদ্ধান্ত নিতে হয়।",
     whatItIs:
       "A glucometer is a pocket-sized electronic device that estimates the glucose (sugar) level in a small drop of blood, usually taken from a fingertip with a single-use lancet. A test strip absorbs the drop and the meter displays a number within seconds, typically in mmol/L or mg/dL.",
     whatItMeasures:
@@ -166,6 +168,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Anyone — follow the device instructions for under-arm, oral or forehead use.",
     summary:
       "A thermometer measures body temperature. Digital thermometers are the safe household standard today — accurate technique matters more than the exact device type.",
+    summaryBn: "থার্মোমিটার শরীরের তাপমাত্রা মাপে। আজকাল ডিজিটাল থার্মোমিটারই ঘরে ব্যবহারের নিরাপদ মানদণ্ড — যন্ত্রের ধরনের চেয়ে সঠিক নিয়মে মাপা অনেক বেশি গুরুত্বপূর্ণ।",
     whatItIs:
       "A thermometer measures body temperature. Digital electronic thermometers (used under the tongue, in the armpit, or rectally for infants) have replaced older mercury thermometers, which should never be used at home because broken mercury is toxic. Non-contact infrared forehead thermometers are also common.",
     whatItMeasures:
@@ -230,6 +233,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Patients and carers can use it; readings are interpreted with clinical advice.",
     summary:
       "A clip-on device that estimates blood oxygen and pulse rate. Useful for monitoring breathing conditions — but it has real limits, and a normal reading never overrides struggling to breathe.",
+    summaryBn: "আঙুলে লাগানোর একটি ছোট যন্ত্র, যা রক্তে অক্সিজেনের মাত্রা ও নাড়ির গতি আন্দাজ করে। শ্বাস-সংক্রান্ত অবস্থা পর্যবেক্ষণে এটি কাজে লাগে — তবে এর সীমাবদ্ধতাও আছে; রিডিং স্বাভাবিক এলেও কেউ যদি দম নিতে কষ্ট করেন, তাহলে সেটিই মুখ্য বিবেচনা করতে হবে।",
     whatItIs:
       "A pulse oximeter is a small clip — usually placed on a fingertip — that shines light through the skin to estimate the percentage of oxygen-carrying hemoglobin in the blood (SpO₂) along with the pulse rate. It is painless and gives a reading within seconds.",
     whatItMeasures:
@@ -292,6 +296,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Trained technicians or nurses record the ECG; doctors interpret the tracing.",
     summary:
       "An electrocardiogram records the heart's electrical activity. It is a professional diagnostic test — this guide explains what it does and does not show.",
+    summaryBn: "ইসিজি (ইলেকট্রোকার্ডিওগ্রাম) হৃদযন্ত্রের বৈদ্যুতিক কার্যকলাপ রেকর্ড করে। এটি পেশাদার একটি নির্ণয় পরীক্ষা — এই নির্দেশিকায় জানানো হয়েছে এটি কী দেখায় আর কী দেখায় না।",
     whatItIs:
       "An ECG (electrocardiogram) machine records the tiny electrical signals that make the heart beat, through electrodes placed on the chest, arms and legs. The result is a printed or digital tracing that doctors read to assess heart rhythm and other cardiac information. ECGs are performed in hospitals, clinics and diagnostic centers by trained staff.",
     whatItMeasures:
@@ -354,6 +359,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Patients and parents after instruction; the medicine and dosage are always prescribed by a doctor.",
     summary:
       "A machine that turns liquid medicine into a fine mist to inhale through a mask or mouthpiece. It is a delivery device for prescribed medicines — this guide explains safe general use.",
+    summaryBn: "তরল ওষুধকে সূক্ষ্ম কণায় পরিণত করে মাস্ক বা মুখে লাগানো পাইপের মাধ্যমে শ্বাসের সাথে ভেতরে নেওয়ার একটি যন্ত্র। এটি ডাক্তারের নির্ধারিত ওষুধ দেওয়ার একটি মাধ্যম মাত্র — নিরাপদে ব্যবহারের সাধারণ নিয়ম এই নির্দেশিকায় ব্যাখ্যা করা হয়েছে।",
     whatItIs:
       "A nebulizer is a device that converts a liquid medicine into a fine mist, which the person inhales through a mask or mouthpiece over several minutes. It is often used for asthma and other breathing conditions, especially in young children or during acute breathing difficulty, and sometimes for inhalation therapies prescribed by doctors.",
     whatItMeasures:
@@ -415,6 +421,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     relatedSpecialties: ["Medicine & Diabetology", "Cardiology", "Pediatrics"],
     summary:
       "The stethoscope lets health professionals listen to the heart, lungs and other internal sounds. It is a professional assessment tool — here is what it is actually for.",
+    summaryBn: "স্টেথোস্কোপ দিয়ে স্বাস্থ্যকর্মীরা হৃদযন্ত্র, ফুসফুস ও শরীরের ভেতরের অন্যান্য শব্দ শোনেন। এটি পেশাদার পরীক্ষার একটি যন্ত্র — এর আসল ব্যবহার কী, তা এখানে জানানো হয়েছে।",
     whatItIs:
       "A stethoscope is the classic medical instrument that clinicians use to listen to sounds inside the body — the heart and lungs most commonly, but also blood flow in vessels and sounds in the abdomen. The sounds heard through it are interpreted alongside everything else the clinician observes.",
     whatItMeasures:
@@ -468,6 +475,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     whoOperates: "Anyone — used at home, in clinics and in child-growth programmes.",
     summary:
       "A weighing scale measures body weight. Simple, useful for tracking trends over time — and best interpreted as part of the bigger health picture.",
+    summaryBn: "ওজন মাপার যন্ত্র শরীরের ওজন মাপে। সহজ এবং সময়ের সাথে ওজনের ধারা জানতে কাজে লাগে — তবে এটিকে সামগ্রিক স্বাস্থ্যের ছবির একটি অংশ হিসেবেই বিবেচনা করা উচিত।",
     whatItIs:
       "A scale measures body weight. Modern digital scales show weight precisely; some also estimate body composition (body fat percentage, etc.) by sending a tiny harmless electrical signal through the body — those extra estimates are rough and not medical measurements.",
     whatItMeasures:
@@ -529,6 +537,7 @@ export const EQUIPMENT_GUIDES: EquipmentGuide[] = [
     relatedSpecialties: ["Radiology & Imaging", "Medicine & Diabetology"],
     summary:
       "X-rays, ultrasound and CT scans let doctors see inside the body in different ways. Ordered by clinicians for specific questions — here is what each one does in plain language.",
+    summaryBn: "এক্স-রে, আল্ট্রাসাউন্ড ও সিটি স্ক্যান ভিন্ন ভিন্নভাবে শরীরের ভেতর দেখার সুযোগ দেয়। ডাক্তাররা নির্দিষ্ট প্রয়োজনে এই পরীক্ষাগুলো লিখে দেন — সহজ ভাষায় প্রতিটি কী কাজ করে, তা এখানে বোঝানো হয়েছে।",
     whatItIs:
       "Medical imaging machines create pictures of the inside of the body: X-rays (radiation images of bones and some tissues), ultrasound (sound-wave images, live and radiation-free), and CT scans (detailed layered X-ray images). MRI uses magnetic fields; it is another common form of imaging. Each answers different clinical questions.",
     whatItMeasures:

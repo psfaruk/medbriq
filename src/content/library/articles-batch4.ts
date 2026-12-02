@@ -23,12 +23,19 @@ export const ARTICLES_BATCH4: Article[] = [
     title: "Understanding Asthma",
     titleBn: "অ্যাজমা বা হাঁপানি সম্পর্কে জানা",
     summary: "A patient-friendly overview of asthma, a long-term airway condition whose symptoms can vary and should be assessed by a qualified health professional.",
+    summaryBn: "হাঁপানি নিয়ে সহজ ভাষায় পরিচিতি — এটি শ্বাসনালীর দীর্ঘমেয়াদি অবস্থা, যার লক্ষণ বদলাতে পারে এবং যার মূল্যায়ন দরকার যোগ্য স্বাস্থ্যকর্মীর।",
     category: "medical-conditions",
     keyPoints: [
       "Asthma involves inflammation and narrowing of the airways.",
       "Cough, wheeze, chest tightness and breathlessness can occur, but these symptoms may have other causes.",
       "Symptoms and triggers vary between people and over time.",
       "A clinician can explain assessment, an individual care plan and when urgent help is needed."
+    ],
+    keyPointsBn: [
+      "হাঁপানিতে শ্বাসনালীতে প্রদাহ হয় এবং শ্বাসনালী সরু হয়ে আসে।",
+      "কাশি, শ্বাসে শোঁ শোঁ শব্দ, বুকে চাপ ও দম বন্ধ ভাব হতে পারে, তবে এই লক্ষণের অন্য কারণও থাকতে পারে।",
+      "লক্ষণ ও উত্তেজক বিষয় মানুষভেদে ও সময়ের সঙ্গে বদলায়।",
+      "মূল্যায়ন, ব্যক্তিগত চিকিৎসা পরিকল্পনা এবং কখন জরুরি সাহায্য দরকার — সবই চিকিৎসক ব্যাখ্যা করতে পারেন।",
     ],
     sections: [
       { heading: "What is asthma?", body: "Asthma is a chronic condition affecting the airways in the lungs. Inflammation and tightening around the airways can make it harder for air to move in and out. Symptoms may come and go, and their pattern differs from person to person." },
@@ -68,12 +75,19 @@ export const ARTICLES_BATCH4: Article[] = [
     title: "Understanding Chronic Obstructive Pulmonary Disease (COPD)",
     titleBn: "সিওপিডি (COPD) সম্পর্কে জানা",
     summary: "An accessible introduction to COPD, a group of long-term lung problems that restrict airflow and can affect everyday breathing.",
+    summaryBn: "সিওপিডি-র সহজ পরিচিতি — এটি ফুসফুসের কিছু দীর্ঘমেয়াদি সমস্যার সমষ্টি, যা বাতাসের চলাচল সীমিত করে এবং দৈনন্দিন শ্বাস-প্রশ্বাসে প্রভাব ফেলতে পারে।",
     category: "medical-conditions",
     keyPoints: [
       "COPD causes persistent airflow limitation and breathing problems.",
       "Long-term exposure to tobacco smoke and air pollution are important risk factors.",
       "Symptoms can include ongoing cough, phlegm, wheeze, breathlessness and tiredness.",
       "A clinician can assess symptoms and explain suitable care and support."
+    ],
+    keyPointsBn: [
+      "সিওপিডি-তে বাতাসের চলাচল দীর্ঘস্থায়ীভাবে সীমিত হয় এবং শ্বাসকষ্ট দেখা দেয়।",
+      "দীর্ঘদিন তামাকের ধোঁয়া ও বায়ুদূষণের সংস্পর্শ গুরুত্বপূর্ণ ঝুঁকি।",
+      "লক্ষণের মধ্যে থাকতে পারে দীর্ঘস্থায়ী কাশি, কফ, শ্বাসে শোঁ শোঁ শব্দ, দম বন্ধ ভাব ও ক্লান্তি।",
+      "লক্ষণ মূল্যায়ন করে উপযুক্ত চিকিৎসা ও সহায়তার কথা চিকিৎসক বলতে পারেন।",
     ],
     sections: [
       { heading: "What is COPD?", body: "Chronic obstructive pulmonary disease is a long-term lung condition that makes it harder for air to flow out of the lungs. The term includes conditions such as emphysema and chronic bronchitis. The amount of impact can vary between people." },
@@ -114,12 +128,19 @@ export const ARTICLES_BATCH4: Article[] = [
     title: "Understanding Chronic Kidney Disease",
     titleBn: "দীর্ঘস্থায়ী কিডনি রোগ সম্পর্কে জানা",
     summary: "A plain-language guide to chronic kidney disease, why it can be difficult to notice early, and how health professionals assess kidney function.",
+    summaryBn: "দীর্ঘস্থায়ী কিডনি রোগ নিয়ে সহজ ভাষার নির্দেশিকা — কেন শুরুতে তা ধরা কঠিন এবং স্বাস্থ্যকর্মীরা কিডনির কার্যক্ষমতা কীভাবে মূল্যায়ন করেন।",
     category: "medical-conditions",
     keyPoints: [
       "Chronic kidney disease involves lasting changes in kidney structure or function.",
       "Early stages may have few or no noticeable symptoms.",
       "Blood and urine tests help clinicians assess kidney health over time.",
       "Diabetes and high blood pressure are important conditions associated with kidney disease."
+    ],
+    keyPointsBn: [
+      "দীর্ঘস্থায়ী কিডনি রোগে কিডনির গঠন বা কার্যক্ষমতায় স্থায়ী পরিবর্তন আসে।",
+      "শুরুর দিকে লক্ষণ কম থাকে বা একেবারেই না-ও থাকতে পারে।",
+      "রক্ত ও প্রস্রাব পরীক্ষা সময়ের সঙ্গে কিডনির স্বাস্থ্য মূল্যায়নে সাহায্য করে।",
+      "ডায়াবেটিস ও উচ্চ রক্তচাপ কিডনি রোগের সঙ্গে জড়িত দুটি গুরুত্বপূর্ণ রোগ।",
     ],
     sections: [
       { heading: "What do the kidneys do?", body: "The kidneys filter waste and extra fluid from the blood and help maintain the body's internal balance. Chronic kidney disease means that kidney structure or function has been abnormal for a prolonged period. It can range from mild changes to severe loss of kidney function." },
@@ -159,12 +180,19 @@ export const ARTICLES_BATCH4: Article[] = [
     title: "Understanding Stroke",
     titleBn: "স্ট্রোক সম্পর্কে জানা",
     summary: "A patient-friendly explanation of stroke, common warning signs, risk factors and why suspected stroke requires immediate emergency care.",
+    summaryBn: "স্ট্রোক নিয়ে সহজ ব্যাখ্যা — সাধারণ সতর্ক লক্ষণ, ঝুঁকির কারণ এবং কেন স্ট্রোকের সন্দেহ হলে সঙ্গে সঙ্গে জরুরি চিকিৎসা দরকার।",
     category: "medical-conditions",
     keyPoints: [
       "A stroke occurs when blood supply to part of the brain is interrupted or a brain blood vessel bleeds.",
       "Warning signs can begin suddenly and may include facial weakness, arm weakness, speech difficulty or loss of balance.",
       "A suspected stroke is an emergency; do not wait for symptoms to pass.",
       "High blood pressure is an important risk factor that can be discussed with a healthcare professional."
+    ],
+    keyPointsBn: [
+      "মস্তিষ্কের কোনো অংশে রক্ত সরবরাহ ব্যাহত হলে বা মস্তিষ্কের কোনো রক্তনালী ফেটে গেলে স্ট্রোক হয়।",
+      "সতর্ক লক্ষণ হঠাৎ শুরু হতে পারে — মুখ বাঁকা হয়ে যাওয়া, হাতে দুর্বলতা, কথা বলতে কষ্ট বা ভারসাম্য হারানো।",
+      "স্ট্রোকের সন্দেহ নিজেই একটি জরুরি অবস্থা; লক্ষণ নিজে থেকে সেরে যাওয়ার অপেক্ষায় থাকবেন না।",
+      "উচ্চ রক্তচাপ একটি গুরুত্বপূর্ণ ঝুঁকির কারণ, যা নিয়ে স্বাস্থ্যকর্মীর সঙ্গে আলোচনা করা যায়।",
     ],
     sections: [
       { heading: "What is a stroke?", body: "A stroke is a medical emergency involving a sudden problem with blood flow to the brain. It can happen when a blood vessel is blocked or when a blood vessel bleeds. The effects depend on which part of the brain is affected and how quickly care is provided." },
@@ -205,12 +233,19 @@ export const ARTICLES_BATCH4: Article[] = [
     title: "Understanding a Heart Attack",
     titleBn: "হার্ট অ্যাটাক সম্পর্কে জানা",
     summary: "An accessible overview of heart attack warning signs, common risk factors and why immediate emergency medical assessment is important.",
+    summaryBn: "হার্ট অ্যাটাকের সতর্ক লক্ষণ, সাধারণ ঝুঁকির কারণ এবং কেন তাৎক্ষণিক জরুরি চিকিৎসা মূল্যায়ন জরুরি — সহজ ভাষায় একটি ধারণা।",
     category: "medical-conditions",
     keyPoints: [
       "A heart attack happens when blood flow to part of the heart muscle is suddenly reduced or blocked.",
       "Chest discomfort is common, but symptoms can differ between people.",
       "Shortness of breath, nausea, sweating or discomfort in the arm, jaw or back can also occur.",
       "Possible heart attack symptoms need immediate emergency medical care."
+    ],
+    keyPointsBn: [
+      "হৃদপেশির কোনো অংশে রক্ত প্রবাহ হঠাৎ কমে গেলে বা বন্ধ হয়ে গেলে হার্ট অ্যাটাক হয়।",
+      "বুকে অস্বস্তি সাধারণ, তবে লক্ষণ মানুষভেদে আলাদা হতে পারে।",
+      "দম বন্ধ ভাব, বমি বমি ভাব, ঘাম বা হাত, চোয়াল ও পিঠে অস্বস্তিও দেখা দিতে পারে।",
+      "হার্ট অ্যাটাকের সম্ভাব্য লক্ষণ দেখা দিলে সঙ্গে সঙ্গে জরুরি চিকিৎসা নিতে হবে।",
     ],
     sections: [
       { heading: "What is a heart attack?", body: "A heart attack, also called a myocardial infarction, occurs when blood flow to part of the heart muscle is suddenly interrupted. The heart muscle may be damaged when it does not receive enough oxygen. A heart attack is different from cardiac arrest, although one can sometimes lead to the other." },

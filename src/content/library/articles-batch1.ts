@@ -30,12 +30,19 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "নিরাপদ খাবার পানি: বাড়িতে করণীয়",
     summary:
       "In Bangladesh, unsafe drinking water is a common cause of illness. Boiling water at a rolling boil for one minute and storing it in a covered, narrow-mouthed container are two simple habits that protect the whole family.",
+    summaryBn: "বাংলাদেশে অনিরাপদ খাওয়ার পানি অসুস্থ হওয়ার একটি সাধারণ কারণ। পানি ভালোভাবে ফুটিয়ে এক মিনিট রাখা এবং ঢাকনাযুক্ত, সরু মুখের পাত্রে সংরক্ষণ করা — এই দুটি সহজ অভ্যাসই পুরো পরিবারকে রক্ষা করে।",
     category: "general-health",
     keyPoints: [
       "Water that looks clear can still carry germs — boiling at a rolling boil for at least one minute makes it much safer.",
       "Store drinking water covered, in a narrow-mouthed container, pouring it out or using a dedicated clean ladle.",
       "Boiling matters most when the source is doubtful and during floods, when wells and ponds are easily contaminated.",
       "Home filters help only when cleaned and maintained on schedule; safely stored boiled water is a dependable alternative.",
+    ],
+    keyPointsBn: [
+      "পরিষ্কার দেখায় এমন পানিতেও জীবাণু থাকতে পারে — ভালোভাবে ফুটিয়ে অন্তত এক মিনিট রাখলে পানি অনেক বেশি নিরাপদ হয়।",
+      "খাওয়ার পানি ঢেকে সরু মুখের পাত্রে রাখুন; ঝরে ঢেলে নিন বা শুধু পানির জন্য রাখা পরিষ্কার হাতা ব্যবহার করুন।",
+      "পানির উৎস সন্দেহজনক হলে এবং বন্যার সময় — যখন কুয়া ও পুকুর সহজেই দূষিত হয় — তখনই ফোটানো সবচেয়ে জরুরি।",
+      "ঘরের ফিল্টার নিয়মমতো পরিষ্কার ও রক্ষণাবেক্ষণ করলেই কাজে দেয়; নিরাপদে রাখা ফোটানো পানি একটি নির্ভরযোগ্য বিকল্প।",
     ],
     sections: [
       {
@@ -102,6 +109,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "রোদ ও গরমে সুরক্ষা: গরম মৌসুমে সুস্থ থাকুন",
     summary:
       "Bangladesh summers bring long stretches of heat and humidity. Sensible timing, steady hydration and light clothing prevent most heat illness — and knowing the difference between heat exhaustion and heat stroke tells you exactly when to call for help.",
+    summaryBn: "বাংলাদেশের গ্রীষ্মে দীর্ঘ সময় ধরে গরম ও আর্দ্র আবহাওয়া থাকে। বুদ্ধিমানের মতো সময় নির্বাচন, নিয়মিত পানি পান এবং হালকা পোশাকই বেশিরভাগ তাপজনিত অসুস্থতা ঠেকায় — আর গরমের ক্লান্তি ও হিট স্ট্রোকের পার্থক্য জানা থাকলে কখন সাহায্য ডাকতে হবে তা স্পষ্ট হয়।",
     category: "general-health",
     keyPoints: [
       "Plan outdoor work and travel for early morning or late afternoon, and rest in the shade during the hottest hours.",
@@ -109,6 +117,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Light-coloured, loose clothing helps the body release heat.",
       "Heat exhaustion — heavy sweating, weakness, dizziness, nausea — calls for rest, shade and fluids.",
       "Hot dry skin with confusion or collapse is heat stroke: call 999 immediately. Never leave children in parked vehicles.",
+    ],
+    keyPointsBn: [
+      "বাইরের কাজ ও ভ্রমণ ভোরবেলা বা বিকেলের দিকে সাজান, আর দুপুরের সবচেয়ে গরম সময়ে ছায়ায় বিশ্রাম নিন।",
+      "সারা দিন নিয়মিত পানি পান করুন — খুব তৃষ্ণা লাগার জন্য অপেক্ষা করবেন না।",
+      "হালকা রঙের ঢিলা পোশাক শরীর থেকে তাপ বের হতে সাহায্য করে।",
+      "গরমের ক্লান্তিতে প্রচুর ঘাম, দুর্বলতা, মাথা ঘোরা বা বমি বমি ভাব হয় — তখন দরকার বিশ্রাম, ছায়া ও তরল।",
+      "গরম শুষ্ক গায়ের সঙ্গে বিভ্রান্তি বা অজ্ঞান হয়ে পড়া হিট স্ট্রোকের লক্ষণ: সঙ্গে সঙ্গে ৯৯৯-এ ফোন করুন। থামা গাড়িতে কখনোই শিশুকে একা রাখবেন না।",
     ],
     sections: [
       {
@@ -176,6 +191,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "সুষম খাদ্য: দৈনন্দিন পাতে কী থাকা উচিত",
     summary:
       "A balanced plate does not need expensive foods. Vegetables, protein and staples in sensible proportions — with affordable options like eggs, lentils and seasonal vegetables — meet most families' needs.",
+    summaryBn: "সুষম খাবারের জন্য দামি খাবার লাগে না। বুদ্ধিমানের মতো অনুপাতে সবজি, আমিষ ও প্রধান খাবার — ডিম, ডাল ও মৌসুমি সবজির মতো সাশ্রয়ী বিকল্প সহ — বেশিরভাগ পরিবারের পুষ্টির চাহিদা পূরণ করে।",
     category: "nutrition",
     keyPoints: [
       "At main meals, picture the plate: about half vegetables, a quarter protein, a quarter staples.",
@@ -183,6 +199,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Eggs, lentils, seasonal vegetables and small fish are affordable, nutritious choices in Bangladesh.",
       "Portion awareness — eating slowly and stopping when satisfied — is part of balanced eating.",
       "Variety across the week matters more than any single perfect meal.",
+    ],
+    keyPointsBn: [
+      "মূল বেলার খাবারে পাতের কথা ভাবুন: প্রায় অর্ধেক সবজি, এক-চতুর্থাংশ আমিষ, এক-চতুর্থাংশ প্রধান খাবার।",
+      "WHO-এর সুপারিশ: দিনে অন্তত ৪০০ গ্রাম ফল ও সবজি, আস্ত দানার শস্য এবং বিভিন্ন উৎসের আমিষ।",
+      "ডিম, ডাল, মৌসুমি সবজি ও ছোট মাছ বাংলাদেশে সাশ্রয়ী ও পুষ্টিকর পছন্দ।",
+      "পরিমাণের প্রতি সচেতনতা — ধীরে খাওয়া ও পেট ভরে গেলে থেমে যাওয়া — সুষম খাওয়ারই অংশ।",
+      "সপ্তাহজুড়ে বৈচিত্র্যই বেশি গুরুত্বপূর্ণ; একেকটি নিখুঁত খাবার নয়।",
     ],
     sections: [
       {
@@ -249,6 +272,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "লবণ ও চিনি: কতটুকু খাওয়া ঠিক?",
     summary:
       "WHO advises adults to stay under 5 grams of salt a day and to keep free sugars below 10% of daily energy. Knowing where salt and sugar hide — from chanachur to sweet drinks — makes the limits easier to reach.",
+    summaryBn: "WHO-এর পরামর্শ, প্রাপ্তবয়স্করা দিনে ৫ গ্রামের কম লবণ খাবেন এবং ফ্রি সুগার দৈনিক শক্তির ১০ শতাংশের নিচে রাখবেন। চানাচুর থেকে মিষ্টি পানীয় পর্যন্ত লবণ ও চিনি কোথায় লুকিয়ে থাকে জানলে এই সীমা মেনে চলা সহজ হয়।",
     category: "nutrition",
     keyPoints: [
       "WHO advises adults to keep salt under 5 grams a day — about one level teaspoon, from all sources.",
@@ -256,6 +280,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Free sugars include sugar added to drinks and food, plus honey, syrups and fruit juice — not whole fruit.",
       "Big hidden sources: pickles, chanachur, dried fish, sauces, biscuits and sweet drinks.",
       "Taste before adding salt, swap sweet drinks for water, and check labels when buying packaged foods.",
+    ],
+    keyPointsBn: [
+      "WHO-এর পরামর্শ, প্রাপ্তবয়স্করা দিনে ৫ গ্রামের কম লবণ খাবেন — সব উৎস মিলিয়ে প্রায় এক চা-চামচের সমান।",
+      "ফ্রি সুগার দৈনিক ক্যালরির ১০ শতাংশের নিচে রাখুন; ৫ শতাংশের নিচে হলে আরও ভালো।",
+      "ফ্রি সুগারের মধ্যে পানীয় ও খাবারে মেশানো চিনি, মধু, সিরাপ ও ফলের রস ধরা হয় — আস্ত ফল নয়।",
+      "বড় লুকানো উৎস: আচার, চানাচুর, শুঁটকি, সস, বিস্কুট ও মিষ্টি পানীয়।",
+      "লবণ দেওয়ার আগে স্বাদ নিয়ে দেখুন, মিষ্টি পানীয়ের বদলে পানি পান করুন, আর প্যাকেটজাত খাবার কেনার সময় লেবেল দেখুন।",
     ],
     sections: [
       {
@@ -327,6 +358,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "শরীরচর্চার নির্দেশিকা: কতটুকু সক্রিয় থাকা দরকার",
     summary:
       "WHO's 2020 guidelines set clear targets: 150-300 minutes of moderate activity a week for adults, an hour a day for children, and balance work for older adults. Every movement counts, and it is never too late to start.",
+    summaryBn: "WHO-এর ২০২০ সালের নির্দেশিকায় স্পষ্ট লক্ষ্য দেওয়া আছে: প্রাপ্তবয়স্কদের জন্য সপ্তাহে ১৫০-৩০০ মিনিট মাঝারি মাত্রার শারীরিক কার্যকলাপ, শিশুদের জন্য দিনে এক ঘণ্টা, আর বয়স্কদের জন্য ভারসাম্যের অনুশীলন। প্রতিটি নড়াচড়াই গোনা হয়, আর শুরু করতে কখনোই দেরি হয় না।",
     category: "fitness-exercise",
     keyPoints: [
       "Adults: 150-300 minutes of moderate activity per week, plus muscle-strengthening exercise on at least two days.",
@@ -334,6 +366,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Older adults: add balance and strength activities on three or more days a week to help prevent falls.",
       "If you have been inactive, start with short walks — every movement counts, and consistency beats intensity.",
       "In hot climates, early morning and evening are the safest times for outdoor activity.",
+    ],
+    keyPointsBn: [
+      "প্রাপ্তবয়স্ক: সপ্তাহে ১৫০-৩০০ মিনিট মাঝারি কার্যকলাপ, সঙ্গে অন্তত দুই দিন মাংসপেশি শক্তিশালী করার ব্যায়াম।",
+      "শিশু ও কিশোর: প্রতিদিন গড়ে ৬০ মিনিট মাঝারি থেকে তীব্র মাত্রার শারীরিক কার্যকলাপ।",
+      "বয়স্ক: পড়ে যাওয়া ঠেকাতে সপ্তাহে তিন দিন বা তার বেশি ভারসাম্য ও শক্তি বাড়ানোর কার্যকলাপ যোগ করুন।",
+      "অনেকদিন নড়াচড়া কম থাকলে ছোট ছোট হাঁটা দিয়ে শুরু করুন — প্রতিটি নড়াচড়াই গোনা হয়, আর নিয়মিত থাকা তীব্রতার চেয়ে বেশি কাজে দেয়।",
+      "গরম আবহাওয়ায় বাইরে কার্যকলাপের নিরাপদ সময় ভোর ও সন্ধ্যা।",
     ],
     sections: [
       {
@@ -400,6 +439,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "ঘুমের স্বাস্থ্যকর অভ্যাস: ভালো বিশ্রামের সহজ উপায়",
     summary:
       "Most adults need 7-9 hours of sleep. A consistent schedule, a calm wind-down, and a cool dark room are the foundations of sleeping well — and knowing when to seek help for ongoing sleep trouble.",
+    summaryBn: "বেশিরভাগ প্রাপ্তবয়স্কের ৭-৯ ঘণ্টা ঘুম দরকার। নিয়মিত সময়সূচি, ঘুমের আগে শান্ত প্রস্তুতি এবং ঠান্ডা অন্ধকার ঘর — এগুলোই ভালো ঘুমের ভিত্তি; সঙ্গে জেনে রাখুন, দীর্ঘদিনের ঘুমের সমস্যায় কখন সাহায্য নিতে হয়।",
     category: "sleep",
     keyPoints: [
       "Most adults need 7-9 hours of sleep a night; teenagers and children need more.",
@@ -407,6 +447,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Build a 30-60 minute wind-down, and set aside screens, heavy meals and caffeine before bed.",
       "A dark, quiet, comfortably cool room — plus a mosquito net — supports deeper sleep.",
       "Keep naps short and before mid-afternoon; long or late naps push night sleep away.",
+    ],
+    keyPointsBn: [
+      "বেশিরভাগ প্রাপ্তবয়স্কের রাতে ৭-৯ ঘণ্টা ঘুম দরকার; কিশোর ও শিশুদের আরও বেশি।",
+      "ছুটির দিনেও ঘুমানো ও ওঠার সময় একই রাখুন — শরীর অভ্যস্ত হয় এই ছন্দের সঙ্গে।",
+      "ঘুমের আগে ৩০-৬০ মিনিট শান্ত সময় রাখুন, আর ঘুমাতে যাওয়ার আগে স্ক্রিন, ভারী খাবার ও ক্যাফেইন এড়িয়ে চলুন।",
+      "অন্ধকার, শান্ত ও আরামদায়ক ঠান্ডা ঘর — সঙ্গে মশারি — গভীর ঘুমে সাহায্য করে।",
+      "দুপুরের ঘুম ছোট রাখুন আর বিকালের আগেই সেরে নিন; দীর্ঘ বা দেরিতে নেওয়া ঘুম রাতের ঘুমকে সরিয়ে দেয়।",
     ],
     sections: [
       {
@@ -474,6 +521,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "দৈনন্দিন মানসিক চাপ সামলানোর ব্যবহারিক উপায়",
     summary:
       "Everyday stress is normal, and a handful of habits — routine, movement, connection and paced breathing — keep it manageable. These habits support wellbeing but are not a substitute for professional care when symptoms persist.",
+    summaryBn: "দৈনন্দিন মানসিক চাপ স্বাভাবিক; আর কিছু অভ্যাস — নিয়মিত দিনচর্যা, নড়াচড়া, মানুষের সঙ্গে সংযোগ ও ছন্দময় শ্বাস-প্রশ্বাস — একে নিয়ন্ত্রণে রাখে। এই অভ্যাসগুলো সুস্থতা ধরে রাখতে সাহায্য করে, তবে লক্ষণ দীর্ঘ টানলে পেশাদার সেবার বিকল্প নয়।",
     category: "mental-wellbeing",
     keyPoints: [
       "Stress is a normal response to pressure; it needs attention when it feels constant or starts affecting daily life.",
@@ -481,6 +529,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Paced breathing with a longer exhale calms the body within minutes and works anywhere.",
       "Break big tasks into small steps — progress restores a sense of control.",
       "Limit doom-scrolling; these habits support wellbeing but are not a treatment for anxiety or depression.",
+    ],
+    keyPointsBn: [
+      "চাপের মুখে স্ট্রেস হওয়া স্বাভাবিক প্রতিক্রিয়া; কিন্তু তা সারাক্ষণ অনুভূত হলে বা দৈনন্দিন জীবনে প্রভাব ফেলতে শুরু করলে খেয়াল রাখা দরকার।",
+      "নিয়মিত দিনচর্যা, নিয়মিত নড়াচড়া, পর্যাপ্ত ঘুম আর মানুষের সঙ্গে সংযোগ — এগুলোই ভিত্তি।",
+      "ছন্দময় শ্বাস-প্রশ্বাস — যেখানে শ্বাস ছাড়া হয় বেশি সময় নিয়ে — কয়েক মিনিটেই শরীর শান্ত করে, আর যেকোনো জায়গায় করা যায়।",
+      "বড় কাজকে ছোট ছোট ধাপে ভাগ করুন — এগিয়ে চলা নিয়ন্ত্রণের অনুভূতি ফিরিয়ে আনে।",
+      "নেতিবাচক খবর নিয়ে অবিরাম স্ক্রল করা কমান; এই অভ্যাসগুলো সুস্থতা ধরে রাখতে সাহায্য করে, তবে দুশ্চিন্তা বা বিষণ্নতার চিকিৎসা নয়।",
     ],
     sections: [
       {
@@ -547,12 +602,19 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "কখন মানসিক স্বাস্থ্য সহায়তা নেওয়া উচিত",
     summary:
       "Mental health is health. Persistent low mood, sleep and appetite changes, or being unable to function are signs that professional support may help — and in a crisis, 999 and the government health helpline 16263 are there.",
+    summaryBn: "মানসিক স্বাস্থ্যও স্বাস্থ্যেরই অংশ। দীর্ঘদিনের মন খারাপ থাকা, ঘুম ও ক্ষুধার পরিবর্তন, বা দৈনন্দিন কাজ চালাতে না পারা — এমন লক্ষণে পেশাদার সহায়তা কাজে দিতে পারে; আর সংকটের সময় আছে ৯৯৯ এবং সরকারি স্বাস্থ্য হেল্পলাইন ১৬২৬৩।",
     category: "mental-wellbeing",
     keyPoints: [
       "Mental health conditions are common, treatable health conditions — seeking help is a sign of good sense, not weakness.",
       "Support may help if low mood or loss of interest lasts more than two weeks, or if sleep, appetite or daily functioning clearly change.",
       "You can start by telling a trusted person or your family doctor — being honest about what has changed helps them help you.",
       "In a crisis — thoughts of self-harm — call 999 or the government health helpline 16263 immediately.",
+    ],
+    keyPointsBn: [
+      "মানসিক স্বাস্থ্যের সমস্যা সাধারণ ও চিকিৎসাযোগ্য স্বাস্থ্যসমস্যা — সাহায্য চাওয়া বিচক্ষণতার লক্ষণ, দুর্বলতার নয়।",
+      "মন খারাপ বা আগ্রহ হারানো দুই সপ্তাহের বেশি থাকলে, বা ঘুম, ক্ষুধা বা দৈনন্দিন কাজে স্পষ্ট পরিবর্তন এলে সহায়তা কাজে দিতে পারে।",
+      "শুরুতে বিশ্বস্ত কারও কাছে বা পারিবারিক ডাক্তারের কাছে বলতে পারেন — কী বদলেছে সৎভাবে বললে তাঁরা সহজে সাহায্য করতে পারবেন।",
+      "সংকটে — নিজের ক্ষতি করার চিন্তা এলে — সঙ্গে সঙ্গে ৯৯৯-এ বা সরকারি স্বাস্থ্য হেল্পলাইন ১৬২৬৩-এ ফোন করুন।",
     ],
     sections: [
       {
@@ -620,6 +682,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "শিশুদের টিকা: প্রত্যেক অভিভাবকের জানা উচিত",
     summary:
       "Vaccines train your child's immune system against serious diseases before they strike. Bangladesh's EPI provides key vaccines free of charge — keep the EPI card safe and complete the full series.",
+    summaryBn: "টিকা শিশুর রোগ প্রতিরোধ ব্যবস্থাকে গুরুতর রোগ আক্রমণের আগেই প্রস্তুত করে দেয়। বাংলাদেশের EPI গুরুত্বপূর্ণ টিকা বিনামূল্যে দেয় — EPI কার্ড যত্নে রাখুন এবং পুরো সিরিজ শেষ করুন।",
     category: "childrens-health",
     keyPoints: [
       "Vaccines train a child's immune system to fight serious diseases before exposure.",
@@ -627,6 +690,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Bangladesh's EPI provides key vaccines — including BCG, polio, pentavalent and measles — free at government centres.",
       "Keep the EPI card safe, bring it to every visit, and complete the full series.",
       "Mild fever or soreness after vaccination is common and usually settles within a day or two.",
+    ],
+    keyPointsBn: [
+      "টিকা রোগ লাগার আগেই শিশুর রোগ প্রতিরোধ ব্যবস্থাকে গুরুতর রোগের বিরুদ্ধে লড়তে প্রশিক্ষণ দেয়।",
+      "বেশিরভাগ শিশু টিকা নিলে পুরো এলাকাই সুরক্ষা পায় — যার মধ্যে আছে এমন শিশুরাও, যারা কিছু টিকার জন্য এখনো বয়সে ছোট।",
+      "বাংলাদেশের EPI গুরুত্বপূর্ণ টিকা — যেমন BCG, পোলিও, পেন্টাভ্যালেন্ট ও হাম — সরকারি কেন্দ্রে বিনামূল্যে দেয়।",
+      "EPI কার্ড যত্নে রাখুন, প্রতিবার সঙ্গে আনুন, আর পুরো সিরিজ শেষ করুন।",
+      "টিকার পর হালকা জ্বর বা ইনজেকশনের জায়গায় ব্যথা হওয়া সাধারণ, আর তা সাধারণত এক-দুই দিনেই কেটে যায়।",
     ],
     sections: [
       {
@@ -693,6 +763,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "শিশুর জ্বর: বাড়িতে যত্ন ও কখন ডাক্তার দেখানো জরুরি",
     summary:
       "Fever is common in children and usually settles at home with fluids, light clothing and rest. Knowing how to measure temperature — and which warning signs need urgent care — helps parents respond calmly.",
+    summaryBn: "শিশুদের জ্বর হওয়া সাধারণ, আর তরল খাবার, হালকা পোশাক ও বিশ্রাম দিয়ে তা ঘরেই সাধারণত সেরে যায়। জ্বর কীভাবে মাপবেন আর কোন সতর্ক লক্ষণে দ্রুত চিকিৎসা দরকার — এ জ্ঞান থাকলে বাবা-মা শান্তভাবে সাড়া দিতে পারেন।",
     category: "childrens-health",
     keyPoints: [
       "Fever means a temperature of 38°C (100.4°F) or higher; most childhood fevers settle within a few days.",
@@ -700,6 +771,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Give fever medicine only as advised by a health professional, at the right dose for your child's weight.",
       "Any fever in a baby under 3 months old needs hospital care immediately.",
       "In dengue season, fever with joint or muscle pain, rash, or pain behind the eyes should be seen by a doctor promptly.",
+    ],
+    keyPointsBn: [
+      "জ্বর মানে তাপমাত্রা ৩৮°C (১০০.৪°F) বা তার বেশি; শিশুদের বেশিরভাগ জ্বর কয়েক দিনের মধ্যেই সেরে যায়।",
+      "তরল খাবার, হালকা পোশাক ও বিশ্রাম — এগুলোই ঘরে যত্নের মূল ভিত্তি।",
+      "জ্বরের ওষুধ কেবল স্বাস্থ্যকর্মীর পরামর্শে দিন, শিশুর ওজন অনুযায়ী সঠিক মাত্রায়।",
+      "৩ মাসের কম বয়সী শিশুর যেকোনো জ্বরে সঙ্গে সঙ্গে হাসপাতালে নিতে হবে।",
+      "ডেঙ্গুর মৌসুমে জ্বরের সঙ্গে জয়েন্ট বা পেশির ব্যথা, র‍্যাশ বা চোখের পেছনে ব্যথা হলে দ্রুত ডাক্তার দেখান।",
     ],
     sections: [
       {
@@ -762,6 +840,7 @@ export const ARTICLES_BATCH1: Article[] = [
     titleBn: "প্রসবপূর্ব স্বাস্থ্যপরীক্ষা: কেন প্রতিটি সাক্ষাত গুরুত্বপূর্ণ",
     summary:
       "Regular antenatal check-ups protect mother and baby by catching problems early. WHO recommends at least eight contacts during pregnancy — here is what to expect, and which danger signs need immediate care.",
+    summaryBn: "নিয়মিত গর্ভকালীন পরীক্ষা সমস্যা আগেই ধরে ফেলে মা ও শিশু দুজনকেই রক্ষা করে। WHO গর্ভাবস্থায় অন্তত আটবার পরীক্ষার পরামর্শ দেয় — এখানে জানুন কী আশা করবেন, আর কোন বিপদের লক্ষণে তাৎক্ষণিক চিকিৎসা দরকার।",
     category: "womens-health",
     keyPoints: [
       "Regular antenatal contacts protect both mother and baby by catching problems early, when they are easiest to manage.",
@@ -769,6 +848,13 @@ export const ARTICLES_BATCH1: Article[] = [
       "Visits typically include blood pressure, weight, blood and urine tests, and counselling on danger signs and birth preparation.",
       "Danger signs — bleeding, severe headache with blurred vision, swelling of face and hands, fever, reduced fetal movement, water breaking early — need immediate care.",
       "Keep your antenatal records together and bring them to every visit.",
+    ],
+    keyPointsBn: [
+      "নিয়মিত গর্ভকালীন পরীক্ষা সমস্যা আগে ধরে মা ও শিশু দুজনকেই রক্ষা করে — যখন সেগুলো সামলানো সবচেয়ে সহজ।",
+      "WHO প্রথম ত্রৈমাসিক থেকে প্রসব পর্যন্ত অন্তত আটবার গর্ভকালীন পরীক্ষার পরামর্শ দেয়।",
+      "পরীক্ষায় সাধারণত থাকে রক্তচাপ, ওজন, রক্ত ও প্রস্রাব পরীক্ষা এবং বিপদের লক্ষণ ও প্রসবের প্রস্তুতি নিয়ে পরামর্শ।",
+      "বিপদের লক্ষণ — রক্তক্ষরণ, তীব্র মাথাব্যথার সঙ্গে দেখতে ঝাপসা লাগা, মুখ ও হাত ফুলে যাওয়া, জ্বর, শিশুর নড়াচড়া কমে যাওয়া, সময়ের আগে পানি ঝরা — এগুলো হলে তাৎক্ষণিক চিকিৎসা দরকার।",
+      "গর্ভকালীন পরীক্ষার কাগজপত্র এক জায়গায় গুছিয়ে রাখুন আর প্রতিবার সঙ্গে নিয়ে যান।",
     ],
     sections: [
       {

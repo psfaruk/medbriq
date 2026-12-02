@@ -108,7 +108,7 @@ export default function PortalHeader() {
               <Button
                 variant="ghost"
                 size="sm"
-                aria-label={`Language: ${lang === "bn" ? "বাংলা" : "English"}`}
+                aria-label={`Language: ${LANGS.find((l) => l.code === lang)?.native ?? lang}`}
                 className="h-11 w-11 gap-1.5 px-0 text-muted-foreground sm:h-8 sm:w-auto sm:px-3"
               >
                 <Languages className="h-4 w-4" aria-hidden="true" />

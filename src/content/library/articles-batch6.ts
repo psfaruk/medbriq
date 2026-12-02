@@ -12,7 +12,7 @@ type TestEntry = {
   imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
-  bodySystems: string[]; specialties: string[]; summary: string; keyPoints: string[];
+  bodySystems: string[]; specialties: string[]; summary: string; summaryBn?: string | null; keyPoints: string[]; keyPointsBn?: string[] | null;
   whatItMeasures: string; whyOrdered: string; whatToExpect: string; preparation: string;
   limitations: string; sources: ContentSource[]; relatedSlugs?: string[];
 };
@@ -32,6 +32,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["এলএফটি", "লিভার প্রোফাইল", "যকৃতের পরীক্ষা"],
     bodySystems: ["digestive", "liver"], specialties: ["Gastroenterology", "Hepatology", "Medicine & Diabetology"],
     summary: "An introduction to the group of blood measurements commonly called liver function tests.",
+    summaryBn: "লিভার ফাংশন টেস্ট (এলএফটি) নামে পরিচিত রক্তের একদল পরীক্ষার পরিচিতি।",
     keyPoints: ["An LFT is a group of measurements, not one single test.", "It may include enzymes, bilirubin and proteins such as albumin.", "Different components provide different clues about liver health or injury.", "Abnormal values need clinical interpretation and may require additional assessment."],
     whatItMeasures: "A liver panel may measure ALT, AST, ALP and GGT enzymes, bilirubin, albumin and total protein. Some panels include additional measurements. These values reflect different aspects of liver and bile-duct health; they do not all measure the same function.",
     whyOrdered: "A clinician may request LFTs to investigate a health concern, monitor a known liver condition or review possible effects of medicines. The exact panel depends on the clinical question.",
@@ -55,6 +56,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["সিআরপি", "সি রিঅ্যাকটিভ প্রোটিন"],
     bodySystems: ["immune", "inflammation"], specialties: ["Medicine & Diabetology", "Rheumatology"],
     summary: "A guide to the CRP blood test, which measures a protein that can rise when inflammation is present.",
+    summaryBn: "সিআরপি রক্ত পরীক্ষার নির্দেশিকা — শরীরে প্রদাহ থাকলে যে প্রোটিনের মাত্রা বাড়তে পারে, তা এতে মাপা হয়।",
     keyPoints: ["CRP is a marker associated with inflammation.", "A raised result does not show the exact cause or location of inflammation.", "The test may be used with symptoms and other investigations.", "CRP and high-sensitivity CRP have different clinical uses."],
     whatItMeasures: "CRP is a protein made mainly by the liver in response to inflammation. The test measures its amount in blood. A separate high-sensitivity CRP test measures smaller changes for a different clinical purpose.",
     whyOrdered: "A clinician may request CRP when assessing or monitoring inflammatory conditions or certain infections. It can help follow a pattern but does not identify the cause on its own.",
@@ -78,6 +80,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["ইএসআর", "সেডিমেন্টেশন রেট"],
     bodySystems: ["blood", "immune"], specialties: ["Rheumatology", "Medicine & Diabetology"],
     summary: "An overview of ESR, a blood test that can provide information about inflammation but cannot identify its cause.",
+    summaryBn: "ইএসআর-এর পরিচিতি — এই রক্ত পরীক্ষা প্রদাহের তথ্য দিতে পারে, তবে কারণ শনাক্ত করতে পারে না।",
     keyPoints: ["ESR measures how quickly red blood cells settle in a test tube.", "Inflammation can affect the rate, but many other factors can influence it.", "ESR is often considered with other tests such as CRP.", "A normal ESR does not rule out every inflammatory condition."],
     whatItMeasures: "The test measures the rate at which red blood cells settle in a narrow tube over a specified period. The rate can change when proteins associated with inflammation affect how cells group together.",
     whyOrdered: "A clinician may request ESR when investigating or monitoring a possible inflammatory condition. It is usually one part of a wider assessment rather than a stand-alone diagnostic test.",
@@ -101,6 +104,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["ইলেক্ট্রোলাইট পরীক্ষা", "সোডিয়াম পটাশিয়াম পরীক্ষা"],
     bodySystems: ["metabolic", "renal"], specialties: ["Medicine & Diabetology", "Nephrology"],
     summary: "A patient-friendly explanation of blood tests that measure minerals involved in fluid balance and normal body function.",
+    summaryBn: "শরীরের পানি-লবণের ভারসাম্য ও স্বাভাবিক কার্যক্রমে জড়িত খনিজ পদার্থ মাপার রক্ত পরীক্ষাগুলোর সহজ ব্যাখ্যা।",
     keyPoints: ["Electrolytes are charged minerals found in body fluids.", "A panel commonly includes sodium, potassium and chloride; the exact panel can vary.", "The results help assess fluid and acid-base balance.", "Results are interpreted with other clinical information."],
     whatItMeasures: "An electrolyte panel commonly measures sodium, potassium and chloride, and may include bicarbonate or total carbon dioxide. These minerals help regulate fluid balance, nerve and muscle activity and other body processes.",
     whyOrdered: "A clinician may request the panel during a general assessment, when checking fluid balance, or when monitoring conditions and treatments that can affect electrolyte levels.",
@@ -124,6 +128,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["থাইরয়েড পরীক্ষা", "টিএসএইচ", "টি৩", "টি৪"],
     bodySystems: ["endocrine"], specialties: ["Endocrinology", "Medicine & Diabetology"],
     summary: "An introduction to common blood tests used to assess thyroid hormone signalling and thyroid function.",
+    summaryBn: "থাইরয়েড হরমোনের সংকেত ও থাইরয়েডের কার্যক্ষমতা মূল্যায়নের সাধারণ রক্ত পরীক্ষাগুলোর পরিচিতি।",
     keyPoints: ["TSH is commonly used as an initial thyroid blood test.", "T3 and T4 measure thyroid hormones.", "Additional antibody tests may help investigate some thyroid conditions.", "The combination of tests depends on the clinical question."],
     whatItMeasures: "Thyroid testing can include TSH, which signals the thyroid gland, and the hormones T4 and T3. Some assessments also include thyroid antibodies. Different tests provide different information.",
     whyOrdered: "A clinician may request thyroid tests when assessing possible thyroid overactivity or underactivity, monitoring a known condition or reviewing a clinical concern.",
@@ -147,6 +152,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["ইউরিন আরই", "প্রস্রাবের পরীক্ষা", "ইউএ"],
     bodySystems: ["urinary", "renal"], specialties: ["Nephrology", "Urology", "Medicine & Diabetology"],
     summary: "A guide to urinalysis, which checks the appearance and contents of a urine sample.",
+    summaryBn: "প্রস্রাব পরীক্ষার (ইউরিনালাইসিস) নির্দেশিকা — এতে প্রস্রাবের নমুনার চেহারা ও উপাদান পরীক্ষা করা হয়।",
     keyPoints: ["Urinalysis may include visual, chemical and microscopic checks.", "It can detect substances such as blood, protein, glucose or cells.", "It may be used in several different clinical situations.", "An abnormal result may need further tests to understand its meaning."],
     whatItMeasures: "A urinalysis may assess urine colour and clarity, acidity (pH), and substances such as blood, protein, glucose and ketones. A microscopic examination may look for cells, crystals and other material.",
     whyOrdered: "A clinician may request urinalysis during a check-up or when investigating urinary, kidney or other health concerns. It can also be used as part of monitoring.",
@@ -170,6 +176,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["মলের রক্ত পরীক্ষা", "ফিট টেস্ট", "এফওবিটি"],
     bodySystems: ["digestive", "gastrointestinal"], specialties: ["Gastroenterology", "Colorectal Surgery"],
     summary: "An overview of stool tests that look for small amounts of blood that may not be visible.",
+    summaryBn: "মলে চোখে না দেখা যাওয়া অল্প রক্ত খোঁজার পরীক্ষাগুলোর পরিচিতি।",
     keyPoints: ["The test looks for hidden blood in a stool sample.", "Different methods include guaiac-based FOBT and FIT.", "It may be used in screening programmes or to investigate a clinical concern.", "A positive result does not diagnose the cause and usually needs follow-up."],
     whatItMeasures: "FOBT methods detect blood that cannot necessarily be seen in the stool. Guaiac-based tests use a chemical reaction, while FIT uses antibodies to detect human haemoglobin.",
     whyOrdered: "A clinician or screening programme may offer the test to look for possible gastrointestinal bleeding or as part of colorectal screening. Eligibility and recommended timing depend on local guidance and personal circumstances.",
@@ -193,6 +200,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["ইসিজি", "ইলেক্ট্রোকার্ডিওগ্রাম"],
     bodySystems: ["cardiovascular"], specialties: ["Cardiology", "Emergency Medicine"],
     summary: "An introduction to ECG, a test that records the electrical activity and rhythm of the heart.",
+    summaryBn: "ইসিজির পরিচিতি — এই পরীক্ষা হৃদযন্ত্রের বৈদ্যুতিক কার্যকলাপ ও ছন্দ রেকর্ড করে।",
     keyPoints: ["An ECG records electrical signals from the heart.", "It can show heart rate and rhythm patterns at the time of recording.", "It is commonly performed using skin electrodes connected to a recording machine.", "A normal tracing does not rule out every heart problem."],
     whatItMeasures: "An ECG records the timing and pattern of electrical signals that coordinate the heartbeat. It is a snapshot of the heart's electrical activity during the recording.",
     whyOrdered: "A clinician may request an ECG when assessing certain symptoms, checking a known heart condition or reviewing heart rhythm. The reason and urgency depend on the clinical situation.",
@@ -216,6 +224,7 @@ const entries: TestEntry[] = [
     aliasesBn: ["ইকো", "হার্টের ইকো", "কার্ডিয়াক আল্ট্রাসাউন্ড"],
     bodySystems: ["cardiovascular"], specialties: ["Cardiology"],
     summary: "A patient-friendly overview of echocardiography, an ultrasound examination that creates moving images of the heart.",
+    summaryBn: "ইকোকার্ডিওগ্রামের সহজ পরিচিতি — এই আলট্রাসনোগ্রাম পরীক্ষা হৃদযন্ত্রের চলমান ছবি তৈরি করে।",
     keyPoints: ["An echocardiogram uses sound waves to create images of the heart.", "It can show heart structure, movement and aspects of blood flow.", "Different echocardiogram types use different approaches.", "The report is interpreted by a qualified clinician with other findings."],
     whatItMeasures: "An echocardiogram uses ultrasound to create images of the heart. Depending on the type, it can show the heart chambers, valves, pumping movement and blood flow through the heart.",
     whyOrdered: "A clinician may request an echocardiogram to investigate a heart-related concern or monitor a known condition. The type of scan depends on the clinical question.",

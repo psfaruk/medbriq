@@ -25,12 +25,19 @@ export const ARTICLES: Article[] = [
     titleBn: "হাত ধোয়া: কেন এটি এখনও সবচেয়ে গুরুত্বপূর্ণ",
     summary:
       "Clean hands are one of the simplest and most effective ways to reduce the spread of common infections like colds, flu and diarrhoeal illness. Here is what works and what does not.",
+    summaryBn: "পরিষ্কার হাত হলো সর্দি-কাশি, ইনফ্লুয়েঞ্জা ও ডায়রিয়ার মতো সাধারণ সংক্রমণ ছড়ানো কমানোর সবচেয়ে সহজ ও কার্যকর উপায়গুলোর একটি। কোনটি কাজ করে আর কোনটি করে না, জানুন এখানে।",
     category: "general-health",
     keyPoints: [
       "Wash hands with soap and water for about 20 seconds, especially before eating and after using the toilet.",
       "Alcohol-based hand sanitiser (at least 60% alcohol) is a good alternative when soap and water are unavailable.",
       "Hand hygiene matters most before eating, after using the toilet, after coughing or sneezing, and after touching shared surfaces.",
       "Antibacterial soap is not necessary — plain soap used properly is effective for everyday life.",
+    ],
+    keyPointsBn: [
+      "বিশেষ করে খাওয়ার আগে ও টয়লেট ব্যবহারের পরে সাবান ও পানি দিয়ে প্রায় ২০ সেকেন্ড হাত ধুয়ে নিন।",
+      "সাবান ও পানি না পেলে অ্যালকোহলভিত্তিক হ্যান্ড স্যানিটাইজার (কমপক্ষে ৬০% অ্যালকোহল) ভালো বিকল্প।",
+      "খাওয়ার আগে, টয়লেট ব্যবহারের পরে, কাশি বা হাঁচির পরে এবং সবাই মিলে ব্যবহার করা কোনো জিনিস স্পর্শ করার পরে হাত পরিষ্কার রাখা সবচেয়ে জরুরি।",
+      "অ্যান্টিব্যাকটেরিয়াল সাবান ব্যবহারের প্রয়োজন নেই — সাধারণ সাবানই সঠিক নিয়মে ব্যবহার করলে দৈনন্দিন জীবনে যথেষ্ট কার্যকর।",
     ],
     sections: [
       {

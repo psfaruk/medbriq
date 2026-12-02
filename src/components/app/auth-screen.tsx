@@ -118,16 +118,37 @@ export default function AuthScreen({
 
   const [googleBusy, setGoogleBusy] = useState(false);
 
+  /** Map a googlePopupSignIn reason code to a localized message. */
+  const googleReasonMessage = (reason: string): string => {
+    switch (reason) {
+      case "not-configured":
+        return t("auth.google.notConfigured");
+      case "not-enabled":
+        return t("auth.google.notEnabled");
+      case "unauthorized-domain":
+        return t("auth.google.unauthorizedDomain");
+      case "generic":
+        return t("auth.google.generic");
+      default:
+        return reason;
+    }
+  };
+
   const googleSignIn = async () => {
     if (googleBusy) return;
     setGoogleBusy(true);
     try {
-      const result = await googlePopupSignIn();
+      // Pass the deployment's Google client id (from /api/v1/auth/config)
+      // so the GIS One Tap fallback can run when Firebase web config is
+      // absent — the server verifies both credential types.
+      const result = await googlePopupSignIn({
+        googleClientId: config?.googleClientId ?? null,
+      });
       if (!result.idToken) {
-        if (result.reason !== "cancelled") {
+        if (result.reason !== "cancelled" && result.reason !== "") {
           toast({
-            title: "Google sign-in",
-            description: result.reason,
+            title: t("auth.google.failed"),
+            description: googleReasonMessage(result.reason),
             variant: "destructive",
           });
         }
@@ -140,9 +161,9 @@ export default function AuthScreen({
       onAuthenticated(data.user);
     } catch (err) {
       toast({
-        title: "Google sign-in failed",
+        title: t("auth.google.failed"),
         description:
-          err instanceof ApiCallError ? err.message : "Please try again.",
+          err instanceof ApiCallError ? err.message : t("auth.google.retryHint"),
         variant: "destructive",
       });
     } finally {
@@ -319,6 +340,8 @@ export default function AuthScreen({
 function LegalInlineLinks({ kind }: { kind: "terms-line" | "agree" }) {
   const { t } = useT();
   const lang = useAppStore((s) => s.lang);
+  // Legal documents exist in en/bn only — new languages read the English set.
+  const legalLocale = lang === "bn" ? "bn" : "en";
   const linkCls =
     "font-semibold text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm";
   if (kind === "agree") {
@@ -326,11 +349,11 @@ function LegalInlineLinks({ kind }: { kind: "terms-line" | "agree" }) {
       <>
         {t("auth.agreeLead")}{" "}
         <PortalLink view={{ name: "legal", doc: "terms" }} className={linkCls}>
-          {legalDocTitle("terms", lang)}
+          {legalDocTitle("terms", legalLocale)}
         </PortalLink>{" "}
         {t("auth.agreeMid")}{" "}
         <PortalLink view={{ name: "legal", doc: "privacy" }} className={linkCls}>
-          {legalDocTitle("privacy", lang)}
+          {legalDocTitle("privacy", legalLocale)}
         </PortalLink>
         {t("auth.agreeTrail")}
       </>
@@ -340,11 +363,11 @@ function LegalInlineLinks({ kind }: { kind: "terms-line" | "agree" }) {
     <>
       {t("auth.termsLead")}{" "}
       <PortalLink view={{ name: "legal", doc: "terms" }} className={linkCls}>
-        {legalDocTitle("terms", lang)}
+        {legalDocTitle("terms", legalLocale)}
       </PortalLink>{" "}
       {t("auth.termsJoin")}{" "}
       <PortalLink view={{ name: "legal", doc: "privacy" }} className={linkCls}>
-        {legalDocTitle("privacy", lang)}
+        {legalDocTitle("privacy", legalLocale)}
       </PortalLink>
       {t("auth.termsTrail")}
     </>
@@ -625,11 +648,11 @@ function LoginView({
           />
           </svg>
         )}
-        {googleBusy ? "Connecting to Google…" : t("auth.google")}
+        {googleBusy ? t("auth.google.connecting") : t("auth.google")}
       </Button>
       {config && !config.googleEnabled ? (
         <p className="mt-2 text-center text-[11px] text-muted-foreground">
-          Google sign-in is not configured yet — use email or phone for now.
+          {t("auth.google.notConfigured")}
         </p>
       ) : null}
 

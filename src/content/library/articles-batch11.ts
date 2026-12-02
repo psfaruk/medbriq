@@ -15,7 +15,7 @@ type CareEntry = {
   imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
-  summary: string; keyPoints: string[]; sections: { heading: string; body: string }[];
+  summary: string; summaryBn?: string | null; keyPoints: string[]; keyPointsBn?: string[] | null; sections: { heading: string; body: string }[];
   sources: ContentSource[]; relatedSlugs: string[];
 };
 
@@ -34,6 +34,7 @@ const entries: CareEntry[] = [
     aliases: ["access medical records", "health records request", "copy of patient records"],
     aliasesBn: ["মেডিকেল রেকর্ড সংগ্রহ", "স্বাস্থ্য নথির কপি"],
     summary: "A general guide to asking the organisation that holds a person's records how to access a copy of them.",
+    summaryBn: "আপনার রেকর্ড যে প্রতিষ্ঠানের কাছে আছে, সেখান থেকে কপি পাওয়ার উপায় কীভাবে জানতে চাইবেন — তার সাধারণ নির্দেশিকা।",
     keyPoints: ["Records are usually held by the clinic, hospital or provider that created them.", "The provider explains its identity-check and request process.", "Some information may have special privacy or access rules.", "Keep copies secure and share them only with appropriate people."],
     sections: [
       { heading: "Who holds the records", body: "Medical records may be held by a hospital, clinic, laboratory or other healthcare organisation. Start by asking the organisation that provided the care which team manages record requests." },
@@ -51,6 +52,7 @@ const entries: CareEntry[] = [
     aliases: ["read lab results", "test report explanation", "reference interval", "abnormal lab result"],
     aliasesBn: ["ল্যাব রিপোর্ট বোঝা", "রেফারেন্স রেঞ্জ", "পরীক্ষার ফলাফল"],
     summary: "A patient-friendly guide to reading the layout of a laboratory report without treating a number as a diagnosis.",
+    summaryBn: "ল্যাব রিপোর্টের গঠন যেভাবে পড়বেন — একটি সহজ নির্দেশিকা, যাতে কোনো একটি সংখ্যাকেই রোগ নির্ণয় ভেবে নেওয়া না হয়।",
     keyPoints: ["Reference ranges can differ between laboratories and test methods.", "A result outside a range does not always mean disease.", "A result within a range does not rule out every health concern.", "Discuss the report with the clinician who requested it."],
     sections: [
       { heading: "What a report may show", body: "A laboratory report may include the test name, result, measurement unit, reference range and a flag that indicates a value outside the laboratory's stated interval. The exact layout varies." },
@@ -68,6 +70,7 @@ const entries: CareEntry[] = [
     aliases: ["patient feedback", "healthcare complaint", "raise a care concern"],
     aliasesBn: ["রোগীর মতামত", "চিকিৎসাসেবা নিয়ে অভিযোগ", "সেবার মান নিয়ে কথা বলা"],
     summary: "An overview of how a patient can ask a provider about its feedback or concern process.",
+    summaryBn: "সেবাদাতার কাছে মতামত বা অভিযোগ জানানোর প্রক্রিয়া কী, তা রোগী কীভাবে জেনে নিতে পারেন — তার ধারণা।",
     keyPoints: ["Providers usually have a process for receiving feedback and concerns.", "It may help to describe what happened and what response is being requested.", "A trusted support person or advocate may help where appropriate.", "Complaint procedures and external review routes differ by country and provider."],
     sections: [
       { heading: "Starting a conversation", body: "If a person has a concern about communication, an appointment or a service, they may first ask the provider which team can discuss it. Some concerns can be clarified directly with the staff involved." },
@@ -85,6 +88,7 @@ const entries: CareEntry[] = [
     aliases: ["medical interpreter", "language support", "communication assistance", "sign language interpreter"],
     aliasesBn: ["হাসপাতালে দোভাষী", "ভাষাগত সহায়তা", "যোগাযোগ সহায়তা"],
     summary: "A guide to telling a healthcare service about language, hearing, vision or other communication needs before an appointment.",
+    summaryBn: "সাক্ষাতের আগে ভাষা, শোনা, দেখা বা অন্য কোনো যোগাযোগের প্রয়োজন চিকিৎসা সেবাকে জানানোর নির্দেশিকা।",
     keyPoints: ["Tell the provider what support would help as early as possible.", "Support may include an interpreter or another communication format.", "Do not assume a family member must interpret sensitive clinical information.", "Available services and costs depend on the provider and local rules."],
     sections: [
       { heading: "Why communication support matters", body: "People need to understand information about their care and be able to ask questions. An interpreter or another communication adjustment may help a person take part in a consultation." },
@@ -109,6 +113,7 @@ const entries: CareEntry[] = [
     aliases: ["second opinion", "another specialist opinion", "independent medical opinion"],
     aliasesBn: ["দ্বিতীয় মতামত", "অন্য চিকিৎসকের পরামর্শ"],
     summary: "A general explanation of discussing uncertainty about a diagnosis or care plan and asking how another clinician's opinion may be arranged.",
+    summaryBn: "রোগ নির্ণয় বা চিকিৎসা পরিকল্পনা নিয়ে অনিশ্চয়তা জানানো এবং অন্য চিকিৎসকের মতামত কীভাবে নেওয়া যায় — তার সাধারণ ব্যাখ্যা।",
     keyPoints: ["A second opinion is a review by another qualified clinician.", "Start by asking the current team to explain anything that is unclear.", "A second opinion may require a referral and access to relevant records.", "Do not delay urgent assessment or change treatment while waiting without clinical advice."],
     sections: [
       { heading: "What a second opinion means", body: "A second opinion is an assessment by another clinician who reviews the available information and provides an additional professional view. The second clinician may agree with the first opinion or reach a different conclusion." },
@@ -133,6 +138,7 @@ const entries: CareEntry[] = [
     aliases: ["shared decision making", "care choices", "treatment discussion"],
     aliasesBn: ["যৌথ সিদ্ধান্ত", "চিকিৎসার বিকল্প নিয়ে আলোচনা"],
     summary: "An introduction to conversations that combine clinical evidence with a person's questions, priorities and preferences.",
+    summaryBn: "এমন আলোচনার পরিচিতি, যেখানে চিকিৎসাগত প্রমাণের সঙ্গে রোগীর নিজের প্রশ্ন, অগ্রাধিকার ও পছন্দকেও জায়গা দেওয়া হয়।",
     keyPoints: ["The clinician explains relevant options and evidence.", "The person can describe what matters to them and ask questions.", "Family or carers may be involved if the person wants and rules allow.", "The agreed plan and review point should be made clear."],
     sections: [
       { heading: "What shared decision-making means", body: "Shared decision-making is a conversation in which a healthcare professional explains relevant options and evidence while listening to the person's priorities, circumstances and preferences." },
@@ -153,6 +159,7 @@ const entries: CareEntry[] = [
     aliases: ["medication review", "structured medicine review", "pharmacist review"],
     aliasesBn: ["ওষুধ পর্যালোচনা", "ফার্মাসিস্টের সঙ্গে ওষুধ নিয়ে আলোচনা"],
     summary: "An overview of a planned conversation with a pharmacist or clinician to review a person's current medicines.",
+    summaryBn: "ফার্মাসিস্ট বা চিকিৎসকের সঙ্গে বর্তমান ওষুধ নিয়ে আগাম পরিকল্পিত আলোচনার একটি ধারণা।",
     keyPoints: ["A review can check whether the medicine list is accurate and understood.", "Bring a current list of medicines and relevant hospital letters if requested.", "The clinician may discuss questions or concerns about medicines.", "Do not stop or change medicines based on this general guide."],
     sections: [
       { heading: "What a medicine review is", body: "A medicine review is a structured conversation with a pharmacist or another qualified healthcare professional about the medicines a person currently uses and any questions or concerns they have." },
@@ -170,6 +177,7 @@ const entries: CareEntry[] = [
     aliases: ["specialist referral booking", "hospital referral appointment", "e-referral"],
     aliasesBn: ["বিশেষজ্ঞের অ্যাপয়েন্টমেন্ট", "হাসপাতালের রেফারেল বুকিং"],
     summary: "A general guide to confirming what happens after a clinician refers someone to a specialist service.",
+    summaryBn: "চিকিৎসক বিশেষজ্ঞ সেবায় রেফার করার পরে কী হয় — তা জেনে নিশ্চিত করার সাধারণ নির্দেশিকা।",
     keyPoints: ["The referral service or clinic explains how the first appointment is arranged.", "Keep the referral details and contact information available.", "Ask how to change an appointment or what to do if no details arrive.", "Digital booking systems and eligibility differ by provider."],
     sections: [
       { heading: "What happens after referral", body: "A referral sends relevant information from one healthcare service to another so a specialist team can consider the person's needs. The receiving service explains whether it will contact the person or whether another booking step is required." },
@@ -187,6 +195,7 @@ const entries: CareEntry[] = [
     aliases: ["reschedule hospital appointment", "cancel clinic appointment", "missed appointment"],
     aliasesBn: ["অ্যাপয়েন্টমেন্টের তারিখ বদলানো", "হাসপাতালের সাক্ষাৎ বাতিল"],
     summary: "A practical overview of contacting a clinic when an appointment cannot be attended or needs to be rearranged.",
+    summaryBn: "সাক্ষাতে আসতে না পারলে বা সময় বদলাতে হলে ক্লিনিকের সঙ্গে কীভাবে যোগাযোগ করবেন — ব্যবহারিক একটি ধারণা।",
     keyPoints: ["Use the contact route supplied by the clinic or appointment notice.", "Contact the service as early as possible if plans change.", "Ask whether the referral or waiting-list status is affected.", "Keep confirmation of any new date or cancellation."],
     sections: [
       { heading: "When plans change", body: "Illness, transport problems, school or work commitments and other circumstances can make an appointment difficult to attend. Contact the clinic or booking service as soon as possible rather than simply not attending." },
@@ -207,6 +216,7 @@ const entries: CareEntry[] = [
     aliases: ["family involvement in care", "carer participation", "support person at appointment"],
     aliasesBn: ["চিকিৎসায় পরিবারের অংশগ্রহণ", "কেয়ারগিভারকে যুক্ত করা"],
     summary: "An explanation of how a person may ask to involve a trusted supporter in conversations about their care while respecting privacy and consent.",
+    summaryBn: "গোপনীয়তা ও সম্মতির মর্যাদা রেখে নিজের চিকিৎসা-আলোচনায় বিশ্বস্ত কাউকে যুক্ত করার ইচ্ছা কীভাবে জানানো যায় — তার ব্যাখ্যা।",
     keyPoints: ["The patient should be asked whom they want involved when possible.", "A supporter may help remember information and communicate questions.", "Health information should be shared with permission and under local rules.", "The person's own preferences and privacy remain important."],
     sections: [
       { heading: "Why involve a supporter", body: "A family member, friend or carer may help someone prepare questions, understand information or remember the next steps from an appointment. The person receiving care should be asked whether they want this support." },

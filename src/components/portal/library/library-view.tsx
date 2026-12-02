@@ -73,9 +73,7 @@ export default function LibraryView({
 
       <div className="mb-6">
         <DemoNotice>
-          Demo content — written for illustration. Every guide requires
-          qualified medical review before any real public launch; each article
-          shows its honest review status.
+          {t("portal.library.demoNotice")}
         </DemoNotice>
       </div>
 
@@ -83,10 +81,10 @@ export default function LibraryView({
         <section aria-labelledby="library-progress-title" className="mb-7 rounded-2xl border border-border bg-card p-4 sm:p-5">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 id="library-progress-title" className="text-base font-bold text-foreground">Health Library coverage</h2>
-              <p className="mt-1 text-xs text-muted-foreground">Published and publicly available records only — drafts and pending reviews are excluded.</p>
+              <h2 id="library-progress-title" className="text-base font-bold text-foreground">{t("portal.library.coverage")}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{t("portal.library.coverageHint")}</p>
             </div>
-            <p className="text-sm font-bold text-primary">{progress.data.publishedTotal} / {progress.data.targetTotal} published</p>
+            <p className="text-sm font-bold text-primary">{t("portal.library.publishedCount", { published: progress.data.publishedTotal, total: progress.data.targetTotal })}</p>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Health Library published coverage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.data.progressPercent}>
             <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress.data.progressPercent}%` }} />
@@ -94,9 +92,9 @@ export default function LibraryView({
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
             {progress.data.collections.map((collection) => (
               <div key={collection.key} className="rounded-xl bg-muted/50 p-3">
-                <p className="text-[11px] font-medium leading-snug text-muted-foreground">{collection.label}</p>
+                <p className="text-[11px] font-medium leading-snug text-muted-foreground">{t(`portal.library.col.${collection.key}`)}</p>
                 <p className="mt-1 text-sm font-bold tabular-nums text-foreground">{collection.published} <span className="font-normal text-muted-foreground">/ {collection.target}</span></p>
-                <p className="mt-0.5 text-[10px] text-muted-foreground">{collection.remaining} remaining</p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">{t("portal.library.remaining", { count: collection.remaining })}</p>
               </div>
             ))}
           </div>
@@ -149,10 +147,10 @@ export default function LibraryView({
           </span>
           <span>
             <span className="block text-sm font-bold text-foreground group-hover:text-primary sm:text-base">
-              Children&apos;s Health
+              {t("portal.library.childrensHub")}
             </span>
             <span className="mt-0.5 block text-xs text-muted-foreground">
-              Age-by-age visual gallery — newborn to adolescence.
+              {t("portal.library.childrensHubDesc")}
             </span>
           </span>
         </PortalLink>
@@ -166,10 +164,10 @@ export default function LibraryView({
           </span>
           <span>
             <span className="block text-sm font-bold text-foreground group-hover:text-primary sm:text-base">
-              Family &amp; Community Health
+              {t("portal.library.familyHub")}
             </span>
             <span className="mt-0.5 block text-xs text-muted-foreground">
-              Respectful visual education for families and communities.
+              {t("portal.library.familyHubDesc")}
             </span>
           </span>
         </PortalLink>
@@ -195,7 +193,7 @@ export default function LibraryView({
       {/* Search */}
       <form
         role="search"
-        aria-label="Search the health library"
+        aria-label={t("portal.library.searchLabel")}
         className="mb-6 flex gap-2"
         onSubmit={(e) => e.preventDefault()}
       >
@@ -237,7 +235,7 @@ export default function LibraryView({
         <EmptyState
           icon={<BookOpen className="h-6 w-6" />}
           title={t("portal.library.noResults")}
-          hint="Try another keyword or category."
+          hint={t("portal.library.noResultsHint")}
           action={
             <Button
               size="sm"
@@ -258,7 +256,10 @@ export default function LibraryView({
           <p className="mb-4 text-sm font-semibold text-muted-foreground" aria-live="polite">
             {category === "all"
               ? `${pagination?.total ?? items.length} ${t("portal.library.latest").toLowerCase()}`
-              : `${pagination?.total ?? items.length} in ${categoryLabel(category)}`}
+              : t("portal.library.inCategory", {
+                  count: pagination?.total ?? items.length,
+                  category: categoryLabel(category, lang),
+                })}
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((a) => (

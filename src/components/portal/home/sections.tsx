@@ -43,6 +43,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ARTICLE_CATEGORIES } from "@/content/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -80,57 +81,59 @@ const TINTS = [
 ];
 
 const EXPLORE_CARDS: {
+  /** i18n key for the card title */
   key: string;
-  sub: string;
+  /** i18n key for the card sub-line */
+  subKey: string;
   view: Parameters<typeof PortalLink>[0]["view"];
   image: string;
   alt: string;
 }[] = [
   {
-    key: "Medical Equipment",
-    sub: "\u09e9\u09e6\u099f\u09bf \u09af\u09a8\u09cd\u09a4\u09cd\u09b0\u09c7\u09b0 \u09aa\u09b0\u09bf\u099a\u09bf\u09a4\u09bf",
+    key: "portal.explore.equipment",
+    subKey: "portal.explore.sub.equipment",
     view: { name: "equipment" },
     image: "/images/library/equipment/ultrasound-machine.png",
     alt: "",
   },
   {
-    key: "Symptoms Guide",
-    sub: "\u09e9\u09e6\u099f\u09bf \u09b2\u0995\u09cd\u09b7\u09a3",
+    key: "portal.explore.symptoms",
+    subKey: "portal.explore.sub.symptoms",
     view: { name: "symptoms" },
     image: "/images/library/symptoms/fever.png",
     alt: "",
   },
   {
-    key: "Family Healthcare",
-    sub: "\u09aa\u09b0\u09bf\u09ac\u09be\u09b0\u09c7\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af\u09b6\u09bf\u0995\u09cd\u09b7\u09be",
+    key: "portal.explore.family",
+    subKey: "portal.explore.sub.family",
     view: { name: "family-health" },
     image: "/images/library/family/nuclear-family.png",
     alt: "",
   },
   {
-    key: "Children's Health",
-    sub: "\u09b6\u09bf\u09b6\u09c1\u09a6\u09c7\u09b0 \u09b8\u09cd\u09ac\u09be\u09b8\u09cd\u09a5\u09cd\u09af",
+    key: "portal.explore.children",
+    subKey: "portal.explore.sub.children",
     view: { name: "childrens-health" },
     image: "/images/library/children/pediatric-doctor-exam.png",
     alt: "",
   },
   {
-    key: "Diseases & Conditions",
-    sub: "রোগ ও স্বাস্থ্যসমস্যা সম্পর্কে বিস্তারিত",
+    key: "portal.explore.conditions",
+    subKey: "portal.explore.sub.conditions",
     view: { name: "library", category: "medical-conditions" },
     image: "/images/cinematic/cta-education.jpg",
     alt: "Health education materials",
   },
   {
-    key: "Tests & Scans",
-    sub: "পরীক্ষা, স্ক্যান ও রিপোর্ট বোঝার গাইড",
+    key: "portal.explore.tests",
+    subKey: "portal.explore.sub.tests",
     view: { name: "library", category: "medical-tests" },
     image: "/images/cinematic/scene-hospital.jpg",
     alt: "Modern hospital diagnostic services",
   },
   {
-    key: "Care & Treatment Processes",
-    sub: "চিকিৎসার ধাপ ও রোগী-সহায়তা প্রক্রিয়া",
+    key: "portal.explore.care",
+    subKey: "portal.explore.sub.care",
     view: { name: "library", category: "care-processes" },
     image: "/images/cinematic/scene-surgery.jpg",
     alt: "Clinical care environment",
@@ -142,9 +145,9 @@ export function ServiceCategories() {
   return (
     <PortalSection
       id="categories"
-      eyebrow="Start here"
-      title="Explore Healthcare"
-      subtitle="Educational guides, galleries and directories — free for everyone, no sign-in needed."
+      eyebrow={t("portal.explore.eyebrow")}
+      title={t("portal.explore.title")}
+      subtitle={t("portal.explore.sub")}
     >
       {/* Education hubs (image-led) */}
       <Reveal as="ul" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -167,10 +170,10 @@ export function ServiceCategories() {
               <span className="flex flex-1 items-start gap-3 p-4">
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-foreground group-hover:text-primary">
-                    {card.key}
+                    {t(card.key)}
                   </span>
                   <span className="mt-0.5 block text-xs font-semibold text-[#0f8f87]">
-                    {card.sub}
+                    {t(card.subKey)}
                   </span>
                 </span>
                 <ArrowRight
@@ -189,12 +192,12 @@ export function ServiceCategories() {
         className="mt-4 flex flex-wrap gap-2.5 rounded-2xl border border-border bg-card p-3.5 shadow-soft"
       >
         {[
-          { label: "Find Doctors", view: { name: "doctors" } as const, icon: Stethoscope },
-          { label: "Find Hospitals", view: { name: "hospitals" } as const, icon: Building2 },
-          { label: "Medical Specialties", view: { name: "specialties" } as const, icon: Activity },
-          { label: "Health Library", view: { name: "library" } as const, icon: BookOpen },
-          { label: "Emergency Guide", view: { name: "emergency" } as const, icon: Siren },
-          { label: "Health Tools", view: { name: "tools" } as const, icon: Calculator },
+          { label: t("portal.quick.findDoctors"), view: { name: "doctors" } as const, icon: Stethoscope },
+          { label: t("portal.quick.findHospitals"), view: { name: "hospitals" } as const, icon: Building2 },
+          { label: t("portal.quick.specialties"), view: { name: "specialties" } as const, icon: Activity },
+          { label: t("portal.quick.library"), view: { name: "library" } as const, icon: BookOpen },
+          { label: t("portal.quick.emergency"), view: { name: "emergency" } as const, icon: Siren },
+          { label: t("portal.quick.tools"), view: { name: "tools" } as const, icon: Calculator },
         ].map((link) => (
           <PortalLink
             key={link.label}
@@ -224,7 +227,7 @@ export function FeaturedDoctors() {
     <PortalSection
       id="featured-doctors"
       tinted
-      eyebrow="Verified network"
+      eyebrow={t("portal.eyebrow.verified")}
       title={t("portal.section.featuredDoctors")}
       subtitle={t("portal.section.featuredDoctorsSub")}
       action={<ViewAllLink view={{ name: "doctors" }} label={t("portal.cta.viewAllDoctors")} />}
@@ -257,7 +260,7 @@ export function HospitalsPreview() {
   return (
     <PortalSection
       id="hospitals"
-      eyebrow="Care near you"
+      eyebrow={t("portal.eyebrow.care")}
       title={t("portal.section.hospitals")}
       subtitle={t("portal.section.hospitalsSub")}
       action={<ViewAllLink view={{ name: "hospitals" }} label={t("portal.cta.viewAllHospitals")} />}
@@ -276,7 +279,7 @@ export function HospitalsPreview() {
           className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-[#0f8f87]/25"
         />
         <p className="absolute bottom-4 left-5 right-5 max-w-md text-sm font-bold leading-snug text-white sm:text-base">
-          From district clinics to Dhaka teaching hospitals — explore them before you book.
+          {t("portal.hospitals.caption")}
         </p>
       </Reveal>
       {loading && (
@@ -351,11 +354,10 @@ export function CareNetworkBanner() {
             id="care-network-title"
             className="mt-4 max-w-lg text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl"
           >
-            Modern chambers, clinics &amp; hospitals across Bangladesh
+            {t("portal.cinematic.title")}
           </h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-white/90 sm:text-base">
-            Browse verified doctors, compare chambers and book in-person visits with
-            transparent fees — all before you sign in.
+            {t("portal.cinematic.sub")}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <PortalLink
@@ -399,7 +401,7 @@ export function Specializations() {
   return (
     <PortalSection
       id="specialties"
-      eyebrow="Find your specialist"
+      eyebrow={t("portal.eyebrow.specialist")}
       title={t("portal.section.specialties")}
       subtitle={t("portal.section.specialtiesSub")}
       action={<ViewAllLink view={{ name: "specialties" }} label={t("portal.cta.learnMore")} />}
@@ -440,6 +442,7 @@ type ArticleSummary = {
   title: string;
   titleBn: string | null;
   summary: string;
+  summaryBn?: string | null;
   category: string;
   image?: string | null;
   imageAlt?: string | null;
@@ -447,25 +450,16 @@ type ArticleSummary = {
   readMinutes: number;
 };
 
-const CATEGORY_LABELS: Record<string, string> = {
-  "general-health": "General Health",
-  nutrition: "Nutrition",
-  "fitness-exercise": "Fitness & Exercise",
-  sleep: "Sleep",
-  "mental-wellbeing": "Mental Wellbeing",
-  "childrens-health": "Children's Health",
-  "womens-health": "Women's Health",
-  "mens-health": "Men's Health",
-  "elderly-care": "Elderly Care",
-  "preventive-health": "Preventive Health",
-  "medical-conditions": "Medical Conditions",
-  "first-aid": "First Aid",
-  "medical-tests": "Medical Tests",
-  "care-processes": "Care Processes",
-};
+// Bilingual category labels — sourced from the canonical ARTICLE_CATEGORIES
+// list (single source of truth: name + nameBn) instead of a local English map.
+const CATEGORY_BY_SLUG = new Map<string, (typeof ARTICLE_CATEGORIES)[number]>(
+  ARTICLE_CATEGORIES.map((c) => [c.slug as string, c])
+);
 
-export function categoryLabel(slug: string): string {
-  return CATEGORY_LABELS[slug] ?? slug;
+export function categoryLabel(slug: string, lang: string = "en"): string {
+  const category = CATEGORY_BY_SLUG.get(slug);
+  if (!category) return slug;
+  return lang === "bn" && category.nameBn ? category.nameBn : category.name;
 }
 
 export function HealthArticles() {
@@ -479,7 +473,7 @@ export function HealthArticles() {
     <PortalSection
       id="articles"
       tinted
-      eyebrow="Health library"
+      eyebrow={t("portal.eyebrow.library")}
       title={t("portal.section.articles")}
       subtitle={t("portal.section.articlesSub")}
       action={<ViewAllLink view={{ name: "library" }} label={t("portal.cta.viewAllArticles")} />}
@@ -579,7 +573,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       <span className="relative block aspect-[16/9] w-full overflow-hidden bg-accent">
         <HealthLibraryImage
           src={visual}
-          alt={article.image ? article.imageAlt ?? title : `Illustration for ${categoryLabel(article.category)}`}
+          alt={article.image ? article.imageAlt ?? title : `Illustration for ${categoryLabel(article.category, lang)}`}
           sizes="(min-width: 640px) 22rem, 92vw"
           className="transition-transform duration-700 ease-out group-hover:scale-105"
           fallback={<BookOpen className="h-10 w-10 text-muted-foreground" aria-hidden="true" />}
@@ -588,17 +582,17 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
       </span>
       <div className="flex flex-1 flex-col p-5">
       <p className="text-[11px] font-bold uppercase tracking-wider text-[#0f8f87]">
-        {categoryLabel(article.category)}
+        {categoryLabel(article.category, lang)}
       </p>
       <h3 className="mt-2 text-base font-bold leading-snug text-foreground group-hover:text-primary">
         {title}
       </h3>
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-        {article.summary}
+        {lang === "bn" && article.summaryBn ? article.summaryBn : article.summary}
       </p>
       {article.imageAttribution && (
         <p className="mt-1 text-[10px] text-muted-foreground">
-          Image: {article.imageAttribution}
+          {t("portal.library.imageCredit", { name: article.imageAttribution })}
         </p>
       )}
       <p className="mt-auto pt-3 text-xs font-medium text-muted-foreground">
@@ -611,7 +605,7 @@ export function ArticleCard({ article }: { article: ArticleSummary }) {
 
 // ── 9. Symptoms slider ────────────────────────────────────────────────
 
-type SymptomSummary = { slug: string; title: string; titleBn: string | null; summary: string; image: string | null; imageAlt: string | null; imageAttribution: string | null };
+type SymptomSummary = { slug: string; title: string; titleBn: string | null; summary: string; summaryBn?: string | null; image: string | null; imageAlt: string | null; imageAttribution: string | null };
 
 export function SymptomsSlider() {
   const { t, lang } = useT();
@@ -627,7 +621,7 @@ export function SymptomsSlider() {
   return (
     <PortalSection
       id="symptoms"
-      eyebrow="Understand your symptoms"
+      eyebrow={t("portal.eyebrow.symptoms")}
       title={t("portal.section.symptoms")}
       subtitle={t("portal.section.symptomsSub")}
       action={
@@ -692,11 +686,11 @@ export function SymptomsSlider() {
                       {lang === "bn" && s.titleBn ? s.titleBn : s.title}
                     </h3>
                     <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
-                      {s.summary}
+                      {lang === "bn" && s.summaryBn ? s.summaryBn : s.summary}
                     </p>
                     {s.imageAttribution && (
                       <span className="mt-1 text-[10px] text-muted-foreground">
-                        Image: {s.imageAttribution}
+                        {t("portal.library.imageCredit", { name: s.imageAttribution })}
                       </span>
                     )}
                     <span className="mt-auto pt-3 text-xs font-semibold text-primary">
@@ -730,7 +724,7 @@ export function EquipmentGallery() {
   return (
     <PortalSection
       id="equipment"
-      eyebrow="Medical technology"
+      eyebrow={t("portal.eyebrow.technology")}
       title={t("portal.section.equipment")}
       subtitle={t("portal.section.equipmentSub")}
       action={<ViewAllLink view={{ name: "equipment" }} label={t("portal.cta.viewAllEquipment")} />}
@@ -812,7 +806,7 @@ export function HowBookingWorks({ compact }: { compact?: boolean }) {
     <PortalSection
       id="how-booking"
       tinted={!compact}
-      eyebrow="Step by step"
+      eyebrow={t("portal.eyebrow.step")}
       title={t("portal.section.bookingSteps")}
       subtitle={t("portal.section.bookingStepsSub")}
       action={
@@ -881,7 +875,7 @@ export function OnlineConsultation() {
   return (
     <PortalSection
       id="telehealth"
-      eyebrow="Telehealth"
+      eyebrow={t("portal.eyebrow.telehealth")}
       title={t("portal.section.telehealth")}
       subtitle={t("portal.section.telehealthSub")}
     >
@@ -934,7 +928,7 @@ export function ForDoctorsBand() {
   return (
     <CtaBand
       id="for-doctors"
-      eyebrow="For providers"
+      eyebrow={t("portal.eyebrow.providers")}
       icon={Stethoscope}
       title={t("portal.section.forDoctors")}
       subtitle={t("portal.section.forDoctorsSub")}
@@ -961,7 +955,7 @@ export function ForHospitalsBand() {
   return (
     <CtaBand
       id="for-hospitals"
-      eyebrow="For institutions"
+      eyebrow={t("portal.eyebrow.institutions")}
       icon={Building2}
       title={t("portal.section.forHospitals")}
       subtitle={t("portal.section.forHospitalsSub")}

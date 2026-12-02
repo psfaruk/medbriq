@@ -34,6 +34,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ম্যানুয়াল (অ্যানেরয়েড) রক্তচাপ যন্ত্র",
     summary:
       "The cuff-and-dial device used by health workers to check blood pressure by listening with a stethoscope. Accurate in trained hands — but self-measurement without training often gives wrong numbers.",
+    summaryBn: "কাফ ও ডায়ালযুক্ত যে যন্ত্র দিয়ে স্বাস্থ্যকর্মীরা স্টেথোস্কোপে শব্দ শুনে রক্তচাপ মাপেন। প্রশিক্ষিত হাতে এর মান নির্ভুল হয়, তবে প্রশিক্ষণ ছাড়া নিজে মাপলে প্রায়ই ভুল মান দেখায়।",
     category: "Monitoring and Basic Equipment",
     whatItIs:
       "An aneroid sphygmomanometer: an arm cuff connected to a small dial gauge and a hand bulb. The user inflates the cuff, then releases air slowly while listening to blood-flow sounds with a stethoscope to read systolic and diastolic pressure. Modern versions contain no mercury, unlike older hospital gauges.",
@@ -89,6 +90,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ইনফ্রারেড (নন-কন্টাক্ট) থার্মোমিটার",
     summary:
       "A point-and-hold device that reads forehead temperature from a distance in seconds. Convenient for screening — but several factors can shift the number, so unusual readings should be re-checked.",
+    summaryBn: "দূর থেকে কপালের দিকে ধরলে কয়েক সেকেন্ডেই তাপমাত্রা দেখায় এমন যন্ত্র। দ্রুত পরীক্ষায় সুবিধাজনক — তবে নানা বিষয় মানটি বদলে দিতে পারে, তাই অস্বাভাবিক রিডিং পেলে আবার মেপে নিশ্চিত হওয়া উচিত।",
     category: "Monitoring and Basic Equipment",
     whatItIs:
       "A handheld device that measures the infrared heat radiating from the skin, usually the forehead, without touching the person. It shows a temperature within one to three seconds.",
@@ -143,6 +145,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "মাল্টিপ্যারামিটার পেশেন্ট মনিটর",
     summary:
       "The bedside screen seen in hospitals and ICUs that continuously shows heart rate, oxygen level, blood pressure and more. A hospital-grade device operated by trained staff — this page explains what the numbers mean.",
+    summaryBn: "হাসপাতাল ও আইসিইউ-তে রোগীর পাশে রাখা পর্দাযুক্ত যন্ত্র, যা হৃদস্পন্দন, রক্তে অক্সিজেনের মাত্রা, রক্তচাপসহ নানা তথ্য একটানা দেখায়। প্রশিক্ষিত কর্মীদের পরিচালিত হাসপাতাল-মানের যন্ত্র — এই পেজে জানা যাবে সংখ্যাগুলোর অর্থ।",
     category: "Monitoring and Basic Equipment",
     whatItIs:
       "A central monitor connected to a patient through several sensors: ECG electrodes, a pulse oximeter probe, a blood pressure cuff and sometimes breathing and temperature sensors. It displays live values and alerts staff when a value crosses a safe range.",
@@ -194,6 +197,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "স্পাইরোমিটার",
     summary:
       "A lung-function device that measures how much air you can breathe out and how fast — the key test for asthma and COPD. Performed in clinics with coaching from a technician.",
+    summaryBn: "ফুসফুসের কার্যক্ষমতা মাপার যন্ত্র — কতটা বাতাস এবং কত দ্রুত ফুসফুস থেকে বের করা যায় তা এটি মাপে। হাঁপানি (অ্যাজমা) ও COPD যাচাইয়ের প্রধান পরীক্ষা। টেকনিশিয়ানের নির্দেশনায় ক্লিনিকে এটি করানো হয়।",
     category: "Monitoring and Basic Equipment",
     whatItIs:
       "A device with a mouthpiece, tube and sensor that records the volume and speed of air exhaled in a deep, forceful breath. The result is printed as a graph of lung performance.",
@@ -253,6 +257,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "আল্ট্রাসাউন্ড মেশিন",
     summary:
       "The imaging device that uses painless sound waves to see inside the body — pregnancies, abdomen, heart and more. Performed by trained sonographers or doctors; the images need professional interpretation.",
+    summaryBn: "যন্ত্রণাহীন শব্দতরঙ্গ ব্যবহার করে শরীরের ভেতর দেখার ইমেজিং যন্ত্র — গর্ভাবস্থা, পেট, হৃদপিণ্ডসহ নানা ক্ষেত্রে ব্যবহৃত। প্রশিক্ষিত সনোগ্রাফার বা ডাক্তার পরীক্ষাটি করেন; ছবির ব্যাখ্যা দেন বিশেষজ্ঞ।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "A machine with a monitor and a handheld probe (transducer) that is moved over the skin with gel. It sends high-frequency sound waves and builds a live picture from the echoes.",
@@ -304,6 +309,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "এক্স-রে মেশিন",
     summary:
       "The classic imaging machine that looks through the body to show bones and some tissues using a small, carefully controlled dose of radiation. Operated by radiographers; reports come from radiologists.",
+    summaryBn: "শরীরের ভেতর দিয়ে দেখে হাড় ও কিছু টিস্যুর ছবি তোলে এমন যন্ত্র — অল্প ও সাবধানে নিয়ন্ত্রিত মাত্রার রেডিয়েশন ব্যবহার করে। যন্ত্র চালান রেডিওগ্রাফার; রিপোর্ট দেন রেডিওলজিস্ট।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "An X-ray tube that sends a brief, controlled beam of radiation through the body onto a detector, producing images — most famously of bones, but also the chest and abdomen.",
@@ -354,6 +360,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "সিটি স্ক্যানার",
     summary:
       "A ring-shaped machine that takes rapid cross-sectional X-ray images of the body, giving far more detail than a plain X-ray. A hospital service ordered and interpreted by doctors.",
+    summaryBn: "রিং-আকৃতির যন্ত্র, যা দ্রুত শরীরের ভেতরের স্তরে স্তরে এক্স-রে ছবি তোলে এবং সাধারণ এক্স-রের চেয়ে অনেক বেশি বিস্তারিত তথ্য দেয়। ডাক্তারের নির্দেশে হাসপাতালে এই পরীক্ষা করা হয় এবং ফলাফলও ডাক্তারই ব্যাখ্যা করেন।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "A CT (computed tomography) scanner rotates an X-ray source around the patient lying on a moving table, and a computer reconstructs detailed slice-by-slice pictures — or a full 3D view — of the inside of the body.",
@@ -411,6 +418,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "এমআরআই স্ক্যানার",
     summary:
       "A tunnel-shaped machine that uses a strong magnetic field and radio waves — no radiation — to create the most detailed images of soft tissues like the brain, spine and joints.",
+    summaryBn: "টানেল-আকৃতির যন্ত্র, যা শক্তিশালী চুম্বকক্ষেত্র ও রেডিও তরঙ্গ ব্যবহার করে — কোনো রেডিয়েশন ছাড়াই — মস্তিষ্ক, মেরুদণ্ড ও জয়েন্টের মতো নরম টিস্যুর সবচেয়ে বিস্তারিত ছবি তৈরি করে।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "An MRI (magnetic resonance imaging) scanner surrounds the patient with a powerful magnet. Radio signals from the body's own water molecules are converted into highly detailed pictures of organs, nerves, joints and blood vessels.",
@@ -469,6 +477,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ম্যামোগ্রাফি মেশিন",
     summary:
       "A specialised low-dose X-ray machine for breast screening that can find cancers before a lump is felt. Trained radiographers perform it; screening decisions belong with you and your doctor.",
+    summaryBn: "স্তন (ব্রেস্ট) পরীক্ষার জন্য বিশেষ ধরনের কম-মাত্রার এক্স-রে যন্ত্র, যা কোনো পিণ্ড হাতে টের পাওয়ার আগেই ক্যান্সার ধরতে পারে। প্রশিক্ষিত রেডিওগ্রাফাররা পরীক্ষাটি করেন; স্ক্রিনিং করবেন কি না তা আপনার ও আপনার ডাক্তারের সিদ্ধান্ত।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "A dedicated X-ray system designed exclusively for breast imaging. The breast is briefly compressed between two plates while a low-dose X-ray picture is taken from two angles.",
@@ -527,6 +536,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ডেক্সা (হাড়ের ঘনত্ব) স্ক্যানার",
     summary:
       "A gentle, low-radiation scan that measures bone strength and flags osteoporosis — the silent bone-thinning that makes fractures more likely, especially after menopause.",
+    summaryBn: "কম রেডিয়েশনের একটি হালকা স্ক্যান, যা হাড়ের শক্তি মাপে ও অস্টিওপরোসিস শনাক্ত করতে সাহায্য করে — হাড় নীরবে পাতলা হয়ে যাওয়ায় ভেঙে যাওয়ার ঝুঁকি বাড়ে, বিশেষ করে মেনোপজের পরে।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "A DEXA (dual-energy X-ray absorptiometry) scanner: a padded table with an overhead arm that passes very low-dose X-rays through the hip and lower spine.",
@@ -583,6 +593,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ইইজি মেশিন",
     summary:
       "A machine that records the brain's natural electrical activity through electrodes on the scalp — the key test for epilepsy and other brain conditions. Painless, and performed by trained technicians.",
+    summaryBn: "মাথার চামড়ায় ইলেকট্রোড লাগিয়ে মস্তিষ্কের স্বাভাবিক বিদ্যুৎ-কার্যকলাপ রেকর্ড করার যন্ত্র — মৃগীরোগসহ মস্তিষ্কের অন্যান্য সমস্যা যাচাইয়ের প্রধান পরীক্ষা। যন্ত্রণাহীন, আর প্রশিক্ষিত টেকনিশিয়ানরাই এটি করেন।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "An electroencephalography (EEG) system: small electrodes attached to the scalp with paste record the faint electrical signals the brain produces constantly, while the machine draws them as wavy lines.",
@@ -640,6 +651,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ইএমজি / নার্ভ কন্ডাকশন মেশিন",
     summary:
       "A diagnostic system that checks how well nerves and muscles carry electrical signals — used for numbness, tingling, weakness and conditions like carpal tunnel syndrome and neuropathy.",
+    summaryBn: "স্নায়ু ও পেশি কত ভালোভাবে বিদ্যুৎ সংকেত বহন করে তা যাচাই করার রোগনির্ণয় ব্যবস্থা — অসাড়তা, ঝিনঝিনানি, দুর্বলতা এবং কার্পাল টানেল সিনড্রোম ও নিউরোপ্যাথির মতো সমস্যায় ব্যবহৃত।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "An electromyography and nerve conduction study system. Small electrodes on the skin deliver tiny pulses to nerves, and a fine needle electrode can record muscle electrical activity directly.",
@@ -698,6 +710,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "এন্ডোস্কোপি সিস্টেম",
     summary:
       "A flexible camera instrument that lets doctors look directly inside the stomach, colon, lungs or joints — and take samples. A specialist procedure done with sedation in hospitals.",
+    summaryBn: "নমনীয় ক্যামেরাযুক্ত যন্ত্র, যা দিয়ে ডাক্তাররা পাকস্থলী, কোলন (বৃহদন্ত্র), ফুসফুস বা জয়েন্টের ভেতর সরাসরি দেখতে পারেন — প্রয়োজনে নমুনাও নিতে পারেন। হাসপাতালে সেডেশনের (ওষুধে ঘুমিয়ে রাখা) মাধ্যমে বিশেষজ্ঞরা এই পরীক্ষা করেন।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "An endoscopy tower: a flexible tube with a camera and light at its tip, connected to a monitor. Depending on the type, it enters through the mouth (gastroscopy), anus (colonoscopy) or other routes.",
@@ -756,6 +769,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ইকোকার্ডিওগ্রাফি (ইকো) মেশিন",
     summary:
       "An ultrasound machine dedicated to the heart — a painless scan that shows its chambers, valves and pumping strength in real time. Performed by trained cardiac sonographers or cardiologists.",
+    summaryBn: "হৃদপিণ্ডের জন্য নির্দিষ্ট আল্ট্রাসাউন্ড যন্ত্র — এই যন্ত্রণাহীন স্ক্যান হৃদপিণ্ডের প্রকোষ্ঠ, ভাল্ভ ও পাম্পিং ক্ষমতা তাৎক্ষণিকভাবে দেখায়। প্রশিক্ষিত কার্ডিয়াক সনোগ্রাফার বা কার্ডিওলজিস্ট পরীক্ষাটি করেন।",
     category: "Diagnostic and Imaging Equipment",
     whatItIs:
       "An echocardiograph: a specialised ultrasound system whose probe is placed on the chest to show a live moving picture of the beating heart.",
@@ -812,6 +826,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "অক্সিজেন কনসেন্ট্রেটর",
     summary:
       "A machine that pulls oxygen from room air and delivers it through a tube — widely used for home oxygen therapy. It must be prescribed with a flow rate; using oxygen without medical advice can be harmful.",
+    summaryBn: "ঘরের বাতাস থেকে অক্সিজেন সংগ্রহ করে নলের মাধ্যমে সরবরাহ করা যন্ত্র — বাড়িতে অক্সিজেন থেরাপিতে ব্যাপকভাবে ব্যবহৃত। ডাক্তারের পরামর্শে নির্দিষ্ট ফ্লো রেটে এটি ব্যবহার করতে হয়; ডাক্তারের পরামর্শ ছাড়া অক্সিজেন নিলে ক্ষতি হতে পারে।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A bedside machine that takes in ordinary air, removes nitrogen through filters (sieve beds), and delivers concentrated oxygen through nasal tubing or a mask. It runs on electricity and needs no refilling.",
@@ -866,6 +881,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "মেডিকেল অক্সিজেন সিলিন্ডার",
     summary:
       "A pressurised cylinder that stores oxygen for medical use — the backbone of emergency and home oxygen supply. Handling requires care: correct regulators, upright storage and fire safety.",
+    summaryBn: "চিকিৎসায় ব্যবহারের জন্য অক্সিজেন সংরক্ষণ করা চাপযুক্ত সিলিন্ডার — জরুরি ও বাড়ির অক্সিজেন সরবরাহের মূল ভিত্তি। সাবধানে হ্যান্ডেল করতে হয়: সঠিক রেগুলেটর, খাড়া করে রাখা এবং আগুনের ঝুঁকি থেকে সুরক্ষা।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A steel or aluminium cylinder filled with oxygen under high pressure, fitted with a regulator that reduces and controls the flow to the patient.",
@@ -918,6 +934,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ভেন্টিলেটর",
     summary:
       "The intensive-care machine that breathes for patients who cannot breathe adequately on their own. Operated exclusively by trained critical-care teams — this page only explains what it does.",
+    summaryBn: "নিজে নিজে যথেষ্ট শ্বাস নিতে না পারা রোগীর হয়ে শ্বাস নিতে সাহায্য করা আইসিইউ-র যন্ত্র। কেবল প্রশিক্ষিত ক্রিটিক্যাল-কেয়ার টিমই এটি পরিচালনা করে — এই পেজে শুধু যন্ত্রটির কাজ বোঝানো হয়েছে।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A sophisticated machine that pushes controlled breaths of air (with or without extra oxygen) into a patient's lungs through a breathing tube, and monitors every phase of each breath.",
@@ -968,6 +985,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "সিপ্যাপ / বাইপ্যাপ মেশিন",
     summary:
       "A night-time breathing support device for sleep apnoea and some lung conditions, prescribed after a sleep study. The mask feels strange at first — most people adapt within weeks.",
+    summaryBn: "স্লিপ অ্যাপনিয়া ও কিছু ফুসফুসের সমস্যার জন্য রাতে ব্যবহারযোগ্য শ্বাস-সহায়ক যন্ত্র, ঘুমের পরীক্ষার পর ডাক্তার এটি নির্ধারণ করে দেন। শুরুতে মাস্কটি একটু অচেনা লাগতে পারে — বেশিরভাগ মানুষ কয়েক সপ্তাহেই অভ্যস্ত হয়ে যান।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A small bedside blower unit connected to a mask over the nose (or nose and mouth). CPAP holds one constant air pressure; BiPAP alternates between higher pressure on inhale and lower on exhale.",
@@ -1019,6 +1037,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ডিফাইব্রিলেটর",
     summary:
       "The device that delivers a controlled electric shock to restart a heart in life-threatening rhythm arrest. Hospital and ambulance crews use manual units; public AEDs guide bystanders with voice prompts.",
+    summaryBn: "প্রাণঘাতী হৃদছন্দ থেমে যাওয়া অবস্থায় নিয়ন্ত্রিত বৈদ্যুতিক শক দিয়ে হৃদপিণ্ড আবার চালু করতে ব্যবহৃত যন্ত্র। হাসপাতাল ও অ্যাম্বুলেন্সের কর্মীরা ম্যানুয়াল যন্ত্র ব্যবহার করেন; পাবলিক স্থানে রাখা AED যন্ত্র ভয়েস নির্দেশনায় পাশে থাকা মানুষকে ব্যবহারে সাহায্য করে।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A defibrillator (manual or automated AED) reads the heart's rhythm through pads on the chest and, when a shockable chaotic rhythm is detected, delivers a brief electric current to let the heart reset.",
@@ -1069,6 +1088,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ইনফিউশন পাম্প",
     summary:
       "A precision hospital pump that delivers fluids, medicines and nutrition into a vein at exactly the programmed rate. Nursing and pharmacy teams set and monitor it — accuracy is the whole point.",
+    summaryBn: "নির্ভুল মাত্রার হাসপাতাল-পাম্প, যা তরল, ওষুধ ও পুষ্টি ঠিক যে হারে নির্ধারণ করা হয় ঠিক সেই হারে শিরায় পৌঁছে দেয়। নার্স ও ফার্মেসি টিম এটি সেট করেন ও নজরদারি রাখেন — এই যন্ত্রের মূল কথাই হলো নির্ভুলতা।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "An electronic pump that pushes fluid from an IV bag through a drip set at a controlled rate — for example, millilitres per hour — with alarms for blockages, air and completion.",
@@ -1117,6 +1137,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "সিরিঞ্জ পাম্প",
     summary:
       "A small hospital pump that pushes a syringe very slowly and precisely — used for tiny, exact doses such as neonatal care, strong painkillers and ICU medicines.",
+    summaryBn: "ছোট একটি হাসপাতাল-পাম্প, যা সিরিঞ্জ খুব ধীরে ও নিখুঁতভাবে ঠেলে দেয় — নবজাতকের যত্ন, শক্তিশালী ব্যথানাশক ও আইসিইউ-র ওষুধের মতো অল্প ও নির্ভুল ডোজে ব্যবহৃত হয়।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A compact device that clamps a syringe and drives its plunger at a programmable, very low rate — often fractions of a millilitre per hour.",
@@ -1164,6 +1185,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "ডায়ালাইসিস মেশিন",
     summary:
       "The machine that filters waste and fluid from the blood when kidneys can no longer do it — a life-sustaining treatment given in dialysis centres, several hours at a time, on a fixed schedule.",
+    summaryBn: "কিডনি যখন আর রক্ত থেকে বর্জ্য ও অতিরিক্ত তরল সরাতে পারে না, তখন সেই কাজ করে দেওয়া যন্ত্র — ডায়ালাইসিস কেন্দ্রে নির্দিষ্ট সময়সূচিতে, একবারে কয়েক ঘণ্টা করে দেওয়া জীবনধারণকারী চিকিৎসা।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A haemodialysis machine that pumps blood out of the body through a filter (dialyser), cleans it of waste products and excess water, and returns it — typically 4 hours per session, 2–3 times a week.",
@@ -1216,6 +1238,7 @@ export const EQUIPMENT_GUIDES_BATCH2: EquipmentGuide[] = [
     nameBn: "অ্যানেস্থেসিয়া মেশিন",
     summary:
       "The operating-theatre workstation that keeps anaesthetised patients breathing with precise gas mixtures. Operated solely by anaesthesia specialists — one of the most safety-critical devices in the hospital.",
+    summaryBn: "অপারেশন থিয়েটারের যে যন্ত্র অজ্ঞান (অ্যানেস্থেসিয়া) অবস্থায় রোগীর শ্বাস নির্ভুল গ্যাস-মিশ্রণে চালু রাখে। কেবল অ্যানেস্থেসিয়া বিশেষজ্ঞরাই এটি পরিচালনা করেন — হাসপাতালের সবচেয়ে নিরাপত্তা-নির্ভর যন্ত্রগুলোর একটি।",
     category: "Treatment and Life-Support Equipment",
     whatItIs:
       "A system that blends medical gases (oxygen, air, nitrous oxide) with volatile anaesthetic agents, delivers them to the patient through a breathing circuit, and removes exhaled carbon dioxide.",

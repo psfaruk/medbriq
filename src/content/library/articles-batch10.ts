@@ -15,7 +15,7 @@ type CareEntry = {
   imageOrigin?: "PROJECT_ORIGINAL_AI" | "THIRD_PARTY";
   imageReviewStatus?: "PENDING" | "APPROVED" | "REJECTED";
   slug: string; title: string; titleBn: string; aliases: string[]; aliasesBn: string[];
-  summary: string; keyPoints: string[]; sections: { heading: string; body: string }[];
+  summary: string; summaryBn?: string | null; keyPoints: string[]; keyPointsBn?: string[] | null; sections: { heading: string; body: string }[];
   sources: ContentSource[]; relatedSlugs: string[];
 };
 
@@ -34,11 +34,18 @@ const entries: CareEntry[] = [
     aliases: ["hospital admission", "going into hospital", "inpatient admission"],
     aliasesBn: ["হাসপাতালে ভর্তি", "হাসপাতালে যাওয়ার প্রস্তুতি"],
     summary: "A general guide to understanding an admission notice, confirming where to go and communicating practical needs before a planned hospital stay.",
+    summaryBn: "ভর্তি বিজ্ঞপ্তি বোঝা, কোথায় যেতে হবে তা নিশ্চিত করা এবং নির্ধারিত হাসপাতালে ভর্তির আগে ব্যবহারিক প্রয়োজনগুলো জানানো — এ নিয়ে সাধারণ একটি নির্দেশিকা।",
     keyPoints: [
       "Admission may be planned or arranged urgently by a healthcare team.",
       "The hospital should explain where and when to arrive and which department is responsible.",
       "Preparation instructions differ by admission, test and hospital.",
       "Ask the hospital directly if instructions are unclear or circumstances change."
+    ],
+    keyPointsBn: [
+      "ভর্তি আগে থেকে নির্ধারিত হতে পারে, আবার চিকিৎসা দলের তরফে জরুরি ভিত্তিতেও হতে পারে।",
+      "কখন, কোথায় পৌঁছাতে হবে এবং কোন বিভাগ দায়িত্বে থাকবে — তা হাসপাতালেরই ব্যাখ্যা করে দেওয়ার কথা।",
+      "ভর্তি, পরীক্ষা ও হাসপাতাল অনুযায়ী প্রস্তুতির নির্দেশনা আলাদা হয়।",
+      "নির্দেশনা অস্পষ্ট হলে বা পরিস্থিতি বদলালে হাসপাতালেই সরাসরি জিজ্ঞেস করুন।",
     ],
     sections: [
       { heading: "What hospital admission means", body: "Admission means a person is registered to receive hospital care. Depending on the plan, they may attend as an outpatient, a day patient or an inpatient who stays overnight. The admitting team explains which pathway applies." },
@@ -63,11 +70,18 @@ const entries: CareEntry[] = [
     aliases: ["pre-admission assessment", "preoperative assessment", "preadmission clinic"],
     aliasesBn: ["প্রি-অ্যাডমিশন অ্যাসেসমেন্ট", "ভর্তির আগের পরীক্ষা"],
     summary: "An explanation of why a hospital may arrange a conversation or assessment before a planned admission or procedure.",
+    summaryBn: "নির্ধারিত ভর্তি বা কোনো প্রক্রিয়ার আগে হাসপাতাল কেন একটি আলাপ বা মূল্যায়নের ব্যবস্থা করতে পারে — তার ব্যাখ্যা।",
     keyPoints: [
       "The assessment helps the team understand a person's health and practical needs before admission.",
       "It may take place in person, by phone or through another approved method.",
       "The questions and checks depend on the planned care.",
       "It is an opportunity to raise concerns and ask for clarification."
+    ],
+    keyPointsBn: [
+      "মূল্যায়ন দলকে ভর্তির আগেই রোগীর স্বাস্থ্য ও ব্যবহারিক প্রয়োজন বুঝতে সাহায্য করে।",
+      "এটি সরাসরি দেখা করে, ফোনে বা অন্য কোনো অনুমোদিত উপায়ে হতে পারে।",
+      "প্রশ্ন ও পরীক্ষা নির্ভর করে পরিকল্পিত চিকিৎসার ওপর।",
+      "উদ্বেগ জানানোর ও অস্পষ্ট বিষয় বুঝে নেওয়ার এটি একটি সুযোগ।",
     ],
     sections: [
       { heading: "Purpose of the assessment", body: "A pre-admission assessment gives the care team an opportunity to review relevant health history, current medicines, allergies, previous care experiences and support needs before a planned hospital visit." },
@@ -92,11 +106,18 @@ const entries: CareEntry[] = [
     aliases: ["inpatient care", "hospital ward stay", "staying in hospital"],
     aliasesBn: ["ইনপেশেন্ট সেবা", "হাসপাতালের ওয়ার্ডে থাকা"],
     summary: "A patient-friendly overview of what an inpatient stay involves and how people can communicate with the ward team.",
+    summaryBn: "ভর্তি রোগী হিসেবে হাসপাতালে থাকা কার্যত কী বোঝায় এবং ওয়ার্ডের দলের সঙ্গে যোগাযোগ কীভাবে করা যায় — রোগীর সুবিধা মাথায় রেখে সহজ একটি পরিচিতি।",
     keyPoints: [
       "An inpatient stays in hospital for at least one night.",
       "The ward team coordinates assessment, care and communication.",
       "Patients can ask who is coordinating their care and how to raise concerns.",
       "Daily routines and visiting arrangements vary by hospital."
+    ],
+    keyPointsBn: [
+      "ভর্তি রোগী কমপক্ষে এক রাত হাসপাতালে থাকেন।",
+      "ওয়ার্ডের দল মূল্যায়ন, চিকিৎসা ও যোগাযোগের সমন্বয় করে।",
+      "রোগী জিজ্ঞেস করতে পারেন কে তাঁর চিকিৎসার সমন্বয় করছেন এবং অসুবিধার কথা কীভাবে জানাবেন।",
+      "দৈনন্দিন রুটিন ও দর্শনার্থী ব্যবস্থা হাসপাতালভেদে আলাদা হয়।",
     ],
     sections: [
       { heading: "What inpatient care means", body: "An inpatient is someone who is admitted to hospital and stays for one or more nights. The length and type of stay depend on the person's needs and the care plan." },
@@ -121,11 +142,18 @@ const entries: CareEntry[] = [
     aliases: ["hospital discharge", "leaving hospital", "discharge process"],
     aliasesBn: ["হাসপাতাল থেকে ছাড়া", "ডিসচার্জ প্রক্রিয়া"],
     summary: "An overview of the planning and communication that may take place when someone is ready to leave hospital or transfer to another care setting.",
+    summaryBn: "হাসপাতাল থেকে ছাড়া পাওয়ার বা অন্য কোথাও স্থানান্তরের আগে কোন কোন পরিকল্পনা ও যোগাযোগ হতে পারে — তার ধারণা।",
     keyPoints: [
       "Discharge planning should consider the person's needs and destination after hospital.",
       "The care team may discuss transport, support, equipment and follow-up.",
       "A discharge letter or summary helps communicate the hospital stay to other providers.",
       "Ask who to contact if the plan or instructions are unclear."
+    ],
+    keyPointsBn: [
+      "ছাড়ার পরিকল্পনায় রোগীর প্রয়োজন এবং হাসপাতালের পরে কোথায় যাবেন — তা বিবেচনায় রাখা উচিত।",
+      "চিকিৎসা দল যাতায়াত, সহায়তা, যন্ত্রপাতি ও ফলো-আপ নিয়ে আলোচনা করতে পারে।",
+      "ছাড়ার চিঠি বা সারাংশ অন্য চিকিৎসকদের কাছে হাসপাতালে থাকার তথ্য পৌঁছে দিতে সাহায্য করে।",
+      "পরিকল্পনা বা নির্দেশনা অস্পষ্ট হলে জিজ্ঞেস করে নিন, কার সঙ্গে যোগাযোগ করবেন।",
     ],
     sections: [
       { heading: "What discharge means", body: "Discharge is the planned end of an inpatient stay or a transfer to another care setting. The timing and arrangements depend on clinical assessment and the person's support needs." },
@@ -153,11 +181,18 @@ const entries: CareEntry[] = [
     aliases: ["post-discharge care plan", "after hospital support", "community care handover"],
     aliasesBn: ["ডিসচার্জের পর যত্ন", "বাড়ি ফেরার পর সেবা"],
     summary: "An introduction to the care plan, support arrangements and communication that may be needed after a hospital stay.",
+    summaryBn: "হাসপাতালে থাকার পরে কী ধরনের চিকিৎসা পরিকল্পনা, সহায়তা ব্যবস্থা ও যোগাযোগ দরকার হতে পারে — এ নিয়ে একটি ভূমিকা।",
     keyPoints: [
       "Some people need follow-up, community services or practical support after discharge.",
       "A care plan can describe who provides support and how to contact them.",
       "With permission, family or carers may take part in planning.",
       "The plan should be explained in a way the person can understand."
+    ],
+    keyPointsBn: [
+      "ছাড়া পাওয়ার পর কারও কারও ফলো-আপ, এলাকাভিত্তিক সেবা বা ব্যবহারিক সহায়তা দরকার হয়।",
+      "চিকিৎসা পরিকল্পনায় লেখা থাকতে পারে কে সহায়তা দেবে এবং কীভাবে যোগাযোগ করতে হবে।",
+      "অনুমতি নিয়ে পরিবারের লোকজন বা দেখভালকারী পরিকল্পনায় অংশ নিতে পারেন।",
+      "পরিকল্পনা এমনভাবে ব্যাখ্যা করা উচিত, যাতে রোগী নিজেই বুঝতে পারেন।",
     ],
     sections: [
       { heading: "Why aftercare planning matters", body: "Leaving hospital may be followed by appointments, community support, rehabilitation or help with everyday activities. The exact plan depends on the person's needs and local services." },
@@ -185,11 +220,18 @@ const entries: CareEntry[] = [
     aliases: ["doctor visit preparation", "clinic appointment preparation", "medical appointment checklist"],
     aliasesBn: ["ডাক্তারের কাছে যাওয়ার প্রস্তুতি", "চিকিৎসকের অ্যাপয়েন্টমেন্ট"],
     summary: "A simple guide to organising questions and relevant information before a healthcare appointment.",
+    summaryBn: "চিকিৎসকের কাছে যাওয়ার আগে প্রশ্ন ও দরকারি তথ্য গুছিয়ে নেওয়ার একটি সহজ নির্দেশিকা।",
     keyPoints: [
       "Writing down questions can help make the appointment more useful.",
       "Bring relevant reports and a current list of medicines if requested.",
       "Describe concerns honestly and ask for explanations when needed.",
       "Ask what the next step is before the appointment ends."
+    ],
+    keyPointsBn: [
+      "প্রশ্নগুলো লিখে নিলে সাক্ষাৎটি আরও কাজে লাগে।",
+      "চাইলে সংশ্লিষ্ট রিপোর্ট এবং বর্তমান ওষুধের তালিকা সঙ্গে আনুন।",
+      "সমস্যার কথা সৎভাবে বলুন এবং দরকার হলে ব্যাখ্যা চেয়ে নিন।",
+      "সাক্ষাৎ শেষ হওয়ার আগেই জেনে নিন পরের ধাপ কী।",
     ],
     sections: [
       { heading: "Before the appointment", body: "Write down the main questions or concerns you want to discuss. If symptoms or changes are relevant, note when they began and what information the clinician has asked you to bring." },
@@ -214,11 +256,18 @@ const entries: CareEntry[] = [
     aliases: ["medicine list", "medication record", "medicine reconciliation", "current medicines"],
     aliasesBn: ["ওষুধের তালিকা", "মেডিসিন রেকর্ড", "ওষুধের হিসাব"],
     summary: "A guide to keeping an accurate record of medicines and sharing it with healthcare professionals during care transitions.",
+    summaryBn: "ওষুধের সঠিক হিসাব রাখা এবং চিকিৎসা বদলের সময় স্বাস্থ্যকর্মীদের সঙ্গে তা ভাগ করে নেওয়ার নির্দেশিকা।",
     keyPoints: [
       "A medicine list can include prescribed and non-prescribed products.",
       "The list should be checked and updated when a clinician changes the plan.",
       "Sharing the list can help different care teams communicate.",
       "Never use a general list to change a prescribed medicine yourself."
+    ],
+    keyPointsBn: [
+      "ওষুধের তালিকায় ডাক্তারের নির্ধারিত ও অন্যান্য ওষুধ-ধন অন্তর্ভুক্ত থাকতে পারে।",
+      "চিকিৎসক পরিকল্পনা বদলালে তালিকাটি দেখে হালনাগাদ করা উচিত।",
+      "তালিকা ভাগ করে নিলে ভিন্ন ভিন্ন চিকিৎসা দলের মধ্যে যোগাযোগ সহজ হয়।",
+      "সাধারণ কোনো তালিকা দেখে নিজে থেকে ডাক্তারের দেওয়া ওষুধ বদলাবেন না।",
     ],
     sections: [
       { heading: "Why keep a list", body: "An up-to-date medicine list can help a healthcare professional understand what a person currently takes, especially when care involves more than one clinic or hospital." },
@@ -243,11 +292,18 @@ const entries: CareEntry[] = [
     aliases: ["informed consent", "consent form", "permission for treatment"],
     aliasesBn: ["ইনফর্মড কনসেন্ট", "চিকিৎসার সম্মতি", "সম্মতিপত্র"],
     summary: "A general explanation of how healthcare professionals discuss a proposed examination, test or treatment before asking for permission.",
+    summaryBn: "প্রস্তাবিত কোনো পরীক্ষা, টেস্ট বা চিকিৎসার অনুমতি চাওয়ার আগে স্বাস্থ্যকর্মীরা কীভাবে তা নিয়ে আলোচনা করেন — তার সাধারণ ব্যাখ্যা।",
     keyPoints: [
       "Consent involves understanding what is being proposed and having a chance to ask questions.",
       "Information may include expected benefits, possible risks and alternatives.",
       "The person should be able to communicate a voluntary decision.",
       "Legal rules and processes differ by country, age and situation."
+    ],
+    keyPointsBn: [
+      "সম্মতি মানে প্রস্তাবিত বিষয়টি বোঝা এবং প্রশ্ন করার সুযোগ পাওয়া।",
+      "তথ্যের মধ্যে সম্ভাব্য উপকার, ঝুঁকি ও বিকল্প জানানো হতে পারে।",
+      "রোগীর নিজের ইচ্ছায় সিদ্ধান্ত জানানোর সুযোগ থাকা উচিত।",
+      "আইনি নিয়ম ও প্রক্রিয়া দেশ, বয়স ও পরিস্থিতিভেদে আলাদা হয়।",
     ],
     sections: [
       { heading: "What informed consent means", body: "Informed consent is a process in which a healthcare professional explains a proposed examination, test or treatment and checks that the person understands enough to make a decision under the rules that apply." },
@@ -272,11 +328,18 @@ const entries: CareEntry[] = [
     aliases: ["telehealth appointment", "video doctor visit", "remote consultation"],
     aliasesBn: ["ভিডিও ডাক্তার দেখানো", "অনলাইন চিকিৎসা পরামর্শ"],
     summary: "A guide to what a remote video appointment may involve and how to plan for communication and privacy.",
+    summaryBn: "ভিডিওতে চিকিৎসকের সঙ্গে দূর থেকে সাক্ষাতে কী থাকতে পারে এবং যোগাযোগ ও গোপনীয়তার পরিকল্পনা কীভাবে করবেন — তার নির্দেশিকা।",
     keyPoints: [
       "A video appointment is a remote conversation with a healthcare professional.",
       "The service should explain how to join and what to do if the connection fails.",
       "A video call may not be suitable for every clinical need.",
       "A face-to-face appointment may be arranged if an examination is needed."
+    ],
+    keyPointsBn: [
+      "ভিডিও অ্যাপয়েন্টমেন্ট মানে স্বাস্থ্যকর্মীর সঙ্গে দূর থেকে কথা বলা।",
+      "কীভাবে যুক্ত হবেন এবং সংযোগ কাটা পড়লে কী করবেন — তা সেবাটিরই ব্যাখ্যা করে দেওয়ার কথা।",
+      "প্রতিটি চিকিৎসা প্রয়োজনের জন্য ভিডিও কল উপযুক্ত নাও হতে পারে।",
+      "শরীর পরীক্ষা করা দরকার হলে সরাসরি দেখা করার ব্যবস্থা হতে পারে।",
     ],
     sections: [
       { heading: "What a video consultation is", body: "A video consultation allows a person to speak with a healthcare professional using a supported phone, tablet or computer. The provider explains which service or secure link will be used." },
@@ -301,11 +364,18 @@ const entries: CareEntry[] = [
     aliases: ["follow up visit", "review appointment", "clinic follow-up"],
     aliasesBn: ["ফলোআপ ভিজিট", "পরবর্তী সাক্ষাৎ", "রিভিউ অ্যাপয়েন্টমেন্ট"],
     summary: "An overview of why a care team may arrange another appointment and how to keep track of the next steps.",
+    summaryBn: "চিকিৎসা দল কেন আরেকটি সাক্ষাতের ব্যবস্থা করতে পারে এবং পরের ধাপগুলো কীভাবে খেয়াল রাখবেন — তার ধারণা।",
     keyPoints: [
       "A follow-up visit may review progress, discuss results or coordinate further care.",
       "The date and booking method depend on the provider.",
       "Ask how results will be shared and whom to contact if the appointment details are missing.",
       "If an appointment cannot be attended, contact the service to ask about rearranging it."
+    ],
+    keyPointsBn: [
+      "ফলো-আপ সাক্ষাতে অগ্রগতি দেখা, রিপোর্ট নিয়ে আলোচনা বা পরবর্তী চিকিৎসার সমন্বয় হতে পারে।",
+      "তারিখ ও বুকিংয়ের পদ্ধতি নির্ভর করে সেবাদাতার ওপর।",
+      "জিজ্ঞেস করুন রিপোর্ট কীভাবে জানানো হবে এবং সাক্ষাতের তথ্য না পেলে কার সঙ্গে যোগাযোগ করবেন।",
+      "সাক্ষাতে আসতে না পারলে সেবার সঙ্গে যোগাযোগ করে নতুন সময়ের ব্যবস্থা করুন।",
     ],
     sections: [
       { heading: "Why follow-up may be arranged", body: "A healthcare professional may arrange another appointment to review symptoms, discuss test results, check how a care plan is working or coordinate a referral or further assessment." },

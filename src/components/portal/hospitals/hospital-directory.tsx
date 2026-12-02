@@ -45,7 +45,7 @@ export default function HospitalDirectoryView({
 }: {
   initial?: { city?: string };
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   useTrackPageView("hospitals");
   const [q, setQ] = useState("");
   const [city, setCity] = useState(initial?.city ?? "all");
@@ -140,7 +140,7 @@ export default function HospitalDirectoryView({
         </div>
         <div className="sm:w-44">
           <Label htmlFor="hospital-division" className="sr-only">
-            Division
+            {t("geo.division")}
           </Label>
           <Select
             value={division}
@@ -153,10 +153,12 @@ export default function HospitalDirectoryView({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All divisions</SelectItem>
+              <SelectItem value="all">{t("geo.allDivisions")}</SelectItem>
               {divisions.map((d) => (
                 <SelectItem key={d.name} value={d.name}>
-                  {d.name} Division
+                  {t("geo.divisionSuffix", {
+                    name: lang === "bn" && d.nameBn ? d.nameBn : d.name,
+                  })}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -197,8 +199,8 @@ export default function HospitalDirectoryView({
       {data && filtered.length === 0 && (
         <EmptyState
           icon={<Building2 className="h-6 w-6" />}
-          title="No facilities match this search yet"
-          hint="We only list real registered facilities — there are currently none matching your filters. Try a broader location or a different facility type."
+          title={t("portal.hospital.noResults")}
+          hint={t("portal.hospital.noResultsHint")}
           action={
             <Button
               size="sm"

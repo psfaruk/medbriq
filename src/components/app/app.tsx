@@ -7,6 +7,7 @@ import { apiGet, UNAUTHORIZED_EVENT } from "@/lib/api-client";
 import { setPreloadedBoot, clearPreloadedBoot, type ModuleFlags } from "@/lib/boot-data";
 import { track } from "@/lib/analytics";
 import { useToast } from "@/hooks/use-toast";
+import { readStoredLang, translate, RTL_LANGS } from "@/lib/i18n";
 import type { AppointmentDto, AuthConfig, DoctorCard, SessionUser, SpecialtyInfo } from "@/lib/types";
 import PatientShell from "@/components/app/patient-shell";
 import PatientApp from "@/components/app/patient";
@@ -30,16 +31,20 @@ const PublicPortal = dynamic(() => import("@/components/portal/portal"), {
 });
 
 function DashboardFallback({ label }: { label: string }) {
+  // Read the stored language directly: this renders before the store
+  // hydrates, and only on the client (dynamic-import loading states).
+  const loadingLabel = translate(readStoredLang(), "common.loading");
   return (
     <div
       className="flex min-h-[60vh] items-center justify-center"
       role="status"
       aria-live="polite"
+      aria-label={`${loadingLabel} ${label}`}
     >
       <div className="flex flex-col items-center gap-3">
         <span className="h-9 w-9 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
         <p className="text-xs font-medium text-muted-foreground">
-          Loading {label}…
+          {loadingLabel}
         </p>
       </div>
     </div>
@@ -74,6 +79,7 @@ type BootstrapPayload = {
 export default function App() {
   const { booted, user, boot } = useAppStore();
   const { toast } = useToast();
+  const lang = useAppStore((s) => s.lang);
   const portalMode = useAppStore((s) => s.portalMode);
   const pendingBooking = useAppStore((s) => s.pendingBooking);
   const setPendingBooking = useAppStore((s) => s.setPendingBooking);
@@ -82,6 +88,10 @@ export default function App() {
 
   useEffect(() => {
     hydrateLang();
+    // Preload the public-portal chunk in parallel with the bootstrap
+    // request — guests see the homepage ~200ms sooner instead of waiting
+    // for the view code to download after the session resolves.
+    void import("@/components/portal/portal");
     apiGet<BootstrapPayload>("/api/v1/bootstrap")
       .then((d) => {
         setPreloadedBoot({
@@ -96,6 +106,15 @@ export default function App() {
       })
       .catch(() => boot(null));
   }, [boot]);
+
+  // ── RTL support (Arabic) ──────────────────────────────────
+  // Flip the document direction for right-to-left languages so flex layout,
+  // text flow and browser scrollbars mirror correctly.
+  useEffect(() => {
+    const dir = RTL_LANGS.includes(lang) ? "rtl" : "ltr";
+    document.documentElement.dir = dir;
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // ── Session-expiry recovery ──────────────────────────────
   // Any 401 from the API client fires UNAUTHORIZED_EVENT (expired httpOnly
@@ -143,14 +162,11 @@ export default function App() {
   }, [userForEffect, pendingBookingForEffect]);
 
   if (!booted) {
+    // Language-neutral boot spinner: no text, so it never flashes the wrong
+    // language and never disagrees between server and client render.
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-3" role="status">
-          <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
-          <p className="text-xs font-medium text-muted-foreground">
-            Loading Find Medi Doctor…
-          </p>
-        </div>
+      <div className="min-h-screen flex items-center justify-center bg-background" role="status" aria-label="Loading">
+        <span className="h-10 w-10 animate-spin rounded-full border-4 border-primary/20 border-t-primary" />
       </div>
     );
   }
