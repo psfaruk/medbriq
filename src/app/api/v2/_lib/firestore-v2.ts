@@ -452,6 +452,48 @@ export async function fsUpdateSupportTicket(
   };
 }
 
+const DEFAULT_FLAGS = [
+  {
+    key: "telehealth",
+    enabled: false,
+    description:
+      "Video consultations — disabled until DGHS telemedicine compliance review passes.",
+  },
+  {
+    key: "onlinePayments",
+    enabled: false,
+    description:
+      "Online payments — disabled pending payment-provider and regulatory approval.",
+  },
+  {
+    key: "patientRecords",
+    enabled: true,
+    description: "Patient visit history and family member profiles.",
+  },
+  {
+    key: "reviews",
+    enabled: true,
+    description: "Doctor reviews and ratings.",
+  },
+];
+
+const DEFAULT_SETTINGS = [
+  { key: "commissionPercent", value: "10" },
+  { key: "defaultCurrency", value: "BDT" },
+  { key: "defaultCountry", value: "BD" },
+];
+
+const DEFAULT_COUNTRIES = [
+  {
+    id: "BD",
+    code: "BD",
+    name: "Bangladesh",
+    currency: "BDT",
+    phoneCode: "+880",
+    isActive: true,
+  },
+];
+
 export async function fsReadMeta() {
   const fs = v2Fs();
   const [flagsSnap, settingsSnap, countriesSnap] = await Promise.all([
@@ -460,43 +502,64 @@ export async function fsReadMeta() {
     fs.collection("countries").get(),
   ]);
 
-  const flagDetails = flagsSnap.docs
-    .map((d) => {
-      const data = d.data() as Record<string, unknown>;
-      return {
-        key: d.id,
-        enabled: data.enabled === true,
-        description:
-          typeof data.description === "string" ? data.description : null,
-        updatedAt: String(data.updatedAt ?? new Date(0).toISOString()),
-      };
-    })
-    .sort((a, b) => a.key.localeCompare(b.key));
+  const epochIso = new Date(0).toISOString();
+  const flagMap = new Map(
+    DEFAULT_FLAGS.map((f) => [
+      f.key,
+      { key: f.key, enabled: f.enabled, description: f.description as string | null, updatedAt: epochIso },
+    ])
+  );
+  for (const d of flagsSnap.docs) {
+    const data = d.data() as Record<string, unknown>;
+    const prev = flagMap.get(d.id);
+    flagMap.set(d.id, {
+      key: d.id,
+      enabled: data.enabled === true,
+      description:
+        typeof data.description === "string"
+          ? data.description
+          : (prev?.description ?? null),
+      updatedAt: String(data.updatedAt ?? epochIso),
+    });
+  }
+  const flagDetails = Array.from(flagMap.values()).sort((a, b) =>
+    a.key.localeCompare(b.key)
+  );
 
-  const settingsRows = settingsSnap.docs
-    .map((d) => {
-      const data = d.data() as Record<string, unknown>;
-      return {
-        key: d.id,
-        value: typeof data.value === "string" ? data.value : "",
-        updatedAt: String(data.updatedAt ?? new Date(0).toISOString()),
-      };
-    })
-    .sort((a, b) => a.key.localeCompare(b.key));
+  const settingsMap = new Map(
+    DEFAULT_SETTINGS.map((s) => [
+      s.key,
+      { key: s.key, value: s.value, updatedAt: epochIso },
+    ])
+  );
+  for (const d of settingsSnap.docs) {
+    const data = d.data() as Record<string, unknown>;
+    settingsMap.set(d.id, {
+      key: d.id,
+      value: typeof data.value === "string" ? data.value : "",
+      updatedAt: String(data.updatedAt ?? epochIso),
+    });
+  }
+  const settingsRows = Array.from(settingsMap.values()).sort((a, b) =>
+    a.key.localeCompare(b.key)
+  );
 
-  const countries = countriesSnap.docs
-    .map((d) => {
-      const data = d.data() as Record<string, unknown>;
-      return {
-        id: d.id,
-        code: String(data.code ?? d.id),
-        name: String(data.name ?? ""),
-        currency: String(data.currency ?? "BDT"),
-        phoneCode: String(data.phoneCode ?? "+880"),
-        isActive: data.isActive !== false,
-      };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const countries =
+    countriesSnap.empty
+      ? DEFAULT_COUNTRIES
+      : countriesSnap.docs
+          .map((d) => {
+            const data = d.data() as Record<string, unknown>;
+            return {
+              id: d.id,
+              code: String(data.code ?? d.id),
+              name: String(data.name ?? ""),
+              currency: String(data.currency ?? "BDT"),
+              phoneCode: String(data.phoneCode ?? "+880"),
+              isActive: data.isActive !== false,
+            };
+          })
+          .sort((a, b) => a.name.localeCompare(b.name));
 
   return {
     flags: Object.fromEntries(flagDetails.map((f) => [f.key, f.enabled])),
