@@ -1,11 +1,18 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { storeKind } from "@/lib/data";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import {
   GuardError,
   requireDoctorProfile,
 } from "@/app/api/v2/_lib/guards";
+import {
+  fsCreateChamber,
+  fsDeleteChamber,
+  fsListChambers,
+  fsUpdateChamber,
+} from "@/app/api/v2/_lib/firestore-v2";
 
 export const dynamic = "force-dynamic";
 
@@ -55,14 +62,14 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    // Catch-all validation: only /api/v2/doctor/chambers exists — any other
-    // path under this segment answers 404 instead of falling through to the
-    // chamber list (wrong-handler fallthrough).
     const { path } = await params;
     if ((path[0] ?? "chambers") !== "chambers") {
       return fail("Unknown doctor resource.", 404, "NOT_FOUND");
     }
     const { profile } = await requireDoctorProfile();
+    if (storeKind() !== "prisma") {
+      return ok({ items: await fsListChambers(profile.id) });
+    }
     const rows = await db.chamber.findMany({
       where: { doctorId: profile.id },
       orderBy: { createdAt: "asc" },
@@ -92,6 +99,11 @@ export async function POST(
         400,
         "VALIDATION_ERROR"
       );
+    }
+    if (storeKind() !== "prisma") {
+      return ok({
+        chamber: await fsCreateChamber(profile.id, user.id, parsed.data),
+      });
     }
     const created = await db.chamber.create({
       data: {
@@ -124,9 +136,12 @@ export async function PATCH(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    const { profile } = await requireDoctorProfile();
     const { path } = await params;
-    const id = path[0];
+    if ((path[0] ?? "chambers") !== "chambers") {
+      return fail("Unknown doctor resource.", 404, "NOT_FOUND");
+    }
+    const { profile } = await requireDoctorProfile();
+    const id = path[1];
     if (!id) return fail("Chamber id is required.", 400, "INVALID_BODY");
 
     const raw: unknown = await req.json().catch(() => null);
@@ -139,6 +154,12 @@ export async function PATCH(
         400,
         "VALIDATION_ERROR"
       );
+    }
+
+    if (storeKind() !== "prisma") {
+      const updated = await fsUpdateChamber(profile.id, id, parsed.data);
+      if (!updated) return fail("Chamber not found.", 404, "NOT_FOUND");
+      return ok({ chamber: updated });
     }
 
     // Ownership check — a doctor can only update their own chamber.
@@ -163,10 +184,28 @@ export async function DELETE(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    const { profile } = await requireDoctorProfile();
     const { path } = await params;
-    const id = path[0];
+    if ((path[0] ?? "chambers") !== "chambers") {
+      return fail("Unknown doctor resource.", 404, "NOT_FOUND");
+    }
+    const { profile } = await requireDoctorProfile();
+    const id = path[1];
     if (!id) return fail("Chamber id is required.", 400, "INVALID_BODY");
+
+    if (storeKind() !== "prisma") {
+      const outcome = await fsDeleteChamber(profile.id, id);
+      if (outcome === "not_found") {
+        return fail("Chamber not found.", 404, "NOT_FOUND");
+      }
+      if (outcome === "in_use") {
+        return fail(
+          "This chamber has upcoming bookings. Deactivate it instead — existing appointments keep their location.",
+          409,
+          "CHAMBER_IN_USE"
+        );
+      }
+      return ok({ deleted: true });
+    }
 
     const existing = await db.chamber.findFirst({
       where: { id, doctorId: profile.id },

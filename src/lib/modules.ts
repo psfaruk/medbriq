@@ -79,7 +79,16 @@ export function isModuleEnabled(module: ModuleName): boolean {
 }
 
 /** Thrown when a disabled module's surface is reached; api.ts maps it to 503. */
+const MODULE_ERROR_TAG = Symbol.for("medbriq.domainError");
+
 export class ModuleDisabledError extends Error {
+  static [Symbol.hasInstance](instance: unknown): boolean {
+    return (
+      instance instanceof Error &&
+      (instance as unknown as Record<symbol, unknown>)[MODULE_ERROR_TAG] ===
+        "ModuleDisabledError"
+    );
+  }
   readonly module: ModuleName;
   constructor(module: ModuleName) {
     const info = MODULE_INFO[module];
@@ -90,6 +99,8 @@ export class ModuleDisabledError extends Error {
     );
     this.name = "ModuleDisabledError";
     this.module = module;
+    (this as unknown as Record<symbol, string>)[MODULE_ERROR_TAG] =
+      "ModuleDisabledError";
   }
 }
 

@@ -1,12 +1,18 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { storeKind } from "@/lib/data";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import {
   GuardError,
-  requirePrismaBackedStore,
   requireSession,
 } from "@/app/api/v2/_lib/guards";
+import {
+  fsCreateFamilyMember,
+  fsDeleteFamilyMember,
+  fsListFamilyMembers,
+  fsUpdateFamilyMember,
+} from "@/app/api/v2/_lib/firestore-v2";
 
 export const dynamic = "force-dynamic";
 
@@ -18,8 +24,17 @@ export const dynamic = "force-dynamic";
  *  PATCH  /api/v2/patient/family/:id    — update a member
  *  DELETE /api/v2/patient/family/:id    — remove a member
  *
+ * Also accepts the legacy `/api/v2/patient/family-members` alias.
  * Patients only ever see their own members (role separation, corrections #7).
  */
+
+const FAMILY_RESOURCES = new Set(["family", "family-members"]);
+
+function resolveFamilyResource(path: string[]): { valid: boolean; id?: string } {
+  const resource = path[0] ?? "family";
+  if (!FAMILY_RESOURCES.has(resource)) return { valid: false };
+  return { valid: true, id: path[1] };
+}
 
 const memberSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters.").max(80),
@@ -54,14 +69,15 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    // Catch-all validation: only /api/v2/patient/family-members exists — any
-    // other path under this segment answers 404 (wrong-handler fallthrough).
     const { path } = await params;
-    if ((path[0] ?? "family-members") !== "family-members") {
+    const target = resolveFamilyResource(path);
+    if (!target.valid) {
       return fail("Unknown patient resource.", 404, "NOT_FOUND");
     }
-    requirePrismaBackedStore(); // this surface queries Prisma directly
     const user = await requireSession();
+    if (storeKind() !== "prisma") {
+      return ok({ items: await fsListFamilyMembers(user.id) });
+    }
     const rows = await db.familyMember.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: "asc" },
@@ -79,10 +95,10 @@ export async function POST(
 ) {
   try {
     const { path } = await params;
-    if ((path[0] ?? "family-members") !== "family-members") {
+    const target = resolveFamilyResource(path);
+    if (!target.valid) {
       return fail("Unknown patient resource.", 404, "NOT_FOUND");
     }
-    requirePrismaBackedStore(); // this surface queries Prisma directly
     const user = await requireSession();
     const raw: unknown = await req.json().catch(() => null);
     const parsed = memberSchema.safeParse(raw);
@@ -92,6 +108,9 @@ export async function POST(
         400,
         "VALIDATION_ERROR"
       );
+    }
+    if (storeKind() !== "prisma") {
+      return ok({ member: await fsCreateFamilyMember(user.id, parsed.data) });
     }
     const created = await db.familyMember.create({
       data: {
@@ -115,10 +134,13 @@ export async function PATCH(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    requirePrismaBackedStore(); // this surface queries Prisma directly
-    const user = await requireSession();
     const { path } = await params;
-    const id = path[0];
+    const target = resolveFamilyResource(path);
+    if (!target.valid) {
+      return fail("Unknown patient resource.", 404, "NOT_FOUND");
+    }
+    const user = await requireSession();
+    const id = target.id;
     if (!id) return fail("Member id is required.", 400, "INVALID_BODY");
 
     const raw: unknown = await req.json().catch(() => null);
@@ -129,6 +151,12 @@ export async function PATCH(
         400,
         "VALIDATION_ERROR"
       );
+    }
+
+    if (storeKind() !== "prisma") {
+      const member = await fsUpdateFamilyMember(user.id, id, parsed.data);
+      if (!member) return fail("Family member not found.", 404, "NOT_FOUND");
+      return ok({ member });
     }
 
     const updated = await db.familyMember.updateMany({
@@ -151,11 +179,20 @@ export async function DELETE(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    requirePrismaBackedStore(); // this surface queries Prisma directly
-    const user = await requireSession();
     const { path } = await params;
-    const id = path[0];
+    const target = resolveFamilyResource(path);
+    if (!target.valid) {
+      return fail("Unknown patient resource.", 404, "NOT_FOUND");
+    }
+    const user = await requireSession();
+    const id = target.id;
     if (!id) return fail("Member id is required.", 400, "INVALID_BODY");
+
+    if (storeKind() !== "prisma") {
+      const deleted = await fsDeleteFamilyMember(user.id, id);
+      if (!deleted) return fail("Family member not found.", 404, "NOT_FOUND");
+      return ok({ deleted: true });
+    }
 
     const deleted = await db.familyMember.deleteMany({
       where: { id, userId: user.id },

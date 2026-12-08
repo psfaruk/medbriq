@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { inspectImageAsset } from "./health-library-image-audit";
 
-const publicRoot = join("/repo", "public");
+const publicRoot = resolve("/repo", "public");
 const validImage = "/images/library/articles/example.png";
 
 describe("inspectImageAsset", () => {

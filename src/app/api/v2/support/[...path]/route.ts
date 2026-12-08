@@ -1,12 +1,17 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { storeKind } from "@/lib/data";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import {
   GuardError,
-  requirePrismaBackedStore,
   requireSession,
 } from "@/app/api/v2/_lib/guards";
+import {
+  fsCreateSupportTicket,
+  fsListSupportTickets,
+  fsUpdateSupportTicket,
+} from "@/app/api/v2/_lib/firestore-v2";
 
 export const dynamic = "force-dynamic";
 
@@ -60,8 +65,10 @@ function toDto(row: {
 
 export async function GET() {
   try {
-    requirePrismaBackedStore(); // this surface queries Prisma directly
     const user = await requireSession();
+    if (storeKind() !== "prisma") {
+      return ok({ items: await fsListSupportTickets(user) });
+    }
     const rows =
       user.role === "ADMIN"
         ? await db.supportTicket.findMany({
@@ -82,7 +89,6 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    requirePrismaBackedStore(); // this surface queries Prisma directly
     const user = await requireSession();
     const raw: unknown = await req.json().catch(() => null);
     const parsed = createSchema.safeParse(raw);
@@ -92,6 +98,9 @@ export async function POST(req: NextRequest) {
         400,
         "VALIDATION_ERROR"
       );
+    }
+    if (storeKind() !== "prisma") {
+      return ok({ ticket: await fsCreateSupportTicket(user, parsed.data) });
     }
     const created = await db.supportTicket.create({
       data: {
@@ -116,7 +125,6 @@ export async function PATCH(
   { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
-    requirePrismaBackedStore(); // this surface queries Prisma directly
     const user = await requireSession();
     if (user.role !== "ADMIN") {
       return fail("Only platform admins can manage tickets.", 403, "FORBIDDEN");
@@ -133,6 +141,12 @@ export async function PATCH(
         400,
         "VALIDATION_ERROR"
       );
+    }
+
+    if (storeKind() !== "prisma") {
+      const ticket = await fsUpdateSupportTicket(id, parsed.data);
+      if (!ticket) return fail("Ticket not found.", 404, "NOT_FOUND");
+      return ok({ ticket });
     }
 
     // updateMany with an id filter: a nonexistent ticket id answers 404

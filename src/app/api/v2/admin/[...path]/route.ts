@@ -8,6 +8,15 @@ import {
   requirePrismaBackedStore,
   requireRole,
 } from "@/app/api/v2/_lib/guards";
+import {
+  fsAdminDecideHospital,
+  fsAdminFlags,
+  fsAdminHospitals,
+  fsAdminPlatform,
+  fsAdminSetFlag,
+  fsAdminSetPlatformSetting,
+  fsAdminSystemHealth,
+} from "@/app/api/v2/_lib/firestore-v2-dashboards";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +39,6 @@ export const dynamic = "force-dynamic";
  */
 
 async function requireAdmin() {
-  requirePrismaBackedStore(); // this surface queries Prisma directly
   return requireRole("ADMIN");
 }
 
@@ -44,6 +52,9 @@ export async function GET(
     const section = path[0] ?? "";
 
     if (section === "hospitals") {
+      if (storeKind() !== "prisma") {
+        return ok({ items: await fsAdminHospitals() });
+      }
       // NOTE: Hospital has no createdAt column — ordering by name keeps the
       // listing deterministic without the runtime Prisma validation error
       // the old `orderBy: { createdAt }` produced (500 on every call).
@@ -73,6 +84,7 @@ export async function GET(
     }
 
     if (section === "payments") {
+      requirePrismaBackedStore(); // sandbox payments ledger is Prisma-only
       const rows = await db.payment.findMany({
         orderBy: { createdAt: "desc" },
         include: {
@@ -113,6 +125,9 @@ export async function GET(
     }
 
     if (section === "flags") {
+      if (storeKind() !== "prisma") {
+        return ok({ items: await fsAdminFlags() });
+      }
       const rows = await db.featureFlag.findMany({ orderBy: { key: "asc" } });
       return ok({
         items: rows.map((f) => ({
@@ -125,6 +140,9 @@ export async function GET(
     }
 
     if (section === "platform") {
+      if (storeKind() !== "prisma") {
+        return ok(await fsAdminPlatform());
+      }
       const rows = await db.platformSetting.findMany({ orderBy: { key: "asc" } });
       const countries = await db.country.findMany({ orderBy: { name: "asc" } });
       return ok({
@@ -138,6 +156,9 @@ export async function GET(
     }
 
     if (section === "system") {
+      if (storeKind() !== "prisma") {
+        return ok(await fsAdminSystemHealth());
+      }
       const started = Date.now();
       await db.$queryRaw`SELECT 1`;
       const dbLatencyMs = Date.now() - started;
@@ -207,6 +228,16 @@ export async function POST(
       if (!parsed.success) {
         return fail("Invalid decision.", 400, "VALIDATION_ERROR");
       }
+      if (storeKind() !== "prisma") {
+        const hospital = await fsAdminDecideHospital(
+          admin.id,
+          id,
+          parsed.data.status,
+          parsed.data.note
+        );
+        if (!hospital) return fail("Hospital not found.", 404, "NOT_FOUND");
+        return ok({ hospital });
+      }
       const hospital = await db.hospital.findUnique({ where: { id } });
       if (!hospital) return fail("Hospital not found.", 404, "NOT_FOUND");
 
@@ -247,6 +278,7 @@ export async function POST(
 
     // POST /payments/refund — sandbox refund processing.
     if (path[0] === "payments" && path[1] === "refund") {
+      requirePrismaBackedStore(); // sandbox payments ledger is Prisma-only
       const parsed = z
         .object({ paymentId: z.string().trim().min(1) })
         .safeParse(raw);
@@ -317,6 +349,15 @@ export async function PUT(
       if (!parsed.success) {
         return fail("Invalid flag update.", 400, "VALIDATION_ERROR");
       }
+      if (storeKind() !== "prisma") {
+        return ok({
+          flag: await fsAdminSetFlag(
+            admin.id,
+            parsed.data.key,
+            parsed.data.enabled
+          ),
+        });
+      }
       const updated = await db.featureFlag.upsert({
         where: { key: parsed.data.key },
         update: {
@@ -364,6 +405,11 @@ export async function PUT(
             "VALIDATION_ERROR"
           );
         }
+      }
+      if (storeKind() !== "prisma") {
+        return ok({
+          setting: await fsAdminSetPlatformSetting(admin.id, key, value),
+        });
       }
       const updated = await db.platformSetting.upsert({
         where: { key },

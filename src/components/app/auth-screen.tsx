@@ -1008,7 +1008,7 @@ function ForgotView() {
         <p className="mt-1 text-sm text-muted-foreground">
           {isBn
             ? "আপনার নিবন্ধিত মোবাইল নম্বর লিখুন — আমরা একটি রিসেট কোড পাঠাব।"
-            : "Enter your registered mobile number — we&apos;ll send a reset code."}
+            : "Enter your registered mobile number — we'll send a reset code."}
         </p>
         <form onSubmit={request} className="mt-5 space-y-3">
           <div className="space-y-1.5">

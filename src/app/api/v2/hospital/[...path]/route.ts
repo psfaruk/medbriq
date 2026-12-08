@@ -1,11 +1,28 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { storeKind } from "@/lib/data";
 import { ok, fail, handleRouteError } from "@/lib/api";
 import {
   GuardError,
   requireHospitalProfile,
 } from "@/app/api/v2/_lib/guards";
+import {
+  fsCreateBranch,
+  fsCreateDepartment,
+  fsDeleteBranch,
+  fsDeleteDepartment,
+  fsHospitalAppointments,
+  fsHospitalDoctors,
+  fsHospitalOverview,
+  fsHospitalRevenue,
+  fsListBranches,
+  fsListDepartments,
+  fsUpdateBranch,
+  fsUpdateDepartment,
+  fsUpdateHospitalProfile,
+} from "@/app/api/v2/_lib/firestore-v2-dashboards";
+import type { V2HospitalProfileDto } from "@/app/api/v2/_lib/firestore-v2";
 
 export const dynamic = "force-dynamic";
 
@@ -65,6 +82,33 @@ export async function GET(
     const { hospital } = await requireHospitalProfile();
     const { path } = await params;
     const section = path[0] ?? "";
+
+    if (storeKind() !== "prisma") {
+      if (section === "overview") {
+        return ok(await fsHospitalOverview(hospital as V2HospitalProfileDto));
+      }
+      if (section === "branches") {
+        return ok({ items: await fsListBranches(hospital.id) });
+      }
+      if (section === "departments") {
+        return ok({ items: await fsListDepartments(hospital.id) });
+      }
+      if (section === "doctors") {
+        return ok({ items: await fsHospitalDoctors(hospital.id) });
+      }
+      if (section === "appointments") {
+        const { searchParams } = new URL(req.url);
+        const status = searchParams.get("status") ?? undefined;
+        return ok({ items: await fsHospitalAppointments(hospital.id, status) });
+      }
+      if (section === "revenue") {
+        return ok(await fsHospitalRevenue(hospital.id));
+      }
+      if (section === "profile") {
+        return ok({ profile: hospital });
+      }
+      return fail("Unknown hospital section.", 404, "NOT_FOUND");
+    }
 
     if (section === "overview") {
       const doctorIds = (
@@ -366,6 +410,9 @@ export async function POST(
           "VALIDATION_ERROR"
         );
       }
+      if (storeKind() !== "prisma") {
+        return ok({ branch: await fsCreateBranch(hospital.id, parsed.data) });
+      }
       const created = await db.hospitalBranch.create({
         data: {
           hospitalId: hospital.id,
@@ -387,6 +434,11 @@ export async function POST(
           400,
           "VALIDATION_ERROR"
         );
+      }
+      if (storeKind() !== "prisma") {
+        return ok({
+          department: await fsCreateDepartment(hospital.id, parsed.data),
+        });
       }
       const created = await db.hospitalDepartment.create({
         data: {
@@ -421,6 +473,11 @@ export async function PATCH(
       if (!parsed.success) {
         return fail("Invalid branch update.", 400, "VALIDATION_ERROR");
       }
+      if (storeKind() !== "prisma") {
+        const updated = await fsUpdateBranch(hospital.id, id, parsed.data);
+        if (!updated) return fail("Branch not found.", 404, "NOT_FOUND");
+        return ok({ branch: updated });
+      }
       const existing = await db.hospitalBranch.findFirst({
         where: { id, hospitalId: hospital.id },
       });
@@ -436,6 +493,11 @@ export async function PATCH(
       const parsed = departmentSchema.partial().safeParse(raw);
       if (!parsed.success) {
         return fail("Invalid department update.", 400, "VALIDATION_ERROR");
+      }
+      if (storeKind() !== "prisma") {
+        const updated = await fsUpdateDepartment(hospital.id, id, parsed.data);
+        if (!updated) return fail("Department not found.", 404, "NOT_FOUND");
+        return ok({ department: updated });
       }
       const existing = await db.hospitalDepartment.findFirst({
         where: { id, hospitalId: hospital.id },
@@ -477,6 +539,9 @@ export async function PUT(
     // The patch schema only exposes safe editable fields — no id/slug/
     // verification keys to strip (they are not in parsed.data).
     const data = parsed.data;
+    if (storeKind() !== "prisma") {
+      return ok({ profile: await fsUpdateHospitalProfile(hospital.id, data) });
+    }
     const updated = await db.hospital.update({
       where: { id: hospital.id },
       data,
@@ -512,6 +577,20 @@ export async function DELETE(
     if (!id) return fail("Resource id is required.", 400, "INVALID_BODY");
 
     if (section === "branches") {
+      if (storeKind() !== "prisma") {
+        const outcome = await fsDeleteBranch(hospital.id, id);
+        if (outcome === "not_found") {
+          return fail("Branch not found.", 404, "NOT_FOUND");
+        }
+        if (outcome === "main_branch") {
+          return fail(
+            "The main branch cannot be deleted.",
+            409,
+            "MAIN_BRANCH"
+          );
+        }
+        return ok({ deleted: true });
+      }
       const existing = await db.hospitalBranch.findFirst({
         where: { id, hospitalId: hospital.id },
       });
@@ -528,6 +607,11 @@ export async function DELETE(
     }
 
     if (section === "departments") {
+      if (storeKind() !== "prisma") {
+        const okDelete = await fsDeleteDepartment(hospital.id, id);
+        if (!okDelete) return fail("Department not found.", 404, "NOT_FOUND");
+        return ok({ deleted: true });
+      }
       const existing = await db.hospitalDepartment.findFirst({
         where: { id, hospitalId: hospital.id },
       });

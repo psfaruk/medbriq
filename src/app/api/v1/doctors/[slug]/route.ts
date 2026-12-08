@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { getStore } from "@/lib/data";
+import { getStore, storeKind } from "@/lib/data";
+import { fsListChambers } from "@/app/api/v2/_lib/firestore-v2";
 import { FeeModuleUnavailableError } from "@/lib/data/types";
 import { db } from "@/lib/db";
 import { fail, handleRouteError, ok } from "@/lib/api";
@@ -145,24 +146,40 @@ export async function GET(
           endMinute: rule.endMinute,
         })),
       // Active practice locations (Chamber model, master prompt §3.17).
-      // Firestore-backed deployments have no Chamber table — fall back to
-      // the profile-level chamber address so the UI always has a location.
-      chambers: await db.chamber
-        .findMany({
-          where: { doctorId: row.id, isActive: true },
-          orderBy: { createdAt: "asc" },
-        })
-        .then((rows) =>
-          rows.map((c) => ({
-            id: c.id,
-            name: c.name,
-            address: c.address,
-            city: c.city,
-            area: c.area,
-            phone: c.phone,
-          }))
-        )
-        .catch(() => []),
+      // Read from Firestore `chambers` collection when on Firestore, or Prisma
+      // `db.chamber` locally, so doctors' managed chambers appear on both.
+      chambers:
+        storeKind() !== "prisma"
+          ? await fsListChambers(row.id)
+              .then((rows) =>
+                rows
+                  .filter((c) => c.isActive)
+                  .map((c) => ({
+                    id: c.id,
+                    name: c.name,
+                    address: c.address,
+                    city: c.city,
+                    area: c.area,
+                    phone: c.phone,
+                  }))
+              )
+              .catch(() => [])
+          : await db.chamber
+              .findMany({
+                where: { doctorId: row.id, isActive: true },
+                orderBy: { createdAt: "asc" },
+              })
+              .then((rows) =>
+                rows.map((c) => ({
+                  id: c.id,
+                  name: c.name,
+                  address: c.address,
+                  city: c.city,
+                  area: c.area,
+                  phone: c.phone,
+                }))
+              )
+              .catch(() => []),
     };
 
     return detail;

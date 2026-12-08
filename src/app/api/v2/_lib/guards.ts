@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { storeKind } from "@/lib/data";
+import { getStore, storeKind } from "@/lib/data";
+import { fsGetHospitalProfileByUserId, v2Fs } from "@/app/api/v2/_lib/firestore-v2";
 import type { SessionUser } from "@/lib/types";
 
 /**
@@ -67,11 +68,21 @@ export async function requireRole(
 
 /** The signed-in doctor's DoctorProfile (doctors can book as patients too). */
 export async function requireDoctorProfile() {
-  requirePrismaBackedStore(); // this surface queries Prisma directly
   const user = await requireRole("DOCTOR");
-  const profile = await db.doctorProfile.findUnique({
-    where: { userId: user.id },
-  });
+  if (storeKind() === "prisma") {
+    const profile = await db.doctorProfile.findUnique({
+      where: { userId: user.id },
+    });
+    if (!profile) {
+      throw new GuardError(
+        "Doctor profile not found for this account.",
+        404,
+        "NOT_FOUND"
+      );
+    }
+    return { user, profile };
+  }
+  const profile = await getStore().getDoctorByUserId(user.id);
   if (!profile) {
     throw new GuardError(
       "Doctor profile not found for this account.",
@@ -84,11 +95,21 @@ export async function requireDoctorProfile() {
 
 /** The signed-in hospital manager's Hospital profile. */
 export async function requireHospitalProfile() {
-  requirePrismaBackedStore(); // this surface queries Prisma directly
   const user = await requireRole("HOSPITAL");
-  const hospital = await db.hospital.findUnique({
-    where: { userId: user.id },
-  });
+  if (storeKind() === "prisma") {
+    const hospital = await db.hospital.findUnique({
+      where: { userId: user.id },
+    });
+    if (!hospital) {
+      throw new GuardError(
+        "Hospital profile not found for this account.",
+        404,
+        "NOT_FOUND"
+      );
+    }
+    return { user, hospital };
+  }
+  const hospital = await fsGetHospitalProfileByUserId(user.id);
   if (!hospital) {
     throw new GuardError(
       "Hospital profile not found for this account.",
@@ -101,8 +122,12 @@ export async function requireHospitalProfile() {
 
 /** Read a runtime feature flag (default false when missing). */
 export async function featureEnabled(key: string): Promise<boolean> {
-  const flag = await db.featureFlag.findUnique({ where: { key } });
-  return flag?.enabled ?? false;
+  if (storeKind() === "prisma") {
+    const flag = await db.featureFlag.findUnique({ where: { key } });
+    return flag?.enabled ?? false;
+  }
+  const snap = await v2Fs().collection("feature_flags").doc(key).get();
+  return snap.exists ? (snap.data() as { enabled?: boolean }).enabled === true : false;
 }
 
 /** Read a platform setting value. */
@@ -110,6 +135,10 @@ export async function platformSetting(
   key: string,
   fallback: string
 ): Promise<string> {
-  const row = await db.platformSetting.findUnique({ where: { key } });
-  return row?.value ?? fallback;
+  if (storeKind() === "prisma") {
+    const row = await db.platformSetting.findUnique({ where: { key } });
+    return row?.value ?? fallback;
+  }
+  const val = await getStore().getPlatformSetting(key);
+  return val ?? fallback;
 }

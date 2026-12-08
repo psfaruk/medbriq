@@ -36,9 +36,12 @@ export function ensureSqliteFile(): void {
   if (!url.startsWith("file:")) return;
 
   const rawPath = url.slice("file:".length);
+  // Prisma resolves relative SQLite URLs relative to prisma/schema.prisma
+  // (e.g. `file:./db/custom.db` → `<cwd>/prisma/db/custom.db`), whereas
+  // serverless deploys pass an absolute `/tmp/...` path.
   const target = path.isAbsolute(rawPath)
     ? rawPath
-    : path.join(process.cwd(), rawPath);
+    : path.resolve(process.cwd(), "prisma", rawPath);
 
   try {
     if (fs.existsSync(target)) return;

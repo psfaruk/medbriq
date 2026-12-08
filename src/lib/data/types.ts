@@ -27,15 +27,37 @@ import type { AdminStats, SpecialtyInfo } from "@/lib/types";
 // ─────────────────────────── Domain errors ───────────────────────────
 
 /**
+ * Process-wide brand symbol so `err instanceof <DomainError>` still matches
+ * when `globalThis.__fmdDataStore` was instantiated in a different Next.js
+ * route chunk than the catching route handler.
+ */
+const DOMAIN_ERROR_TAG = Symbol.for("medbriq.domainError");
+
+function tagDomainError(err: Error, tag: string): void {
+  (err as unknown as Record<symbol, string>)[DOMAIN_ERROR_TAG] = tag;
+}
+
+function hasDomainErrorTag(err: unknown, tag: string): boolean {
+  return (
+    err instanceof Error &&
+    (err as unknown as Record<symbol, unknown>)[DOMAIN_ERROR_TAG] === tag
+  );
+}
+
+/**
  * Thrown by createAppointment/rescheduleAppointment when the
  * (doctorId, slotStart) uniqueness guard rejects the write — the data-layer
  * equivalent of Prisma's P2002 on @@unique([doctorId, slotStart]). API routes
  * translate this into `409 SLOT_TAKEN`.
  */
 export class SlotConflictError extends Error {
+  static [Symbol.hasInstance](instance: unknown): boolean {
+    return hasDomainErrorTag(instance, "SlotConflictError");
+  }
   constructor(message = "This slot was just booked by someone else.") {
     super(message);
     this.name = "SlotConflictError";
+    tagDomainError(this, "SlotConflictError");
   }
 }
 
@@ -45,9 +67,13 @@ export class SlotConflictError extends Error {
  * callers retry with a fresh code.
  */
 export class ReferenceCodeCollisionError extends Error {
+  static [Symbol.hasInstance](instance: unknown): boolean {
+    return hasDomainErrorTag(instance, "ReferenceCodeCollisionError");
+  }
   constructor(message = "Reference code collision.") {
     super(message);
     this.name = "ReferenceCodeCollisionError";
+    tagDomainError(this, "ReferenceCodeCollisionError");
   }
 }
 
@@ -57,9 +83,13 @@ export class ReferenceCodeCollisionError extends Error {
  * this to `409 IDEMPOTENCY_MISMATCH`.
  */
 export class IdempotencyMismatchError extends Error {
+  static [Symbol.hasInstance](instance: unknown): boolean {
+    return hasDomainErrorTag(instance, "IdempotencyMismatchError");
+  }
   constructor(message = "This idempotency key was already used for a different booking.") {
     super(message);
     this.name = "IdempotencyMismatchError";
+    tagDomainError(this, "IdempotencyMismatchError");
   }
 }
 
@@ -73,6 +103,9 @@ export class IdempotencyMismatchError extends Error {
  * the status machine.
  */
 export class StatusTransitionError extends Error {
+  static [Symbol.hasInstance](instance: unknown): boolean {
+    return hasDomainErrorTag(instance, "StatusTransitionError");
+  }
   readonly currentStatus: string;
   constructor(currentStatus: string, message?: string) {
     super(
@@ -81,6 +114,7 @@ export class StatusTransitionError extends Error {
     );
     this.name = "StatusTransitionError";
     this.currentStatus = currentStatus;
+    tagDomainError(this, "StatusTransitionError");
   }
 }
 
@@ -92,11 +126,15 @@ export class StatusTransitionError extends Error {
  * this to `503 MODULE_DISABLED`.
  */
 export class FeeModuleUnavailableError extends Error {
+  static [Symbol.hasInstance](instance: unknown): boolean {
+    return hasDomainErrorTag(instance, "FeeModuleUnavailableError");
+  }
   constructor(
     message = "The fee module is not available on this data store (Phase 0 data-residency gate — see docs/ARCHITECTURE_CORRECTIONS.md #5)."
   ) {
     super(message);
     this.name = "FeeModuleUnavailableError";
+    tagDomainError(this, "FeeModuleUnavailableError");
   }
 }
 

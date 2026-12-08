@@ -1,7 +1,7 @@
 import { ok, fail, handleRouteError } from "@/lib/api";
 import { getCurrentUser } from "@/lib/auth";
 import { ROLES } from "@/lib/constants";
-import { analyticsSnapshot } from "../../analytics/event/route";
+import { analyticsSnapshot } from "@/app/api/v1/_lib/analytics-store";
 
 export const dynamic = "force-dynamic";
 

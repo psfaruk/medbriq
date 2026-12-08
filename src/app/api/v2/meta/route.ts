@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
+import { storeKind } from "@/lib/data";
 import { ok, handleRouteError } from "@/lib/api";
-import { GuardError, requirePrismaBackedStore } from "@/app/api/v2/_lib/guards";
+import { fsReadMeta } from "@/app/api/v2/_lib/firestore-v2";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,21 @@ export const dynamic = "force-dynamic";
  */
 export async function GET() {
   try {
-    requirePrismaBackedStore(); // reads Prisma-direct config; honest 503 on Firestore
+    if (storeKind() !== "prisma") {
+      const meta = await fsReadMeta();
+      return ok({
+        flags: meta.flags,
+        flagDetails: meta.flagDetails,
+        settings: meta.settings,
+        countries: meta.countries.map((c) => ({
+          code: c.code,
+          name: c.name,
+          currency: c.currency,
+          phoneCode: c.phoneCode,
+          isActive: c.isActive,
+        })),
+      });
+    }
     const [flags, settings, countries] = await Promise.all([
       db.featureFlag.findMany(),
       db.platformSetting.findMany(),
@@ -37,16 +52,6 @@ export async function GET() {
       })),
     });
   } catch (err) {
-    if (err instanceof GuardError) {
-      return ok({
-        flags: {},
-        flagDetails: [],
-        settings: {},
-        countries: [],
-        disabled: true,
-        reason: err.message,
-      });
-    }
     return handleRouteError(err);
   }
 }

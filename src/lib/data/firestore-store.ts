@@ -679,7 +679,7 @@ export class FirestoreStore implements DataStore {
       const { ref } = await this.getUserDocRef(existing.id);
       await ref.update({
         provider: "google",
-        avatarUrl: input.avatarUrl,
+        ...(input.avatarUrl ? { avatarUrl: input.avatarUrl } : {}),
         updatedAt: new Date().toISOString(),
       });
       return { user: await this.toAuthUserById(existing.id), created: false };
@@ -744,6 +744,8 @@ export class FirestoreStore implements DataStore {
         permanentAddress: input.permanentAddress ?? null,
         role: "PATIENT",
         status: "ACTIVE",
+        provider: "credentials",
+        phoneVerified: false,
         createdAt: now,
         updatedAt: now,
       });
@@ -777,6 +779,8 @@ export class FirestoreStore implements DataStore {
       phone: input.phone,
       role: "DOCTOR",
       status: "ACTIVE",
+      provider: "credentials",
+      phoneVerified: false,
       createdAt: now,
       updatedAt: now,
     });
@@ -1262,16 +1266,17 @@ export class FirestoreStore implements DataStore {
   // ── Appointments ─────────────────────────────────────────────────────
 
   async findActiveChamber(doctorId: string, chamberId: string) {
+    // ONE indexed equality (doctorId); id & isActive filtered in JS to avoid
+    // requiring an unlisted composite index in firestore.indexes.json.
     const snap = await this.fs
       .collection("chambers")
       .where("doctorId", "==", doctorId)
-      .where("id", "==", chamberId)
-      .where("isActive", "==", true)
-      .limit(1)
       .get();
-    if (snap.empty) return null;
-    const data = snap.docs[0].data() as { id: string; name: string };
-    return { id: data.id, name: data.name };
+    const match = snap.docs
+      .map((doc) => doc.data() as { id: string; name: string; isActive?: boolean })
+      .find((c) => c.id === chamberId && c.isActive === true);
+    if (!match) return null;
+    return { id: match.id, name: match.name };
   }
 
   async createAppointment(input: CreateAppointmentInput): Promise<AppointmentRecord> {
